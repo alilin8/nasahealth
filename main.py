@@ -1,5 +1,8 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from typing import Optional
 from dotenv import load_dotenv
 import json
 from google import genai
@@ -7,29 +10,39 @@ from google.genai import types
 load_dotenv()
 
 app = FastAPI(title="NASA Space Mission Health Software")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])  # hackathon only
 
 #initalize the llm
 client = genai.Client()
-#class struct for data from frontend
+
+#typical daily dose per environment (mSv/day), same numbers the frontend uses
+TYPICAL_DOSE = {"iss": 0.8, "moon": 1.4, "transit": 1.8, "mars": 0.64}
+
+#class struct for data from frontend. Every metric is optional: a missing value means "not measured", never "normal"
 class healthmetrics(BaseModel):
-    heart_rate: int
-    systolic_bp: int
-    diastolic_bp: int
-    motionsickness: int #most likely gonna be a scale? 0 to 10 maybe? tbd rn
-    spo2: float
-    resp_rate: int
-    temp: float #celsius
-    sleep: float #hours
-    blood_sugar: int #mg/dL
-    cognitivescore: int #eg like a score from 0-100? tbd rn
-    reactiontime: float #seconds
-    mentalhealthormood: int #tbd which scale
-    balance: float #most likely stability index
-    gripstrength: float #kg?
-    radiation: float #daily dose rate (mSv/day)
-    hydration: float #likely gonna be liters, idk tho
-    vision: int #tbd scale, maybe 0 normal 1 blurred/symptoms for SANS?
-    excercise: int #min today 
+    crew_name: Optional[str] = None
+    env: str = "iss"                              # iss | moon | transit | mars
+    heart_rate: Optional[float] = None            #daily
+    systolic_bp: Optional[float] = None           #daily
+    diastolic_bp: Optional[float] = None          #daily
+    motionsickness: Optional[float] = None        #daily, 0-10
+    spo2: Optional[float] = None                  #daily
+    resp_rate: Optional[float] = None             #daily, breaths per min
+    temp: Optional[float] = None                  #daily, celsius
+    sleep: Optional[float] = None                 #daily, hours
+    blood_sugar: Optional[float] = None           #every 3 days, mg/dL
+    cognitivescore: Optional[float] = None        #weekly, 0-100
+    reactiontime: Optional[float] = None          #weekly, seconds
+    mentalhealthormood: Optional[float] = None    #daily, 1-5
+    balance: Optional[float] = None               #weekly, Moon/Mars only, 0-100 stability index
+    gripstrength: Optional[float] = None          #weekly, kg
+    radiation: Optional[float] = None             #daily, mSv/day
+    hydration: Optional[float] = None             #daily, liters
+    vision: Optional[float] = None                #weekly, 0 normal / 1 blurred
+    exercise: Optional[float] = None              #daily, minutes
+    symptoms: list[str] = []                      #daily checklist, e.g. ["headache", "chest"]
+    baseline: Optional[dict[str, float]] = None   #this person's own median per metric
+    measured_days_ago: Optional[dict[str, int]] = None  #age of each reading (weekly ones can be days old)
 
 
 #rule based ("hardcoded") part (is each crucial metric within healthy thresholds?)
@@ -39,7 +52,7 @@ def checkHealthStats(metrics: dict):
     #spo2
     if metrics.get('spo2', 100) < 92:
         alerts.append({"level": "CRITICAL", "msg": "Hypoxia risk (SpO2 below 92%)."})
-    elif metrics.get('spo2', 100) <95:
+    elif metrics.get('spo2', 100) < 95:
         alerts.append({"level": "MODERATE", "msg": "SpO2 slightly below optimal range"})
 
     # bp
@@ -57,58 +70,75 @@ def checkHealthStats(metrics: dict):
     elif hr > 100 or hr < 55:
         alerts.append({"level": "MODERATE", "msg": "Heart rate outside normal resting thresholds."})
 
+    # breathing rate
+    rr = metrics.get('resp_rate', 15)
+    if rr < 8 or rr > 30:
+        alerts.append({"level": "CRITICAL", "msg": "Very abnormal breathing rate."})
+    elif rr < 10 or rr > 24:
+        alerts.append({"level": "MODERATE", "msg": "Breathing rate outside normal resting range."})
+
     #temp
     temp = metrics.get('temp', 37.0)
     if temp > 38.5 or temp < 35.0:
         alerts.append({"level": "CRITICAL", "msg": "Abnormal body temperature detected."})
 
-    # radiation(if daily/acute limit exceeded)
-    if metrics.get('radiation', 0.0) > 0.05: #nasa's technical requirement is no more than 10% extra radiation of natural env. for surface based missions, this is 0.05 mSv per day
-        alerts.append({"level": "CRITICAL", "msg": "Above radiation exposure threshold"})
+    # radiation: compare with the typical daily dose for this environment (ISS is ~0.8 mSv/day) has to be at most 10%
+    typical = TYPICAL_DOSE.get(metrics.get('env', 'iss'), 0.8)
+    dose = metrics.get('radiation')
+    if dose is not None:
+        if dose > typical * 10:
+            alerts.append({"level": "CRITICAL", "msg": "Possible solar particle event: dose far above typical."})
+        elif dose > typical * 3:
+            alerts.append({"level": "MODERATE", "msg": "Radiation dose well above typical for this environment."})
+
+    # symptoms
+    syms = metrics.get('symptoms', [])
+    if 'chest' in syms or 'breath' in syms:
+        alerts.append({"level": "CRITICAL", "msg": "Red-flag symptom reported (chest discomfort or shortness of breath)."})
 
     # vision (SANS)
-    if metrics.get('vision', 0) == 1:
+    if metrics.get('vision', 0) >= 1 or 'blurred' in syms:
         alerts.append({"level": "MODERATE", "msg": "Vision changes and or SANS indicators reported."})
 
     return alerts
 
 
-
 #ai overview
 @app.post("/eval-health")
 def evalHealth(metrics: healthmetrics):
-    #model to dict for checker
-    metricsdict = metrics.model_dump()
-    
+    #model to dict for checker; exclude_none so unmeasured metrics are absent instead of null
+    metricsdict = metrics.model_dump(exclude_none=True)
+
     #run rule based basic checks first
     critalerts = checkHealthStats(metricsdict)
 
     critstate = [a for a in critalerts if a["level"] == "CRITICAL"]
-    if critstate: #critical situation
-        return{"status": "CRITICAL", "summary": "One or more critical health thresholds have been breached, medical attention needed as soon as possible.", 
-               "recommendations" : ["[FILL THIS IN LATER WHEN WE FINISH RESEARCHING WHAT TO DO]"], "alerts": critalerts}
+    if critstate: #critical situation: no AI on this path
+        return {"status": "CRITICAL",
+                "summary": "One or more critical health thresholds have been breached, medical attention needed as soon as possible.",
+                "recommendations": ["Stop strenuous activity and tell a crewmate now.",
+                                    "Repeat the measurement once to rule out a sensor error.",
+                                    "Follow your mission medical procedure and contact the flight surgeon."],
+                "alerts": critalerts}
 
-    #none of the critical metrics are exceeding or under the threshold, then we're somewhat safe (no immediate danger)
-    #utilize ai and prompt it to give an overview by combining params and overall trend analysis
-    prompt = f"""You are a renowned professional AI flight surgeon and doctor for a space mission, with over 50 years of experience, and prioritize truthfulness. Analyze the following health metrics in the context of a spaceflight environment. Metrics: {json.dumps(metricsdict, indent=2)}. Preliminary rule alerts (if any moderate flags exist): {json.dumps(critalerts, indent=2)} Provide a JSON response with exactly these keys: "status": Either "Healthy" (all metrics optimal) or "Moderate" (minor deviations, fatigue, or stress, but stable). "summary": Create a concise clinical overview of their overall physical and cognitive trends, a concise analysis of their metrics. "recommendations": A list of 3-5 practical selfcare or crewmate assistance steps"""
-    
+    prompt = f"""You are a renowned professional AI flight surgeon and doctor for a space mission, with over 50 years of experience, and prioritize truthfulness. Analyze the following health metrics in the context of a spaceflight environment. Metrics: {json.dumps(metricsdict, indent=2)}. Notes: metrics that are absent were NOT measured, so do not assume they are normal. "measured_days_ago" says how old each reading is (weekly checks can be several days old). "baseline" is this person's own median, so judge deviations from it as well as from general ranges. Preliminary rule alerts (if any moderate flags exist): {json.dumps(critalerts, indent=2)} Provide a JSON response with exactly these keys: "status": Either "Healthy" (all metrics optimal) or "Moderate" (minor deviations, fatigue, or stress, but stable). "summary": Create a concise clinical overview of their overall physical and cognitive trends, a concise analysis of their metrics. "recommendations": A list of 3-5 practical selfcare or crewmate assistance steps"""
+
     #try and exception block (in case llm call fails)
     try:
         response = client.models.generate_content(
             model="gemini-3.5-flash",
             contents=prompt,
-            config=types.GenerateContentConfig(system_instruction = "You are a renowned, professional AI flight surgeon and doctor for a space mission, with over 50 years of experience. Prioritize truthfulness, make sure to double check and fact check all analysis and or conclusions. Respond only in valid JSON format", response_mime_type = 'application/json', ),
+            config=types.GenerateContentConfig(system_instruction="You are a renowned, professional AI flight surgeon and doctor for a space mission, with over 50 years of experience. Prioritize truthfulness, make sure to double check and fact check all analysis and or conclusions. Respond only in valid JSON format", response_mime_type='application/json'),
         )
-
         raw_text = response.text.strip()
         if raw_text.startswith("```json"):
             raw_text = raw_text[7:]
         if raw_text.endswith("```"):
             raw_text = raw_text[:-3]
         ai_result = json.loads(raw_text.strip())
-        
+
         return {
-            "status": ai_result.get("status"),
+            "status": ai_result.get("status", "Moderate"),
             "summary": ai_result.get("summary"),
             "recommendations": ai_result.get("recommendations", ["Maintain regular hydration, activity, and rest."]),
             "alerts": critalerts
@@ -118,8 +148,11 @@ def evalHealth(metrics: healthmetrics):
         #in case llm call fails
         print(f"llm error: {e}")
         return {
-            "status": "MODERATE" if critalerts else "Healthy", 
+            "status": "MODERATE" if critalerts else "Healthy",
             "summary": "Thresholds (hardcoded) confirm that metrics are within safe boundaries. AI trend analysis and overview is temporarily unavailable.",
             "recommendations": ["Maintain regular hydration, activity, and rest."],
             "alerts": critalerts
         }
+
+# serve the frontend from the same server (no CORS issues): keep this LAST, after all routes
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
