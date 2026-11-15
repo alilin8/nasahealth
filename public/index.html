@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AstroVitals — Astronaut Health Decision Support</title>
+<title>Lifeline — Astronaut Health Decision Support</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -245,7 +245,7 @@ dl.facts dd{margin:2px 0 0}
 
 <header>
   <div class="topbar">
-    <div class="brand"><span class="dot"></span>AstroVitals <small>health decision support</small></div>
+    <div class="brand"><span class="dot"></span>Lifeline <small>health decision support</small></div>
     <div class="controls">
       <span class="chip mono" id="missionChip">MISSION DAY —</span>
       <span class="chip" id="delayChip">Comms delay —</span>
@@ -292,7 +292,7 @@ dl.facts dd{margin:2px 0 0}
 <!-- =================== ASSESSMENT =================== -->
 <section class="view" id="view-assessment">
   <div class="row between" style="margin-bottom:14px">
-    <div><h2>Health Assessment</h2><p class="sub" style="margin:0">AstroVitals reads your indicators together, against your own baseline and the cabin environment, then explains what it found.</p></div>
+    <div><h2>Health Assessment</h2><p class="sub" style="margin:0">Lifeline reads your indicators together, against your own baseline and the cabin environment, then explains what it found.</p></div>
     <button class="btn" onclick="runAssessment(true)">↻ Re-run assessment</button>
   </div>
   <div id="aiPanel"></div>
@@ -302,7 +302,7 @@ dl.facts dd{margin:2px 0 0}
 <!-- =================== CREW & HABITAT =================== -->
 <section class="view" id="view-crew">
   <h2>Crew &amp; Habitat</h2>
-  <p class="sub">The spacecraft is part of every astronaut's health. AstroVitals checks whether crew symptoms line up with cabin conditions.</p>
+  <p class="sub">The spacecraft is part of every astronaut's health. Lifeline checks whether crew symptoms line up with cabin conditions.</p>
   <div id="envFinding"></div>
   <div class="grid" id="crewCards" style="margin-bottom:16px"></div>
   <div class="cols">
@@ -413,13 +413,13 @@ dl.facts dd{margin:2px 0 0}
   <div class="grid lgrid" id="conditions"></div>
 
   <h3 class="sec" id="learn-sec-measures">Measurements</h3>
-  <p class="hint" style="margin:0 0 10px">How to take each reading, why it matters in space, and what reference range AstroVitals uses.</p>
+  <p class="hint" style="margin:0 0 10px">How to take each reading, why it matters in space, and what reference range Lifeline uses.</p>
   <div class="grid" id="howTo"></div>
 
   <h3 class="sec" id="learn-sec-hazards">The 5 hazards of human spaceflight (RIDGE)</h3>
   <div class="grid" id="hazards" style="margin-top:10px"></div>
 
-  <h3 class="sec" id="learn-sec-method">How AstroVitals reasons</h3>
+  <h3 class="sec" id="learn-sec-method">How Lifeline reasons</h3>
   <div class="grid lgrid" id="method" style="margin-top:10px"></div>
 
   <div class="card learn-target" id="learn-sources" data-title="Sources" style="margin-top:14px"><h3>Sources</h3><ul class="clean small" id="sourceList"></ul></div>
@@ -465,7 +465,7 @@ dl.facts dd{margin:2px 0 0}
 <!-- backend settings -->
 <div class="modal-bg" id="apiModal"><div class="modal">
   <h2>AI backend</h2>
-  <p class="sub">AstroVitals sends readings to your FastAPI server's <span class="kbd">/eval-health</span> endpoint. If it can't be reached, the same thresholds run built into this page, so safety checks always work offline.</p>
+  <p class="sub">Lifeline sends readings to your FastAPI server's <span class="kbd">/eval-health</span> endpoint. If it can't be reached, the same thresholds run built into this page, so safety checks always work offline.</p>
   <label class="field"><span>Backend URL</span><input id="apiUrl" placeholder="http://localhost:8000"></label>
   <div class="row" style="margin-top:12px"><button class="btn" id="apiSave">Save &amp; test</button><button class="btn ghost" id="apiOff">Use built-in rules only</button><button class="btn ghost" onclick="$('apiModal').classList.remove('open')">Close</button></div>
   <p class="hint" id="apiStatus"></p>
@@ -474,7 +474,7 @@ dl.facts dd{margin:2px 0 0}
 <button class="btn" id="backBtn">← Back</button>
 
 <footer>
-  AstroVitals: NASA Space Apps prototype. All crew, readings and sensor data are synthetic. Reference ranges are general adult values used as placeholders, not astronaut-validated thresholds and not medical advice.
+  Lifeline: NASA Space Apps prototype. All crew, readings and sensor data are synthetic. Reference ranges are general adult values used as placeholders, not astronaut-validated thresholds and not medical advice.
   <br><button class="btn ghost sm" style="margin-top:10px" id="resetBtn">Reset demo data</button>
 </footer>
 
@@ -605,7 +605,7 @@ const IND = {
   dose: { name: 'Radiation dose (today)', short: 'Radiation', unit: 'mSv', step: 0.01, min: 0, max: 300, dec: 2, floor: 0.1,
     ref: v => { const t = ENVS[state.env].rad; return v > t * 5 ? 'urgent' : v > t * 1.5 ? 'watch' : 'ok'; },
     band: () => [0, ENVS[state.env].rad * 1.5], bandNote: 'Compared with the typical daily dose for this environment. Cumulative dose is tracked against NASA\'s 600 mSv career limit.',
-    why: 'Galactic cosmic rays and solar particle events raise long-term cancer risk and may affect the brain, heart and immune system. Like NASA\'s Crew Active Dosimeters, AstroVitals tracks both the daily dose rate and the running total.',
+    why: 'Galactic cosmic rays and solar particle events raise long-term cancer risk and may affect the brain, heart and immune system. Like NASA\'s Crew Active Dosimeters, Lifeline tracks both the daily dose rate and the running total.',
     how: 'Read today\'s value from your personal dosimeter (worn at all times).', src: ['rad', 'csarad'] },
   resp: { name: 'Respiratory rate', short: 'Breathing rate', unit: '/min', step: 1, min: 4, max: 60, dec: 0, floor: 1.5,
     ref: v => (v < 8 || v > 25) ? 'urgent' : (v < 12 || v > 20) ? 'watch' : 'ok',
@@ -727,7 +727,7 @@ const SCENARIOS = {
 /* =====================================================================
    2. STATE
    ===================================================================== */
-const KEY = 'astrovitals-v3';
+const KEY = 'Lifeline-v3';
 let state;
 const MISSION_DAY_TODAY = 124;
 const DAY = 864e5;
@@ -869,7 +869,7 @@ const DETECTORS = [
       summary: [red.map(s => SYMPTOMS[s]).join(', '), crit.map(k => IND[k].short + ' ' + fmt(k, F.latest[k]) + ' ' + IND[k].unit).join(', ')].filter(Boolean).join(' · '),
       evidence: crit.map(k => ev(IND[k].short, fmt(k, F.latest[k]), IND[k].unit, F.baseline[k] != null ? fmt(k, F.baseline[k]) : null)),
       why: 'These symptoms or values can signal a condition that needs medical attention without delay.',
-      limits: 'AstroVitals cannot diagnose. If you feel unwell, act on how you feel, not on what the app shows.',
+      limits: 'Lifeline cannot diagnose. If you feel unwell, act on how you feel, not on what the app shows.',
       steps: ['Stop strenuous activity and tell a crewmate now.', 'Repeat the measurement once to rule out a sensor error.', 'Follow the matching emergency medical procedure and contact the flight surgeon (send the report from this page).'],
       refs: ['risks'], tasks: [] });
     return out;
@@ -900,7 +900,7 @@ const DETECTORS = [
       evidence: [ev('Cabin CO₂', co2.toFixed(1), 'mmHg', null, 'NASA limit 3 mmHg (1-h avg)'), ev('Crew with headaches', head.length + ' of ' + CREW.length, '', null, 'shared symptom'), ev('7-day CO₂ average', co27.toFixed(2), 'mmHg', null, '< 2.5 keeps headache risk < 1%')],
       why: `Several crew reported headaches${rel.size > head.length ? ', fatigue or congestion' : ''} while CO₂ was above NASA's 3 mmHg habitat standard. NASA data link higher ISS CO₂ to more frequent headaches, and crew have reported symptoms at levels lower than expected on Earth.`,
       limits: 'Elevated CO₂ is one possible contributor, not a confirmed cause. Headaches in space are also caused by the headward fluid shift, poor sleep, dehydration and illness. NASA notes these overlap with CO₂ symptoms.',
-      steps: ['Verify the cabin reading with a second or portable CO₂ sensor.', 'Review CO₂-removal (life-support) system status with mission control.', 'Improve local airflow at work and sleep stations per the crew safety procedure.', 'Keep logging symptoms. AstroVitals will re-check when CO₂ returns below 3 mmHg.'],
+      steps: ['Verify the cabin reading with a second or portable CO₂ sensor.', 'Review CO₂-removal (life-support) system status with mission control.', 'Improve local airflow at work and sleep stations per the crew safety procedure.', 'Keep logging symptoms. Lifeline will re-check when CO₂ returns below 3 mmHg.'],
       tasks: [{ id: 'co2-verify', label: 'Verify CO₂ with portable sensor' }] }];
     if (co2 > 3.0 || co27 > 2.5) return [{ ...base, level: 'watch', title: 'Cabin CO₂ above NASA reference',
       summary: `CO₂ is ${co2.toFixed(1)} mmHg (7-day avg ${co27.toFixed(2)}). No shared symptoms yet.`,
@@ -996,7 +996,7 @@ const DETECTORS = [
 
 /* ---------- pluggable models (partner's AI goes here) ---------- */
 const MODELS = [];
-window.AstroVitals = { registerModel(m) { MODELS.push(m); renderAll(); }, features, assess: cid => assess(cid) };
+window.Lifeline = { registerModel(m) { MODELS.push(m); renderAll(); }, features, assess: cid => assess(cid) };
 // Built-in demo model: multivariate anomaly score from baseline z-scores. Replace with a trained model.
 MODELS.push({ name: 'Baseline anomaly score (demo)', run(F) {
   const zs = ['hr', 'sys', 'spo2', 'temp', 'sleep', 'mood'].filter(k => F.z[k] != null).map(k => Math.abs(F.z[k]));
@@ -1103,7 +1103,7 @@ function heroHTML(a, compact) {
                   : '<b>No combined patterns or environmental concerns detected.</b><div class="muted small">All indicators are within reference ranges and your personal baseline.</div>';
   return `<div class="hero lv-${a.level}">
     <div class="ring" style="background:${ringBg}">${STATUS[a.level].icon}</div>
-    <div><div class="label">AstroVitals assessment · ${c.name}${info('m-explain')}</div><h3 style="margin:4px 0 6px">${pill(a.level)} &nbsp;${a.level === 'ok' ? 'All clear' : STATUS[a.level].label}</h3>${msg}</div>
+    <div><div class="label">Lifeline assessment · ${c.name}${info('m-explain')}</div><h3 style="margin:4px 0 6px">${pill(a.level)} &nbsp;${a.level === 'ok' ? 'All clear' : STATUS[a.level].label}</h3>${msg}</div>
     <div class="row" style="flex-direction:column;align-items:stretch">
       ${compact ? '<a class="btn" href="#assessment" onclick="runAssessment(true)">Assess my health →</a>' : ''}
       <button class="btn ${a.level === 'urgent' ? 'danger' : 'ghost'}" onclick="openReport()">Flight surgeon report</button>
@@ -1193,7 +1193,7 @@ function renderAssessment() {
   const a = A, c = crewById(state.active);
   let html = heroHTML(a, false);
   html += `<div class="row small muted" style="margin:-4px 0 16px">Mission day ${MISSION_DAY_TODAY} · ${ENVS[state.env].name} · ${c.name} · synthetic demonstration data · ${a.findings.length} finding${a.findings.length === 1 ? '' : 's'}</div>`;
-  if (!a.findings.length) html += `<div class="card"><h3>Nothing flagged</h3><p class="muted">AstroVitals checked every indicator against reference ranges and ${c.name}'s baseline, looked for combined patterns, and cross-checked cabin CO₂, radiation and crew symptoms. Keep logging daily so the baseline stays accurate.</p></div>`;
+  if (!a.findings.length) html += `<div class="card"><h3>Nothing flagged</h3><p class="muted">Lifeline checked every indicator against reference ranges and ${c.name}'s baseline, looked for combined patterns, and cross-checked cabin CO₂, radiation and crew symptoms. Keep logging daily so the baseline stays accurate.</p></div>`;
   a.findings.forEach((f, i) => {
     html += `<div class="finding edge-${f.level}">
       <div class="row between">${pill(f.level)}<span class="hint">${f.crewLevel ? learnLink('m-environment', '👥 Crew-wide') + ' · ' : ''}Source: ${f.source === 'Rules engine' ? learnLink('m-patterns', 'Rules engine') : esc(f.source)}</span></div>
@@ -1201,7 +1201,7 @@ function renderAssessment() {
       ${FINDING_LEARN[f.id] ? `<div style="margin-top:8px">${learnBtn(FINDING_LEARN[f.id])}</div>` : ''}
       ${f.evidence && f.evidence.length ? `<div class="evidence">${f.evidence.map(evHTML).join('')}</div>` : ''}
       ${f.chart || f.chartHab ? `<div class="cols-even" style="gap:10px;margin:6px 0 4px" id="fchart-${i}"></div>` : ''}
-      ${f.why ? `<div class="why-box"><div class="label" style="color:var(--accent)">Why AstroVitals flagged this</div><div style="margin-top:4px">${f.why}</div></div>` : ''}
+      ${f.why ? `<div class="why-box"><div class="label" style="color:var(--accent)">Why Lifeline flagged this</div><div style="margin-top:4px">${f.why}</div></div>` : ''}
       ${f.limits ? `<div class="limit-box"><b>${learnLink('m-explain', 'What this can\'t tell you')}:</b> ${f.limits}</div>` : ''}
       ${f.steps && f.steps.length ? `<div class="label" style="margin-top:12px">Recommended next steps</div><ol class="steps">${f.steps.map(s => `<li><div>${s}</div></li>`).join('')}</ol>` : ''}
       ${f.refs && f.refs.length ? `<div class="src">Sources: ${refLinks(f.refs)}</div>` : ''}
@@ -1282,7 +1282,7 @@ const hasGravity = () => ENVS[state.env].gravity !== 'Microgravity';
 
 // on Vercel (or uvicorn on localhost:8000) the backend lives at the same address, so connect automatically
 const AUTO_API = (/\.vercel\.app$/.test(location.hostname) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === '8000')) ? location.origin : '';
-let apiUrl = AUTO_API; try { apiUrl = localStorage.getItem('astrovitals-api') || AUTO_API; } catch (e) {}
+let apiUrl = AUTO_API; try { apiUrl = localStorage.getItem('Lifeline-api') || AUTO_API; } catch (e) {}
 let apiState = 'off';   // off | online | offline
 function setApiState(st) {
   apiState = st;
@@ -1859,7 +1859,7 @@ function renderEmergency() {
     <p class="sub">No active emergency. A critical reading or urgent symptom opens this page automatically. Someone collapsed or something's wrong? Start a guide below.</p>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${EM_PRIORITY.map(k => `<button class="card" style="text-align:left;cursor:pointer;border-color:${EM[k].private ? 'var(--accent2)' : 'rgba(248,81,73,.45)'}" onclick="openEmergency({main:'${k}'},{reason:'Started manually',mode:'bystander'})"><div style="font-size:24px">${EM[k].icon}</div><b>${esc(EM[k].title)}</b></button>`).join('')}</div>`;
   }
-  html += `<h3 style="margin:26px 0 8px">How AstroVitals decides it's an emergency</h3>
+  html += `<h3 style="margin:26px 0 8px">How Lifeline decides it's an emergency</h3>
     <div class="card"><table class="lt"><tr><th>Reading</th><th>Critical if</th><th>Re-measure timer</th></tr>
       <tr><td>Resting heart rate</td><td>Below 40 or above 130 bpm</td><td>2 min</td></tr>
       <tr><td>Blood pressure</td><td>Above 180/120, or systolic below 80</td><td>5 min (high), 2 min (low)</td></tr>
@@ -2067,7 +2067,7 @@ const METHOD = [
   { id: "m-missing", t: "Missing data", d: "A blank field is shown as <i>Not measured</i>, never as normal. If core daily readings (heart rate, blood pressure, temperature, SpO₂, sleep, mood, dose) are missing for 48 h, the assessment says so, because its picture is incomplete." },
   { id: "m-patterns", t: "Combined patterns (rules engine)", d: "Transparent detectors look for indicators changing <i>together</i>: poor recovery (HR up + sleep down + mood down), CO₂-linked symptoms, solar particle events, vision changes, dizziness after gravity change, possible infection and exercise shortfall. NASA notes spaceflight hazards interact and can amplify each other." },
   { id: "m-environment", t: "Environment & crew", d: "Symptoms are cross-checked against cabin CO₂, radiation monitors and what the rest of the crew is reporting. A symptom shared by several people at once points to the cabin, not the person." },
-  { id: "m-explain", t: "Status levels & limits", d: "<b>Nominal</b>: nothing to act on. <b>Monitor</b>: keep an eye on it and re-measure. <b>Needs review</b>: follow the steps and involve the crew medical officer. <b>Urgent</b>: act now and contact the flight surgeon. Every finding also says what it <i>can't</i> tell you: AstroVitals explains, it doesn't diagnose." },
+  { id: "m-explain", t: "Status levels & limits", d: "<b>Nominal</b>: nothing to act on. <b>Monitor</b>: keep an eye on it and re-measure. <b>Needs review</b>: follow the steps and involve the crew medical officer. <b>Urgent</b>: act now and contact the flight surgeon. Every finding also says what it <i>can't</i> tell you: Lifeline explains, it doesn't diagnose." },
   { id: "m-points", t: "Participation points", d: "Points reward taking part (logging, check-ins, following up on findings), never good numbers. Reporting a symptom earns the same as a symptom-free day, so nobody is tempted to hide problems or train through injury." }
 ];
 const METHOD_BY_ID = Object.fromEntries(METHOD.map(m => [m.id, m]));
@@ -2178,7 +2178,7 @@ function focusLearn(id) {
 function openReport() {
   const c = crewById(state.active), a = A = assess(state.active), env = ENVS[state.env], h = habLatest();
   const L = [];
-  L.push('ASTROVITALS · CREW HEALTH REPORT (synthetic demo)', `Crew: ${c.name}, ${c.role}`, `Mission day ${MISSION_DAY_TODAY} · ${env.name} · generated ${fmtDT(Date.now())}`, `Overall: ${STATUS[a.level].label.toUpperCase()}`, '');
+  L.push('Lifeline · CREW HEALTH REPORT (synthetic demo)', `Crew: ${c.name}, ${c.role}`, `Mission day ${MISSION_DAY_TODAY} · ${env.name} · generated ${fmtDT(Date.now())}`, `Overall: ${STATUS[a.level].label.toUpperCase()}`, '');
   L.push('FINDINGS'); if (!a.findings.length) L.push('  none');
   a.findings.forEach(f => { L.push(`  [${STATUS[f.level].label}] ${f.title}`, `      ${f.summary}`); });
   L.push('', 'LATEST READINGS (value · baseline · status)');
@@ -2255,8 +2255,8 @@ $('timerSubmit').onclick = submitRemeasure;
 $('timerHelp').onclick = () => { const t = stopTimer(); if (t) openEmergency(t.trig, { reason: 'Asked for help during the re-measure timer', crew: t.crew }); };
 $('timerOk').onclick = () => toast("Good. Please re-measure to stop the timer: \"I'm OK\" alone doesn't cancel it.");
 $('timerFields').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitRemeasure(); } });
-$('apiSave').onclick = async () => { apiUrl = $('apiUrl').value.trim(); try { localStorage.setItem('astrovitals-api', apiUrl); } catch (e) {} setApiState(apiUrl ? 'set' : 'off'); if (apiUrl) await testApi(); else $('apiStatus').textContent = 'Using built-in rules.'; };
-$('apiOff').onclick = () => { apiUrl = ''; try { localStorage.removeItem('astrovitals-api'); } catch (e) {} setApiState('off'); $('apiStatus').textContent = 'Using built-in rules only.'; };
+$('apiSave').onclick = async () => { apiUrl = $('apiUrl').value.trim(); try { localStorage.setItem('Lifeline-api', apiUrl); } catch (e) {} setApiState(apiUrl ? 'set' : 'off'); if (apiUrl) await testApi(); else $('apiStatus').textContent = 'Using built-in rules.'; };
+$('apiOff').onclick = () => { apiUrl = ''; try { localStorage.removeItem('Lifeline-api'); } catch (e) {} setApiState('off'); $('apiStatus').textContent = 'Using built-in rules only.'; };
 setApiState(apiUrl ? 'set' : 'off');
 $('resetBtn').onclick = () => { state = generate(state.scenario); save(); renderAll(); toast('Demo data reset'); };
 </script>
