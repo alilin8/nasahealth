@@ -278,7 +278,7 @@ def evalHealth(metrics: healthmetrics):
     critstate = [a for a in critalerts if a["level"] == "CRITICAL"]
     if critstate: #critical situation
         return{"status": "CRITICAL", "summary": "One or more critical health thresholds have been breached, medical attention needed as soon as possible.",
-               "recommendations" : ["[FILL THIS IN LATER WHEN WE FINISH RESEARCHING WHAT TO DO]"], "alerts": critalerts,
+               "recommendations" : ["See emergency tab immediately."], "alerts": critalerts,
                "measurement_plan": plan}
 
     #none of the critical metrics are exceeding or under the threshold, then we're somewhat safe (no immediate danger)
