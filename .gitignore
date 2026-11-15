@@ -1,0 +1,5 @@
+.env
+serviceacc.json
+*.json
+venv/
+__pycache__/
