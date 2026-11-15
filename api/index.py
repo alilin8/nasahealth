@@ -318,6 +318,7 @@ def evalHealth(metrics: healthmetrics):
 
         return {
             "status": status,
+            "source": "ai",
             "summary": ai_result.get("summary"),
             "recommendations": ai_result.get("recommendations", ["Maintain regular hydration, activity, and rest."]),
             "alerts": critalerts,
