@@ -1308,6 +1308,7 @@ const isoDate = t => { const d = new Date(t); return d.getFullYear() + '-' + Str
 const hasGravity = () => ENVS[state.env].gravity !== 'Microgravity';
 
 let apiUrl = ''; try { apiUrl = localStorage.getItem('astrovitals-api') || ''; } catch (e) {}
+if (!apiUrl && location.protocol.startsWith('http') && !/^(localhost|127\.)/.test(location.hostname)) apiUrl = location.origin;
 let apiState = 'off';   // off | online | offline
 function setApiState(st) {
   apiState = st;
