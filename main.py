@@ -75,7 +75,29 @@ class healthmetrics(BaseModel):
     days_since_gravity_change: Optional[int] = None  # days since launch/landing, if recent
     last_measured: dict[str, date] = {}       # interval metric -> date it was last measured
     symptoms: list[str] = []                  # e.g. ["chest_pain", "headache"]
+    remeasured: bool = False #true when remeasureed
+#timer table (seconds the frontend should wait for a re-measure, 0 means go straight to emergency tab)
+TIMER_SECONDS = {
+    "heart_rate": 120,
+    "bp_high": 300,
+    "bp_low" :120, 
+    "spo2": 120,
+    "resp_rate": 120,
+    "temp": 120,
+    "blood_sugar_high": 120,
+    "vision": 120,
+    "blood_sugar_low":0, #treat now
+    "radiation": 0,#treat now
+    "symptoms": 0,#treat now
 
+}
+# typical daily radiation dose per environment (mSv/day)
+TYPICAL_RAD = {"iss": 0.8, "moon": 1.4, "mars_transit": 1.8, "mars_surface": 0.64}
+
+RED_FLAG_SYMPTOMS = {
+    "chest_pain", "trouble_breathing", "fainting", "unresponsive", "stroke_signs",
+    "seizure", "confusion", "severe_headache", "self_harm_thoughts",
+}
 
 # ---------------------------------------------------------------------------
 # What should be measured today?
@@ -141,126 +163,110 @@ def measurementPlan(metrics: dict, today: Optional[date] = None):
 #Thresholds are general adult placeholder ranges; confirm with sources before the pitch.
 def checkHealthStats(metrics: dict):
     alerts = []
-    env = ENVIRONMENTS[metrics["environment"]]
     get = metrics.get
 
-    # ---- red-flag symptoms (critical even if all numbers look fine) ----
-    red_flags = {"chest_pain", "trouble_breathing", "fainting", "confusion", "stroke_signs", "seizure", "severe_headache", "sudden_vision_loss"}
-    found = red_flags & set(get("symptoms") or [])
-    if found:
-        alerts.append({"level": "CRITICAL", "metric": "symptoms", "msg": f"Red-flag symptom(s) reported: {', '.join(sorted(found))}."})
+    def crit(metric, timer_key, msg):
+        alerts.append({"level": "CRITICAL", "metric": metric, "timer_key": timer_key, "msg": msg})
 
-    # ================= DAILY =================
-    #spo2
-    if get("spo2") is not None:
-        if get("spo2") < 92:
-            alerts.append({"level": "CRITICAL", "metric": "spo2", "msg": "Hypoxia risk (SpO2 below 92%)."})
-        elif get("spo2") < 95:
-            alerts.append({"level": "MODERATE", "metric": "spo2", "msg": "SpO2 slightly below optimal range"})
+    def mod(metric, msg):
+        alerts.append({"level": "MODERATE", "metric": metric, "msg": msg})
 
-    # bp
-    sys, dia = get("systolic_bp"), get("diastolic_bp")
-    if sys is not None and dia is not None:
-        if sys > 160 or sys < 90 or dia > 100 or dia < 60:
-            alerts.append({"level": "CRITICAL", "metric": "blood_pressure", "msg": "Abnormal Blood Pressure range"})
-        elif sys > 140 or dia > 90:
-            alerts.append({"level": "MODERATE", "metric": "blood_pressure", "msg": "Elevated blood pressure detected"})
+    # ---------- red-flag symptoms (no timer) ----------
+    for s in sorted(RED_FLAG_SYMPTOMS & set(get("symptoms") or [])):
+        crit("symptoms", "symptoms", f"Red-flag symptom reported: {s.replace('_', ' ')}.")
 
-    # heart rate
+    # ---------- heart rate (bpm) ----------
     hr = get("heart_rate")
     if hr is not None:
-        if hr > 130 or hr < 45:
-            alerts.append({"level": "CRITICAL", "metric": "heart_rate", "msg": "Very abnormal heart rate, cardiac rhythm anomaly detected."})
-        elif hr > 100 or hr < 55:
-            alerts.append({"level": "MODERATE", "metric": "heart_rate", "msg": "Heart rate outside normal resting thresholds."})
+        if hr < 40 or hr > 130:
+            crit("heart_rate", "heart_rate", "Very abnormal resting heart rate.")
+        elif hr < 50 or hr > 100:
+            mod("heart_rate", "Resting heart rate outside the normal range.")
 
-    # respiratory rate
+    # ---------- blood pressure (mmHg) ----------
+    sys, dia = get("systolic_bp"), get("diastolic_bp")
+    if (sys is not None and sys > 180) or (dia is not None and dia > 120):
+        crit("blood_pressure", "bp_high", "Blood pressure above the 180/120 crisis level.")
+    elif sys is not None and sys < 80:
+        crit("blood_pressure", "bp_low", "Very low blood pressure.")
+    elif (sys is not None and sys >= 130) or (dia is not None and dia >= 80):
+        mod("blood_pressure", "Blood pressure above the normal range.")
+    elif (sys is not None and sys < 90) or (dia is not None and dia < 60):
+        mod("blood_pressure", "Blood pressure on the low side.")
+
+    # ---------- SpO2 (%) ----------
+    spo2 = get("spo2")
+    if spo2 is not None:
+        if spo2 < 92:
+            crit("spo2", "spo2", "Blood oxygen below 92%.")
+        elif spo2 < 95:
+            mod("spo2", "Blood oxygen slightly below the normal 95-100% range.")
+
+    # ---------- respiratory rate (breaths/min) ----------
     rr = get("resp_rate")
     if rr is not None:
-        if rr < 8 or rr > 30:
-            alerts.append({"level": "CRITICAL", "metric": "resp_rate", "msg": "Breathing rate dangerously abnormal."})
+        if rr < 8 or rr > 25:
+            crit("resp_rate", "resp_rate", "Breathing rate dangerously abnormal.")
         elif rr < 12 or rr > 20:
-            alerts.append({"level": "MODERATE", "metric": "resp_rate", "msg": "Breathing rate outside normal resting range (12-20)."})
+            mod("resp_rate", "Breathing rate outside the normal 12-20 range.")
 
-    #temp
+    # ---------- body temperature (C) ----------
     temp = get("temp")
     if temp is not None:
-        if temp > 38.5 or temp < 35.0:
-            alerts.append({"level": "CRITICAL", "metric": "temp", "msg": "Abnormal body temperature detected."})
+        if temp > 39.4 or temp < 35.0:
+            crit("temp", "temp", "Dangerous body temperature.")
         elif temp > 37.5 or temp < 36.0:
-            alerts.append({"level": "MODERATE", "metric": "temp", "msg": "Body temperature slightly outside normal range."})
+            mod("temp", "Body temperature outside the normal range.")
 
-    # sleep
-    if get("sleep") is not None:
-        if get("sleep") < 5:
-            alerts.append({"level": "MODERATE", "metric": "sleep", "msg": "Severe sleep shortage (under 5 h)."})
-        elif get("sleep") < 6.5:
-            alerts.append({"level": "MODERATE", "metric": "sleep", "msg": "Short sleep (under 6.5 h)."})
-
-    # mood (one rating is never a diagnosis; trends matter)
-    if get("mentalhealthormood") is not None and get("mentalhealthormood") <= 2:
-        alerts.append({"level": "MODERATE", "metric": "mentalhealthormood", "msg": "Low mood reported; check in with crew / flight surgeon if it continues."})
-
-    # hydration (placeholder: real target is the individual fluid plan)
-    if get("hydration") is not None and get("hydration") < 1.5:
-        alerts.append({"level": "MODERATE", "metric": "hydration", "msg": "Low fluid intake today."})
-
-    # radiation: compare with what's normal for THIS environment.
-    # (The old 0.05 mSv/day limit is NASA's cap on EXTRA dose from onboard nuclear
-    #  technology, not total daily dose; ISS crews get ~0.8 mSv/day naturally, so it
-    #  flagged every single day as CRITICAL.)
-    rad = get("radiation")
-    if rad is not None:
-        typical = env["typical_rad"]
-        if rad > typical * 5:
-            alerts.append({"level": "CRITICAL", "metric": "radiation", "msg": "Radiation spike: possible solar particle event. Go to the shielded area."})
-        elif rad > typical * 1.5:
-            alerts.append({"level": "MODERATE", "metric": "radiation", "msg": "Radiation dose higher than usual for this environment."})
-
-    # exercise (placeholder: real target is the crew member's prescription)
-    if get("exercise") is not None and get("exercise") < 60 and "pain" not in (get("symptoms") or []):
-        alerts.append({"level": "MODERATE", "metric": "exercise", "msg": "Below daily exercise target (bone/muscle loss countermeasure)."})
-
-    # ================= INTERVAL (only checked when measured) =================
-    # blood sugar
+    # ---------- blood glucose (mg/dL) ----------
     bs = get("blood_sugar")
     if bs is not None:
-        if bs < 54 or bs > 300:
-            alerts.append({"level": "CRITICAL", "metric": "blood_sugar", "msg": "Dangerous blood sugar level."})
+        if bs < 54:
+            crit("blood_sugar", "blood_sugar_low", "Blood sugar below 54 mg/dL.")
+        elif bs > 300:
+            crit("blood_sugar", "blood_sugar_high", "Blood sugar above 300 mg/dL.")
         elif bs < 70 or bs > 180:
-            alerts.append({"level": "MODERATE", "metric": "blood_sugar", "msg": "Blood sugar outside normal range."})
+            mod("blood_sugar", "Blood sugar outside the normal range.")
 
-    # motion sickness (0-10)
-    ms = get("motionsickness")
-    if ms is not None:
-        if ms >= 8:
-            alerts.append({"level": "MODERATE", "metric": "motionsickness", "msg": "Severe motion sickness: risk of dehydration; avoid vehicle operation."})
-        elif ms >= 4:
-            alerts.append({"level": "MODERATE", "metric": "motionsickness", "msg": "Moderate motion sickness."})
+    # ---------- radiation (mSv/day, vs. this environment) ----------
+    rad = get("radiation")
+    if rad is not None:
+        typical = TYPICAL_RAD.get(get("environment", "iss"), 0.8)
+        if rad > typical * 5:
+            crit("radiation", "radiation", "Radiation spike: possible solar particle event.")
+        elif rad > typical * 1.5:
+            mod("radiation", "Radiation dose higher than usual for this environment.")
 
-    # reaction time / cognition (placeholders until the in-app test is defined)
-    if get("reactiontime") is not None and get("reactiontime") > 0.5:
-        alerts.append({"level": "MODERATE", "metric": "reactiontime", "msg": "Slower reaction time: avoid critical tasks until rested."})
-    if get("cognitivescore") is not None and get("cognitivescore") < 60:
-        alerts.append({"level": "MODERATE", "metric": "cognitivescore", "msg": "Lower cognitive test score."})
-
-    # grip strength: really needs a personal baseline; absolute check is a placeholder
-    if get("gripstrength") is not None and get("gripstrength") < 20:
-        alerts.append({"level": "MODERATE", "metric": "gripstrength", "msg": "Low grip strength: possible muscle loss or injury."})
-
-    # balance: only meaningful in gravity
-    if get("balance") is not None and env["gravity"] and get("balance") < 0.5:
-        alerts.append({"level": "MODERATE", "metric": "balance", "msg": "Reduced balance: avoid driving/EVA until reassessed."})
-
-    # vision (SANS): 0 none, 1 mild, 2 clear change, 3 sudden loss
+    # ---------- vision (0 none, 1 mild, 2 clear change, 3 sudden loss) ----------
     v = get("vision")
     if v is not None:
         if v >= 3:
-            alerts.append({"level": "CRITICAL", "metric": "vision", "msg": "Sudden vision loss reported."})
+            crit("vision", "vision", "Sudden vision loss reported.")
         elif v >= 1:
-            alerts.append({"level": "MODERATE", "metric": "vision", "msg": "Vision changes and or SANS indicators reported; schedule eye imaging (OCT/ultrasound)."})
+            mod("vision", "Vision change reported: possible SANS, schedule eye imaging.")
+
+    # ---------- never critical: moderate only ----------
+    if get("sleep") is not None and get("sleep") < 7:
+        mod("sleep", "Less than the recommended 7 hours of sleep.")
+    if get("mentalhealthormood") is not None and get("mentalhealthormood") <= 3:
+        mod("mentalhealthormood", "Mood lower than usual.")
+    if get("hydration") is not None and get("hydration") < 1.5:
+        mod("hydration", "Low fluid intake today.")
+    if get("exercise") is not None and get("exercise") < 80:
+        mod("exercise", "Below the daily exercise target (~90 min).")
+    if get("motionsickness") is not None and get("motionsickness") >= 2:
+        mod("motionsickness", "Motion sickness" + (" with nausea: no vehicle operation." if get("motionsickness") >= 6 else "."))
+    if get("reactiontime") is not None and get("reactiontime") >= 0.30:
+        mod("reactiontime", "Slower than rested reaction time: avoid critical tasks.")
+    if get("cognitivescore") is not None and get("cognitivescore") < 60:
+        mod("cognitivescore", "Lower cognitive test score.")
+    if get("gripstrength") is not None and get("gripstrength") < 20:
+        mod("gripstrength", "Low grip strength: possible muscle loss or injury.")
+    if get("balance") is not None and get("environment") in ("moon", "mars_surface") and get("balance") < 0.9:
+        mod("balance", "Reduced balance: avoid driving or spacewalks until re-checked.")
 
     return alerts
+
 
 
 #ai overview
