@@ -268,7 +268,7 @@ dl.facts dd{margin:2px 0 0}
   <div class="demo-strip">
     <b>Demo mode</b> · synthetic mission data ·
     <label>Scenario <select id="scenarioSelect" aria-label="Demo scenario"></select></label>
-    <span id="scenarioStory" class="muted"></span> <a class="learn-link" href="#learn-scenarios">What to look for →</a>
+    <span id="scenarioStory" class="muted"></span>
   </div>
 </header>
 
@@ -422,33 +422,6 @@ dl.facts dd{margin:2px 0 0}
   <h3 class="sec" id="learn-sec-method">How AstroVitals reasons</h3>
   <div class="grid lgrid" id="method" style="margin-top:10px"></div>
 
-  <h3 class="sec">More</h3>
-  <div class="cols-even" style="margin-top:10px">
-    <div class="card learn-target" id="learn-scenarios" data-title="Demo scenarios">
-      <h3>Demo scenarios (for judges)</h3>
-      <div id="scenarioGuide" class="small"></div>
-    </div>
-    <div class="card learn-target" id="learn-ai" data-title="Plug in an AI model">
-      <h3>Plug in an AI model</h3>
-      <p class="small">The rules engine is transparent and works offline. A trained model can add findings alongside it: register it and its output appears on the Assessment page, labeled with the model's name. The built-in <b>anomaly score</b> measures how far today's readings sit from this person's baseline (0 = typical, 100 = very unusual) and never creates findings on its own.</p>
-<pre class="code">AstroVitals.registerModel({
-  name: 'Recovery risk model v1',
-  run(features) {
-    // features: { crewId, missionDay, env, latest, baseline, z, delta5,
-    //   symptoms48h, symptoms7d, habitat: { co2, co2_7d, areaDose }, crewSymptoms48h }
-    const p = myModel.predict(features);
-    return {
-      score: p,                       // 0–1, shown as a meter
-      findings: p > 0.7 ? [{ level: 'review',
-        title: 'Model: elevated recovery risk',
-        summary: '…', keys: ['hr','sleep'],
-        why: '…', limits: '…', steps: ['…'] }] : []
-    };
-  }
-});</pre>
-      <p class="hint">Currently connected: <span id="modelList"></span></p>
-    </div>
-  </div>
   <div class="card learn-target" id="learn-sources" data-title="Sources" style="margin-top:14px"><h3>Sources</h3><ul class="clean small" id="sourceList"></ul></div>
 </section>
 </main>
@@ -1223,7 +1196,7 @@ function renderAssessment() {
   if (!a.findings.length) html += `<div class="card"><h3>Nothing flagged</h3><p class="muted">AstroVitals checked every indicator against reference ranges and ${c.name}'s baseline, looked for combined patterns, and cross-checked cabin CO₂, radiation and crew symptoms. Keep logging daily so the baseline stays accurate.</p></div>`;
   a.findings.forEach((f, i) => {
     html += `<div class="finding edge-${f.level}">
-      <div class="row between">${pill(f.level)}<span class="hint">${f.crewLevel ? learnLink('m-environment', '👥 Crew-wide') + ' · ' : ''}Source: ${f.source === 'Rules engine' ? learnLink('m-patterns', 'Rules engine') : learnLink('ai', esc(f.source))}</span></div>
+      <div class="row between">${pill(f.level)}<span class="hint">${f.crewLevel ? learnLink('m-environment', '👥 Crew-wide') + ' · ' : ''}Source: ${f.source === 'Rules engine' ? learnLink('m-patterns', 'Rules engine') : esc(f.source)}</span></div>
       <h3>${esc(f.title)}</h3><div class="muted">${esc(f.summary)}</div>
       ${FINDING_LEARN[f.id] ? `<div style="margin-top:8px">${learnBtn(FINDING_LEARN[f.id])}</div>` : ''}
       ${f.evidence && f.evidence.length ? `<div class="evidence">${f.evidence.map(evHTML).join('')}</div>` : ''}
@@ -1235,8 +1208,8 @@ function renderAssessment() {
     </div>`;
   });
   // model panel
-  html += `<div class="card"><div class="row between"><h3>Connected models</h3><a class="small learn-link" href="#learn-ai">How to plug in your own model →</a></div>
-    ${a.models.map(m => `<div style="margin-top:10px"><div class="row between small"><span>${esc(m.name)}${info('ai')}</span><span class="mono">${m.score != null ? (m.score * 100).toFixed(0) + ' / 100' : '—'}</span></div>
+  html += `<div class="card"><div class="row between"><h3>Connected models</h3></div>
+    ${a.models.map(m => `<div style="margin-top:10px"><div class="row between small"><span>${esc(m.name)}</span><span class="mono">${m.score != null ? (m.score * 100).toFixed(0) + ' / 100' : '—'}</span></div>
       <div class="meter" style="margin-top:4px"><div style="width:${(m.score || 0) * 100}%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div></div>`).join('')}
     <p class="hint" style="margin-bottom:0">Score = how far today's readings sit from this crew member's normal (0 = typical, 100 = very unusual). It adds context and doesn't create findings on its own.</p></div>`;
   $('assessOut').innerHTML = html;
@@ -1307,8 +1280,9 @@ const PREFLIGHT_GRIP = { c1: 42, c2: 38, c3: 46, c4: 35 };
 const isoDate = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const hasGravity = () => ENVS[state.env].gravity !== 'Microgravity';
 
-let apiUrl = ''; try { apiUrl = localStorage.getItem('astrovitals-api') || ''; } catch (e) {}
-if (!apiUrl && location.protocol.startsWith('http') && !/^(localhost|127\.)/.test(location.hostname)) apiUrl = location.origin;
+// on Vercel (or uvicorn on localhost:8000) the backend lives at the same address, so connect automatically
+const AUTO_API = (/\.vercel\.app$/.test(location.hostname) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === '8000')) ? location.origin : '';
+let apiUrl = AUTO_API; try { apiUrl = localStorage.getItem('astrovitals-api') || AUTO_API; } catch (e) {}
 let apiState = 'off';   // off | online | offline
 function setApiState(st) {
   apiState = st;
@@ -2175,8 +2149,6 @@ function renderLearn() {
   $('hazards').innerHTML = HAZARDS.map(h => `<div class="card learn-target" id="learn-hz-${h.k}" data-title="${esc(h.n)}"><div class="row between"><span style="font-size:28px">${h.e}</span><span class="mono" style="font-size:22px;color:var(--accent)">${h.k}</span></div><h3 style="margin-top:6px">${h.n}</h3><div class="hint">${h.t}</div>
     <div style="margin-top:8px">${Object.entries(CONDITIONS).filter(([, c]) => c.hz.includes(h.k)).map(([id, c]) => learnLink(id, `<span class="tag">${c.e} ${c.name}</span>`, '')).join('')}</div><div class="src">${refLinks(['hazards'])}</div></div>`).join('');
   $('method').innerHTML = METHOD.map((m, i) => `<div class="card learn-target" id="learn-${m.id}" data-title="${esc(m.t)}"><div class="row" style="gap:10px"><span class="mono" style="color:var(--accent);font-weight:700">${String(i + 1).padStart(2, '0')}</span><h3 style="margin:0">${m.t}</h3></div><p class="small" style="margin:8px 0 0">${m.d}</p></div>`).join('');
-  $('scenarioGuide').innerHTML = Object.entries(SCENARIOS).map(([k, s]) => `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row between"><b>${s.name}</b><button class="btn ghost sm" onclick="setScenario('${k}')">Load</button></div><div class="muted">${s.look}</div></div>`).join('');
-  $('modelList').textContent = MODELS.map(m => m.name).join(', ');
   $('sourceList').innerHTML = Object.values(REFS).map(r => `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t}</a></li>`).join('') +
     '<li class="muted">Typical daily doses: ISS ≈ 0.8 mSv/day (≈300 mSv/yr); lunar surface ≈ 1.4 mSv/day (Chang\'e-4 LND); Mars transit ≈ 1.8 and Mars surface ≈ 0.64 mSv/day (MSL RAD). Rounded, for illustration.</li>' +
     '<li class="muted">Vital-sign reference ranges are general adult values used as placeholders. A real deployment would use crew-specific, flight-surgeon-approved limits.</li>';
@@ -2186,7 +2158,7 @@ function renderLearn() {
     grp('Measurements', Object.keys(IND).filter(k => k !== 'dia' && k !== 'vis').map(k => [k, k === 'sys' ? 'Blood pressure' : IND[k].short]).concat([['vision', '👁️ Vision check']])) +
     grp('Hazards', HAZARDS.map(h => ['hz-' + h.k, h.k + ' · ' + h.n])) +
     grp('Method', METHOD.map(m => [m.id, m.t])) +
-    grp('More', [['scenarios', 'Demo scenarios'], ['ai', 'Plug in an AI model'], ['sources', 'Sources']]);
+    grp('More', [['sources', 'Sources']]);
 }
 function filterLearn(q) {
   q = q.trim().toLowerCase(); let shown = 0;
