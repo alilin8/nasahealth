@@ -35,8 +35,8 @@ h3{font-size:16px}
 header{position:sticky;top:0;z-index:20;background:rgba(10,14,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 24px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.2px}
-.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 4px var(--accent)}}
+.brand .logo{color:var(--accent);flex:none;overflow:visible;filter:drop-shadow(0 0 5px var(--accent));animation:pulse 2.4s infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 1px var(--accent))}}
 .brand small{font-weight:400;color:var(--muted);font-size:13px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
 .controls label{display:flex;align-items:center;gap:6px}
@@ -245,7 +245,7 @@ dl.facts dd{margin:2px 0 0}
 
 <header>
   <div class="topbar">
-    <div class="brand"><span class="dot"></span>Lifeline <small>health decision support</small></div>
+    <div class="brand"><svg class="logo" viewBox="0 0 36 26" width="34" height="25" aria-hidden="true"><path d="M6 20L18 13L30 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".75"/><path d="M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z" fill="currentColor"/></svg>Lifeline <small>health decision support</small></div>
     <div class="controls">
       <span class="chip mono" id="missionChip">MISSION DAY —</span>
       <span class="chip" id="delayChip">Comms delay —</span>
