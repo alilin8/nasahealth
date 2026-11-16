@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 26'><path d='M6 20L18 13L30 6' stroke='%2358a6ff' stroke-width='1.6' stroke-linecap='round'/><path d='M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z' fill='%2358a6ff'/></svg>">
 <title>Lifeline — Astronaut Health Decision Support</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -35,7 +36,7 @@ h3{font-size:16px}
 header{position:sticky;top:0;z-index:20;background:rgba(10,14,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 24px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.2px}
-.brand .logo{color:var(--accent);flex:none;overflow:visible;filter:drop-shadow(0 0 5px var(--accent));animation:pulse 2.4s infinite}
+.brand .logo{color:var(--accent);flex:none;filter:drop-shadow(0 0 5px var(--accent));animation:pulse 2.4s infinite}
 @keyframes pulse{50%{filter:drop-shadow(0 0 1px var(--accent))}}
 .brand small{font-weight:400;color:var(--muted);font-size:13px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
@@ -237,6 +238,43 @@ dl.facts dd{margin:2px 0 0}
 .seg button.on{background:var(--panel3);color:var(--text);font-weight:600}
 .sym-group{margin:10px 0 4px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .due{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-left:6px}
+.explorer{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:14px;align-items:start}
+.ex-list{display:grid;grid-template-columns:1fr;gap:6px;max-height:640px;overflow:auto;padding-right:4px}
+.ex-tile{text-align:left;background:var(--panel);border:1px solid var(--line);border-left:3px solid transparent;border-radius:10px;padding:9px 12px;color:var(--text);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,background .15s}
+.ex-tile:hover{border-color:#34446a}
+.ex-tile.sel{border-color:var(--accent);border-left-color:var(--accent);background:rgba(88,166,255,.08)}
+.ex-tile .meta{font-size:12px;color:var(--muted)}
+#condExplorer .ex-list{max-height:none}
+.ex-detail{position:sticky;top:150px;min-height:300px;animation:fade .2s ease}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fact{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fact p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.ridge{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.ridge .letter{font-family:ui-monospace,monospace;font-size:34px;font-weight:700;color:var(--accent);line-height:1;text-shadow:0 0 12px rgba(88,166,255,.35)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}
+.flow .step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.flow .step .num{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:var(--accent)}
+.flow .step:not(:nth-child(4n)):not(:last-child)::after{content:"";position:absolute;right:-12px;top:22px;width:10px;height:2px;background:var(--accent);opacity:.6}
+@media (max-width:1000px){.explorer{grid-template-columns:1fr}.ex-list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-height:none}.ex-detail{position:static}.ridge{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.flow{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.flow .step::after{display:none}.fact-grid{grid-template-columns:1fr}}
+/* emergency */
+#navEmergency::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--urgent);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--urgent)}
+.em-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.em-cat{border-top:3px solid var(--c)}
+.em-cat h3{margin:0}
+.em-start{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:8px;color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,transform .1s}
+.em-start:hover{border-color:var(--c);transform:translateX(2px)}
+.em-start b{display:block;font-size:14.5px}
+.em-start span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.em-cat-tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:2px 9px}
+.em-gtile{border-left-color:var(--c)}
+.em-gtile.sel{border-color:var(--c);border-left-color:var(--c);background:rgba(255,255,255,.04)}
+.em-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.em-col{background:var(--panel2);border:1px solid var(--line);border-top:3px solid;border-radius:10px;padding:12px 14px}
+.em-ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
+.em-ol li{margin:5px 0}
+.em-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.em-list-head{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 2px;color:var(--c)}
+#conditions,#howTo,#hazards,#method{align-items:start}
 .lt th,.lt td{text-align:left;white-space:normal}
 #backBtn{position:fixed;right:22px;bottom:22px;z-index:45;display:none;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 </style>
@@ -262,8 +300,8 @@ dl.facts dd{margin:2px 0 0}
     <a href="#body">Body Map</a>
     <a href="#trends">Trends</a>
     <a href="#routine">Routine</a>
-    <a href="#learn">Learn &amp; Method</a>
-    <a href="#emergency" id="navEmergency" style="color:#ff9c95">🚨 Emergency</a>
+    <a href="#learn">Learn</a>
+    <a href="#emergency" id="navEmergency" style="color:#ff9c95">Emergency</a>
   </nav>
   <div class="demo-strip">
     <b>Demo mode</b> · synthetic mission data ·
@@ -317,7 +355,7 @@ dl.facts dd{margin:2px 0 0}
     </div>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row between"><h3>Shared symptoms: last 48 hours <a class="learn-link info" href="#learn-m-environment" aria-label="Learn why shared symptoms matter">i</a></h3><span class="hint">A symptom reported by several crew at once can point to the cabin, not the person.</span></div>
+    <div class="row between"><h3>Shared symptoms: last 48 hours</h3><span class="hint">A symptom reported by several crew at once can point to the cabin, not the person.</span></div>
     <div style="overflow-x:auto;margin-top:10px" id="symMatrix"></div>
   </div>
 </section>
@@ -325,12 +363,12 @@ dl.facts dd{margin:2px 0 0}
 <!-- =================== LOG =================== -->
 <section class="view" id="view-log">
   <h2>Log vitals &amp; symptoms</h2>
-  <p class="sub">Logging as <b id="logWho"></b>. Leave a field blank if you didn't measure it: it will show as <a class="learn-link term" href="#learn-m-missing"><i>Not measured</i></a>, never as normal.</p>
+  <p class="sub">Logging as <b id="logWho"></b>. Leave a field blank if you didn't measure it: it will show as <i>Not measured</i>, never as normal.</p>
   <form id="logForm" novalidate>
     <div class="form-grid" id="formFields"></div>
     <div class="card" style="margin-top:12px">
       <h3>Symptoms right now <a class="learn-link info" href="#learn-sec-conditions" aria-label="What symptoms can mean">i</a></h3>
-      <p class="hint" style="margin-top:0">Tap any you have. Reporting symptoms earns the same points as a clean day (<a class="learn-link" href="#learn-m-points">how points work</a>): honest data keeps the crew safe. Not sure what a symptom can mean? <a class="learn-link" href="#learn-sec-conditions">See conditions &amp; risks</a>.</p>
+      <p class="hint" style="margin-top:0">Tap any you have. Reporting symptoms earns the same points as a clean day: honest data keeps the crew safe. Not sure what a symptom can mean? <a class="learn-link" href="#learn-sec-conditions">See conditions &amp; risks</a>.</p>
       <div class="sym-grid" id="symGrid"></div>
       <textarea name="notes" placeholder="Notes (optional): what you were doing, how you feel…" style="width:100%;margin-top:12px;min-height:60px"></textarea>
     </div>
@@ -387,7 +425,7 @@ dl.facts dd{margin:2px 0 0}
         <div style="text-align:right"><div class="big" id="streakTxt">0</div><div class="hint">day logging streak</div></div>
       </div>
       <div class="xpbar"><div id="xpFill" style="width:0"></div></div>
-      <div class="limit-box"><b><a class="learn-link" href="#learn-m-points">How points work</a>:</b> you earn points for taking part (logging, completing check-ins, following up on findings), never for having "good" numbers. Reporting a symptom earns the same as a symptom-free day, so nobody is tempted to hide problems or train through an injury.</div>
+      <div class="limit-box"><b>How points work:</b> you earn points for taking part (logging, completing check-ins, following up on findings), never for having "good" numbers. Reporting a symptom earns the same as a symptom-free day, so nobody is tempted to hide problems or train through an injury.</div>
       <h3 style="margin-top:14px">Badges</h3>
       <div class="row" id="badges" style="margin-top:8px"></div>
     </div>
@@ -402,7 +440,7 @@ dl.facts dd{margin:2px 0 0}
 <!-- =================== LEARN =================== -->
 <section class="view" id="view-learn">
   <div class="row between">
-    <div><h2>Learn &amp; method</h2><p class="sub" style="margin:0">Tap any <span class="learn-link info" style="pointer-events:none">i</span> or underlined term elsewhere in the app to jump straight to its explainer here.</p></div>
+    <div><h2>Learn</h2><p class="sub" style="margin:0">Pick a topic on the left to read it on the right. Any <span class="learn-link info" style="pointer-events:none">i</span> or underlined term elsewhere in the app jumps straight here.</p></div>
     <input id="learnSearch" type="search" placeholder="Search topics: CO₂, SANS, sleep…" aria-label="Search Learn and Method" style="min-width:290px">
   </div>
   <div class="card" id="learnIndex" style="margin:14px 0 6px"></div>
@@ -410,19 +448,17 @@ dl.facts dd{margin:2px 0 0}
 
   <h3 class="sec" id="learn-sec-conditions">Conditions &amp; risks</h3>
   <p class="hint" style="margin:0 0 10px">What can go wrong on a long mission, how to spot it, and what to do.</p>
-  <div class="grid lgrid" id="conditions"></div>
+  <div class="explorer" id="condExplorer"></div>
 
   <h3 class="sec" id="learn-sec-measures">Measurements</h3>
-  <p class="hint" style="margin:0 0 10px">How to take each reading, why it matters in space, and what reference range Lifeline uses.</p>
-  <div class="grid" id="howTo"></div>
+  <p class="hint" style="margin:0 0 10px">How to take each reading, why it matters in space, its healthy range and when it becomes critical.</p>
+  <div class="explorer" id="measExplorer"></div>
 
   <h3 class="sec" id="learn-sec-hazards">The 5 hazards of human spaceflight (RIDGE)</h3>
-  <div class="grid" id="hazards" style="margin-top:10px"></div>
+  <div class="ridge" id="hazards"></div>
 
-  <h3 class="sec" id="learn-sec-method">How Lifeline reasons</h3>
-  <div class="grid lgrid" id="method" style="margin-top:10px"></div>
 
-  <div class="card learn-target" id="learn-sources" data-title="Sources" style="margin-top:14px"><h3>Sources</h3><ul class="clean small" id="sourceList"></ul></div>
+  <details class="card learn-target" id="learn-sources" style="margin-top:18px"><summary style="cursor:pointer"><b>Sources</b> <span class="hint">· every NASA, CSA and clinical source used in Lifeline</span></summary><ul class="clean small" id="sourceList" style="margin-top:10px"></ul></details>
 </section>
 </main>
 
@@ -552,13 +588,13 @@ const IND = {
     ref: (v, e) => (e && e.hrCtx === 'exercise') ? 'none'
       : (v < 40 || v > 130) ? 'urgent' : (v < 50 || v > 100) ? 'watch' : 'ok',
     band: () => [50, 100], bandNote: 'General adult resting range 50–100 bpm (trained astronauts often sit lower; your baseline matters more).',
-    why: 'Gravity being low causes fluids to move up towards the head, meaning the heart does less overall work. This results in it deconditioning. If your resting heart rate goes above your baseline it can be a sign of stress and not being able to recover properly, as well as some sort of illness.',
+    why: 'In low gravity, fluid shifts toward the head and the heart does less work, so it can decondition. A resting heart rate rising above your baseline can also signal poor recovery, stress or illness.',
     how: 'On waking, before getting up, wear the pulse oximeter for 60 s. Choose "after exercise" if you measured within 30 min of a workout.',
     src: ['risks'] },
   sys: { name: 'Systolic blood pressure', short: 'Systolic', unit: 'mmHg', step: 1, min: 60, max: 250, dec: 0, floor: 5,
     ref: v => (v > 180 || v < 80) ? 'urgent' : (v >= 130 || v < 90) ? 'watch' : 'ok',
-    band: () => [90, 129], bandNote: 'General adult range is 90-129 mmHg',
-    why: 'In the scenario that gravity isn’t pulling blood downwards toward your feet, your body’s regulation of blood pressure will adapt. Then, after landing on a place with gravity, such as Mars or the Moon, that change can cause fainting while standing or dizziness because of the adaptation to no gravity. This is called orthostatic intolerance.',
+    band: () => [90, 129], bandNote: 'General adult range 90–129 mmHg.',
+    why: 'Without gravity pulling blood toward the feet, blood-pressure regulation adapts. After landing on the Moon or Mars, that adaptation can cause dizziness or fainting when standing (orthostatic intolerance).',
     how: 'Seated or strapped in, arm supported at heart level, automatic cuff. Take two readings 1 minute apart.',
     src: ['risks'] },
   dia: { name: 'Diastolic blood pressure', short: 'Diastolic', unit: 'mmHg', step: 1, min: 30, max: 150, dec: 0, floor: 4,
@@ -567,13 +603,13 @@ const IND = {
     why: 'The pressure between heartbeats, recorded with systolic pressure.', how: 'Recorded by the same cuff reading.', src: ['risks'] },
   spo2: { name: 'Blood oxygen (SpO₂)', short: 'SpO₂', unit: '%', step: 1, min: 70, max: 100, dec: 0, floor: 1,
     ref: v => v < 92 ? 'urgent' : v < 95 ? 'watch' : 'ok',
-    band: () => [95, 100], bandNote: 'General adult range is 95-100%.',
-    why: 'This shows how well your lungs are able to load up on oxygen. It helps us tell apart whether a situation is from breathing or the quality of the air, along with the help of cabin O₂/CO₂ sensors.',
+    band: () => [95, 100], bandNote: 'General adult range 95–100%.',
+    why: 'Shows how well your lungs load oxygen. Combined with cabin O₂/CO₂ sensors it helps separate a breathing problem from an air-quality problem.',
     how: 'Fingertip pulse oximeter at rest, warm hands, 30 s steady reading.', src: ['co2'] },
   temp: { name: 'Body temperature', short: 'Temperature', unit: '°C', step: 0.1, min: 32, max: 43, dec: 1, floor: 0.2,
     ref: v => (v > 39.4 || v < 35) ? 'urgent' : (v > 37.5 || v < 36.0) ? 'watch' : 'ok',
     band: () => [36.1, 37.5], bandNote: 'General adult range 36.1–37.5 °C.',
-    why: 'A side effect of spaceflight is that the immune system changes. This can then cause viruses that were previously dormant to activate again, thus making infections a huge risk. Also, before exercise has a different temperature than after exercise, as well as during it.',
+    why: 'Spaceflight changes the immune system and dormant viruses can reactivate, so infections are possible. Core temperature also runs higher during and after exercise in microgravity.',
     how: 'Oral thermometer at rest, not within 30 min of exercise or a hot drink.', src: ['risks'] },
   glu: { name: 'Blood glucose', short: 'Glucose', unit: 'mg/dL', step: 1, min: 20, max: 600, dec: 0, floor: 8,
     ref: (v, e) => {
@@ -581,66 +617,66 @@ const IND = {
       if (v < 70 || v > 180) return 'watch';
       return (e && e.gluCtx === 'fasting' && v >= 100) ? 'watch' : 'ok';
     },
-    band: () => [70, 139], bandNote: 'Fasting should be 70-99 mg/dL. For after a meal or at a random time, anything below 140 mg/dL is fine for the average adult.',
-    why: 'High and low glucose are both very possible, considering that spaceflight reduces insulin sensitivity and that astronauts usually eat less than they planned to.',
+    band: () => [70, 139], bandNote: 'Fasting 70–99 mg/dL; after a meal or random below 140 mg/dL (general adult values).',
+    why: 'Astronauts often eat less than planned, and spaceflight can reduce insulin sensitivity, so both low and high glucose are possible.',
     how: 'Fingerstick glucometer. Always record whether you were fasting, 2 h after a meal, or random.', src: ['risks'] },
   sleep: { name: 'Sleep', short: 'Sleep', unit: 'h', step: 0.25, min: 0, max: 16, dec: 1, floor: 0.5,
     ref: v => v < 7 ? 'watch' : 'ok',
     band: () => [7, 9], bandNote: 'Common adult target 7–9 h.',
-    why: 'Many things can mess with someone’s sleep, including light, stress from work as well as other sources, sound, and a day/night cycle in orbit made up of 90 minutes. Bad sleep then has direct influences on how your mood is and reaction time, which both play huge roles when you make decisions. ',
+    why: 'Noise, light, a 90-minute day/night cycle in orbit, workload and stress all disrupt sleep, and poor sleep affects mood, reaction time and decision-making.',
     how: 'Hours slept in your last sleep period, from your wearable or best estimate.', src: ['hazards'] },
   mood: { name: 'Mood', short: 'Mood', unit: '/5', step: 1, min: 1, max: 5, dec: 0, floor: 0.5,
     ref: v => v <= 3 ? 'watch' : 'ok',
-    band: () => [4, 5], bandNote: 'Self-rating by a smiley face system including full frown, slight frown, neutral, slight smile, and full smile.',
-    why: 'A difficult part of being an astronaut is being away from home. That, plus being confined all the time can ruin your mood and stress levels, which then starts fights throughout the crew.',
+    band: () => [4, 5], bandNote: 'Self-rating 1 (very low) to 5 (great). One rating is never a diagnosis: the trend matters.',
+    why: 'Isolation, confinement and distance from Earth can bring stress, low mood and crew conflict. A change from your usual rating matters more than any single number.',
     how: 'Rate how you feel right now, 1 = very low, 5 = great.', src: ['hazards'] },
   ex: { name: 'Exercise vs. prescription', short: 'Exercise', unit: 'min', step: 5, min: 0, max: 400, dec: 0, floor: 10,
     ref: (v, e, c) => {
       if (e && (e.symptoms || []).includes('pain')) return 'none';
       return v < 0.9 * (c ? c.presc : 90) ? 'watch' : 'ok';
     },
-    band: c => [0.8 * (c ? c.presc : 150), 1.2 * (c ? c.presc : 150)], bandNote: 'Compare with this specific member’s exercise prescription.',
-    why: "About 1-1.5% of the density found in bones like the spine and hips (which bear a lot of your body's weight) is lost per month under microgravity. In addition to that, muscles start shrinking, meaning the best way to counter this is to do aerobic exercise and resistance training.",
+    band: c => [0.8 * (c ? c.presc : 150), 1.2 * (c ? c.presc : 150)], bandNote: 'Compared with this crew member\'s exercise prescription (synthetic), not a universal target.',
+    why: 'In microgravity, weight-bearing bones such as the hips and spine can lose about 1–1.5% of their density per month and muscles shrink. Prescribed resistance and aerobic exercise is the main countermeasure.',
     how: 'Total minutes of resistance (ARED) plus aerobic (treadmill/cycle) exercise today.', src: ['risks'] },
   dose: { name: 'Radiation dose (today)', short: 'Radiation', unit: 'mSv', step: 0.01, min: 0, max: 300, dec: 2, floor: 0.1,
     ref: v => { const t = ENVS[state.env].rad; return v > t * 5 ? 'urgent' : v > t * 1.5 ? 'watch' : 'ok'; },
-    band: () => [0, ENVS[state.env].rad * 1.5], bandNote: 'Compared with the normal daily dose for this specific environment. Total doses over time is measured against NASA’s 600 mSv career limit.',
-    why: 'Solar particle events and galactic cosmic rays negatively affect organs such as the heart and brain, as well as making the risk of cancer higher.',
+    band: () => [0, ENVS[state.env].rad * 1.5], bandNote: 'Compared with the typical daily dose for this environment. Cumulative dose is tracked against NASA\'s 600 mSv career limit.',
+    why: 'Galactic cosmic rays and solar particle events raise long-term cancer risk and may affect the brain, heart and immune system. Like NASA\'s Crew Active Dosimeters, Lifeline tracks both the daily dose rate and the running total.',
     how: 'Read today\'s value from your personal dosimeter (worn at all times).', src: ['rad', 'csarad'] },
   resp: { name: 'Respiratory rate', short: 'Breathing rate', unit: '/min', step: 1, min: 4, max: 60, dec: 0, floor: 1.5,
     ref: v => (v < 8 || v > 25) ? 'urgent' : (v < 12 || v > 20) ? 'watch' : 'ok',
-    band: () => [12, 20], bandNote: 'Normal testing adult range is 12-20 breaths per minute.',
-    why: 'Because, in the case of a low oxygen or high CO₂ cabin, or an infection, how fast you breathe increases. Since deep-space cabins, in the future, will work at partial depressurization, this will increase mild hypoxia’s risk.',
+    band: () => [12, 20], bandNote: 'Normal resting adult range 12–20 breaths per minute.',
+    why: 'Breathing speeds up early with infection, low oxygen or high cabin CO₂. NASA notes future deep-space cabins will run at partial depressurization, raising the risk of mild hypoxia.',
     how: 'Count breaths for 30 seconds at rest and double it, ideally while a crewmate counts so you breathe normally.', src: ['risks'] },
   hyd: { name: 'Hydration', short: 'Hydration', unit: 'L', step: 0.1, min: 0, max: 10, dec: 1, floor: 0.3,
     ref: v => v < 1.5 ? 'watch' : 'ok',
-    band: () => [2, 3.7], bandNote: 'Earth conditions recommend 2.7 L for women and 3.7 L of water for men a day (this includes the water found in food). ',
-    why: 'Kidney stones are a valid risk in space, and that comes up from calcium being released in bones plus dehydration. ',
+    band: () => [2, 3.7], bandNote: 'Your fluid plan is the real target. Earth reference: about 2.7 L (women) to 3.7 L (men) total water a day, including food.',
+    why: 'NASA warns dehydration plus calcium released from bones raises kidney-stone risk in space, and drinking fluids before landing helps prevent low blood pressure.',
     how: 'Total liters of fluid you drank today (or use the urine-color chart in the medical kit).', src: ['hazards', 'water'] },
   ms: { name: 'Motion sickness', short: 'Motion sickness', unit: '/10', step: 1, min: 0, max: 10, dec: 0, floor: 1,
     ref: v => v >= 2 ? 'watch' : 'ok',
-    band: () => [0, 1], bandNote: 'Misery scale is 0 (no problems at all), 2 to 5 (symptoms without nausea), 6 to 8 (nausea), 9 (retching), 10 (throwing up). ',
-    why: 'According to NASA, most astronauts get motion sickness while they’re in space, and the gravity changing can cause dizziness and problems with coordination that can make it hard for them to do their jobs.',
+    band: () => [0, 1], bandNote: 'Misery Scale: 0 = no problems, 2–5 = symptoms without nausea, 6–8 = nausea, 9 = retching, 10 = vomiting.',
+    why: 'NASA says most astronauts get motion sickness in space, and gravity changes cause dizziness and coordination problems that make it hard to walk or operate a vehicle.',
     how: 'Pick the number that matches how you feel right now on the 0–10 Misery Scale.', src: ['risks', 'misc'] },
   rt: { name: 'Reaction time', short: 'Reaction time', unit: 'ms', step: 1, min: 100, max: 3000, dec: 0, floor: 20,
     ref: v => v >= 300 ? 'watch' : 'ok',
-    band: () => [200, 270], bandNote: 'With enough sleep the average is 200-270 ms.',
-    why: 'Reaction time is worse if you’re not getting enough sleep or are being affected by changes in gravity or radiation, so testing it is important.',
+    band: () => [200, 270], bandNote: 'Rested people average about 200–270 ms; a single reaction slower than 500 ms counts as a lapse.',
+    why: 'Sleep loss, radiation and gravity changes can slow reactions and decision-making. Astronauts on the ISS already take a short reaction test (PVT-B).',
     how: 'Use the built-in 5-tap reaction test on this page, at the same time of day each time.', src: ['pvt', 'risks'] },
   cog: { name: 'Cognitive score', short: 'Cognition', unit: '/100', step: 1, min: 0, max: 100, dec: 0, floor: 5,
     ref: v => v < 60 ? 'watch' : 'ok',
-    band: () => [70, 100], bandNote: 'Compared with each person’s own scores from earlier',
-    why: 'Because this is a direct way to gauge if anything ranging from stress to CO₂ to radiation is affecting your memory.',
+    band: () => [70, 100], bandNote: 'Compared with your own earlier scores; a drop of 15+ points is flagged.',
+    why: 'NASA\'s Standard Measures include cognition tests because isolation, sleep loss, CO₂ and radiation can all affect memory and decision-making.',
     how: 'Score from the weekly memory and attention test (0–100).', src: ['risks'] },
   grip: { name: 'Grip strength', short: 'Grip strength', unit: 'kg', step: 0.5, min: 5, max: 100, dec: 1, floor: 1.5,
     ref: v => v < 20 ? 'watch' : 'ok',
-    band: () => null, bandNote: 'Compared with your grip from before takeoff.',
-    why: 'Whole body strength is a little impractical to measure, so grip is a small substitute for it that’s much more realistic.',
+    band: () => null, bandNote: 'Compared with your pre-flight value: a drop of 10% or more is flagged. Average space strength loss is 10–12%.',
+    why: 'Grip is a quick stand-in for whole-body strength. NASA says strength loss affects more crew than aerobic fitness loss.',
     how: 'Hand dynamometer: best of 3 squeezes with your dominant hand.', src: ['risks'] },
   vis: { name: 'Vision check', short: 'Vision', unit: '/3', step: 1, min: 0, max: 3, dec: 0, floor: 0.5,
     ref: v => v >= 3 ? 'urgent' : v >= 1 ? 'watch' : 'ok',
     band: () => null, bandNote: '0 = no change, 1 = mild change, 2 = clear change or Amsler distortion, 3 = sudden loss.',
-    why: 'As trips go on longer and longer, a good amount of astronauts (70% of the ones on ISS) get a little bit of swelling at the back of their eyes (which is called SANS), thus messing with their vision.',
+    why: 'About 70% of ISS astronauts get some swelling at the back of the eye (SANS), and the risk grows with mission length.',
     how: 'Weekly acuity chart plus Amsler grid, each eye separately.', src: ['risks', 'sans'] },
   bal: { name: 'Balance (tandem walk)', short: 'Balance', unit: '%', step: 5, min: 0, max: 100, dec: 0, floor: 5,
     ref: v => v < 90 ? 'watch' : 'ok',
@@ -727,7 +763,7 @@ const SCENARIOS = {
 /* =====================================================================
    2. STATE
    ===================================================================== */
-const KEY = 'Lifeline-v3';
+const KEY = 'astrovitals-v3';
 let state;
 const MISSION_DAY_TODAY = 124;
 const DAY = 864e5;
@@ -1171,7 +1207,7 @@ function deltaHTML(k, d, b) {
   const z = d / b.sd; const cls = Math.abs(z) < 1 ? 'delta-flat' : d > 0 ? 'delta-up' : 'delta-down';
   return `<span class="small ${cls}" title="Change from personal baseline">${d > 0 ? '▲' : d < 0 ? '▼' : '•'} ${d > 0 ? '+' : ''}${d.toFixed(IND[k].dec)} vs baseline</span>`;
 }
-function whyHTML(k) { const ind = IND[k]; return `<details class="why"><summary>Why does this matter in space?</summary><p>${ind.why}</p><p><b>${learnLink('m-ref', 'Reference band')}:</b> ${ind.bandNote}</p><p>${learnLink(lid(k), 'Full explainer in Learn &amp; Method →', '')}</p><p class="src">${refLinks(ind.src)}</p></details>`; }
+function whyHTML(k) { const ind = IND[k]; return `<details class="why"><summary>Why does this matter in space?</summary><p>${ind.why}</p><p><b>${learnLink('m-ref', 'Reference band')}:</b> ${ind.bandNote}</p><p>${learnLink(lid(k), 'Full explainer in Learn →', '')}</p><p class="src">${refLinks(ind.src)}</p></details>`; }
 
 /* ---------- Assessment page ---------- */
 function runAssessment(animate) {
@@ -1282,7 +1318,7 @@ const hasGravity = () => ENVS[state.env].gravity !== 'Microgravity';
 
 // on Vercel (or uvicorn on localhost:8000) the backend lives at the same address, so connect automatically
 const AUTO_API = (/\.vercel\.app$/.test(location.hostname) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === '8000')) ? location.origin : '';
-let apiUrl = AUTO_API; try { apiUrl = localStorage.getItem('Lifeline-api') || AUTO_API; } catch (e) {}
+let apiUrl = AUTO_API; try { apiUrl = localStorage.getItem('astrovitals-api') || AUTO_API; } catch (e) {}
 let apiState = 'off';   // off | online | offline
 function setApiState(st) {
   apiState = st;
@@ -1691,87 +1727,108 @@ async function submitRemeasure() {
    EMERGENCY TAB: all critical-path instructions live here (not in the backend)
    ===================================================================== */
 const EM = {
-  unresponsive: { title: 'Unresponsive or not breathing normally', icon: '🆘',
+  unresponsive: { title: 'Unresponsive or not breathing normally',
     patient: [],
     bystander: ['Shout for all crew and the crew medical officer.', 'Check for normal breathing for no more than 10 seconds.', 'Start CPR as trained. In microgravity, restrain the patient and yourself first.', 'Use the defibrillator from the medical kit if the vehicle carries one.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['risks'] },
-  chest_pain: { title: 'Chest pain or pressure', icon: '❤️',
+  chest_pain: { title: 'Chest pain or pressure',
     patient: ['Stop all activity and stay still.', 'Tell the nearest crewmate right now.'],
     bystander: ['Call the crew medical officer.', 'Keep them at rest and calm.', 'Re-check heart rate, blood pressure and SpO₂ every 5 minutes and log the times.', "Give medication only on the medical officer's or flight surgeon's instruction."],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['risks', 'aha'] },
-  trouble_breathing: { title: 'Trouble breathing', icon: '🫁',
+  trouble_breathing: { title: 'Trouble breathing',
     patient: ['Sit upright and stop moving.', 'Tell the nearest crewmate.'],
     bystander: ['Check cabin O₂, CO₂ and pressure alarms first: a cabin problem affects everyone.', 'Give oxygen from the medical kit if trained.', 'Measure SpO₂ and breathing rate, then call the crew medical officer.'],
     escalate: ['Crew medical officer', 'Mission control (if cabin air)'], refs: ['risks', 'yale'] },
-  stroke_signs: { title: 'Possible stroke', icon: '🧠',
+  stroke_signs: { title: 'Possible stroke',
     patient: [],
     bystander: ['Note the exact time the symptoms started.', 'Keep them still and safe.', 'Call the crew medical officer immediately and contact the flight surgeon.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['aha'] },
-  seizure: { title: 'Seizure', icon: '⚡',
+  seizure: { title: 'Seizure',
     patient: [],
     bystander: ["Don't hold them down or put anything in their mouth.", 'Move hard objects away (in microgravity, loosely restrain them).', 'Time the seizure.', 'When it stops, turn them on their side and call the crew medical officer.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: [] },
-  fainting: { title: 'Fainting or near-fainting', icon: '💫',
+  fainting: { title: 'Fainting or near-fainting',
     patient: ['Sit or lie down immediately.'],
     bystander: ['In gravity: lay them flat and raise their legs. In microgravity: restrain them so they don\'t drift into equipment.', 'Loosen tight clothing and check breathing.', 'Give fluids only once they are fully alert.', 'Call the crew medical officer and measure blood pressure and heart rate.'],
     escalate: ['Crew medical officer'], refs: ['risks'] },
-  low_spo2: { title: 'Low blood oxygen', icon: '🫁',
+  low_spo2: { title: 'Low blood oxygen',
     patient: ['Sit upright and stay still.'],
     bystander: ['Check cabin O₂, CO₂ and pressure alarms first.', 'Give oxygen from the medical kit if trained.', 'Call the crew medical officer. At 88% or lower, treat it as an emergency now.'],
     escalate: ['Crew medical officer', 'Mission control (if cabin air)'], refs: ['yale', 'risks'] },
-  radiation_event: { title: 'Radiation spike: possible solar particle event', icon: '☢️',
+  radiation_event: { title: 'Radiation spike: possible solar particle event',
     patient: ["Confirm it: check the habitat monitor or a crewmate's dosimeter.", 'If they jumped too, go to the storm shelter or most-shielded area now.', 'Keep your dosimeter on.'],
     bystander: ["Compare with the habitat monitor and other crew dosimeters. One dosimeter alone jumping usually means that dosimeter is faulty.", 'If confirmed, move the whole crew to the shielded area.', 'Postpone spacewalks and time in less-shielded modules.', 'Confirm crew headcount and dose readings with mission control.'],
     escalate: ['Mission control radiation team'], refs: ['rad', 'csarad'] },
-  low_glucose: { title: 'Dangerously low blood sugar', icon: '🍬',
+  low_glucose: { title: 'Dangerously low blood sugar',
     patient: ['If you can swallow: take 15 g of fast sugar (glucose tablets or ½ cup juice) now.', 'Re-check in 15 minutes; repeat if still below 70 mg/dL.', 'Once above 70, eat a snack or meal.'],
     bystander: ['If they are alert and can swallow: give 15 g of fast sugar and re-check in 15 minutes.', 'If they are NOT alert: give nothing by mouth. Call the crew medical officer immediately.', 'Once above 70 mg/dL, they should eat a snack or meal.'],
     escalate: ['Crew medical officer'], refs: ['ada'] },
-  confusion: { title: 'Sudden confusion', icon: '❓',
+  confusion: { title: 'Sudden confusion',
     patient: [],
     bystander: ['Check SpO₂, blood sugar and cabin CO₂: low oxygen, low sugar and high CO₂ can all cause confusion.', 'Keep them away from critical tasks.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer'], refs: ['risks', 'ada'] },
-  very_high_bp: { title: 'Very high blood pressure', icon: '🩸',
+  very_high_bp: { title: 'Very high blood pressure',
     patient: ['Stay seated and still.'],
     bystander: ['Stay with them and keep them at rest.', 'Treat it as an emergency NOW if they have chest pain, shortness of breath, back pain, numbness or weakness, vision change or trouble speaking.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['aha'] },
-  low_bp: { title: 'Very low blood pressure', icon: '🩸',
+  low_bp: { title: 'Very low blood pressure',
     patient: ["Sit or lie down. Don't stand up quickly."],
     bystander: ['In gravity, lay them flat with legs raised if they feel faint.', 'Fluids per the fluid plan once alert; compression garments if prescribed.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer'], refs: ['risks', 'aha'] },
-  abnormal_hr: { title: 'Very abnormal resting heart rate', icon: '💓',
+  abnormal_hr: { title: 'Very abnormal resting heart rate',
     patient: ['Sit still and tell a crewmate.'],
     bystander: ['Stay with them and watch for dizziness, fainting or chest pain.', 'Re-check heart rate every 5 minutes.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['risks'] },
-  abnormal_breathing: { title: 'Very abnormal breathing rate', icon: '🌬️',
+  abnormal_breathing: { title: 'Very abnormal breathing rate',
     patient: ['Sit still and breathe normally.'],
     bystander: ['Count breaths for a full 60 seconds.', 'Check SpO₂ and cabin air readings.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer'], refs: ['risks'] },
-  severe_headache: { title: 'Sudden, severe headache', icon: '🤕',
+  severe_headache: { title: 'Sudden, severe headache',
     patient: ['Stop activity and tell a crewmate.'],
     bystander: ['Measure blood pressure and check cabin CO₂.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['aha', 'co2'] },
-  sudden_vision_loss: { title: 'Sudden loss of vision', icon: '👁️',
+  sudden_vision_loss: { title: 'Sudden loss of vision',
     patient: ['Stop all tasks and stay where you are.'],
     bystander: ['Keep them safe from hazards.', 'Call the crew medical officer; contact the flight surgeon and ground eye specialist.'],
     escalate: ['Crew medical officer', 'Ground eye specialist'], refs: ['risks', 'sans'] },
-  high_fever: { title: 'High fever', icon: '🌡️',
+  high_fever: { title: 'High fever',
     patient: ['Rest and drink fluids.'],
     bystander: ['Give fluids and light clothing.', 'Limit close contact and shared equipment: infections spread easily in a closed cabin.', 'Urgent if severe headache, stiff neck, confusion, chest pain or trouble breathing: call the crew medical officer now.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['mayo', 'hazards'] },
-  hypothermia: { title: 'Low body temperature', icon: '🥶',
+  hypothermia: { title: 'Low body temperature',
     patient: ['Get warm: blankets, warm drink if fully alert.'],
     bystander: ['Warm them gradually with blankets; warm drinks only if fully alert.', 'Check cabin temperature controls.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer'], refs: ['hazards'] },
-  high_glucose: { title: 'Very high blood sugar', icon: '🍬',
+  high_glucose: { title: 'Very high blood sugar',
     patient: ['Drink water if alert.'],
     bystander: ['Encourage water if alert.', 'Call the crew medical officer.'],
     escalate: ['Crew medical officer', 'Flight surgeon'], refs: ['csasci'] },
-  mental_health: { title: 'Thoughts of self-harm', icon: '💜', private: true,
+  mental_health: { title: 'Thoughts of self-harm', private: true,
     patient: ["You don't have to handle this alone.", 'Tell a crewmate you trust, or the crew medical officer, now.', 'Ask for a private conference with the flight surgeon or psychologist.'],
     bystander: ['Stay with them and listen without judgment.', "Don't leave them alone.", 'Contact the crew medical officer and request a private conference with the flight surgeon or psychologist.'],
     escalate: ['Crew medical officer', 'Flight surgeon / psychologist'], refs: ['risks'] }
 };
+const EM_CATS = [
+  { id: 'cardio', name: 'Heart & circulation', note: 'Chest pain, collapse, blood pressure, heart rate', color: '#f85149', keys: ['unresponsive', 'chest_pain', 'fainting', 'very_high_bp', 'low_bp', 'abnormal_hr'] },
+  { id: 'breath', name: 'Breathing & oxygen', note: 'Air hunger, low SpO₂, abnormal breathing rate', color: '#58a6ff', keys: ['trouble_breathing', 'low_spo2', 'abnormal_breathing'] },
+  { id: 'neuro', name: 'Brain & senses', note: 'Stroke signs, seizure, confusion, headache, vision', color: '#e3b341', keys: ['stroke_signs', 'seizure', 'confusion', 'severe_headache', 'sudden_vision_loss'] },
+  { id: 'meta', name: 'Blood sugar & temperature', note: 'Glucose extremes, fever, hypothermia', color: '#3fb950', keys: ['low_glucose', 'high_glucose', 'high_fever', 'hypothermia'] },
+  { id: 'env', name: 'Environment', note: 'Radiation spikes and solar particle events', color: '#ff8c42', keys: ['radiation_event'] },
+  { id: 'mind', name: 'Mental health', note: 'Private: only you and who you choose to tell', color: '#a371f7', keys: ['mental_health'] }
+];
+const emCat = k => EM_CATS.find(c => c.keys.includes(k)) || EM_CATS[0];
+let emGuideSel = 'unresponsive';
+function emSelectGuide(k) { emGuideSel = k; const d = $('emGuideDetail'); if (!d) return; d.innerHTML = emGuideDetailHTML(k); document.querySelectorAll('#emGuides .em-gtile').forEach(t => t.classList.toggle('sel', t.dataset.key === k)); }
+function emGuideDetailHTML(k) {
+  const g = EM[k], c = emCat(k);
+  const col = (label, list, tone) => `<div class="em-col" style="border-top-color:${tone}"><div class="label">${label}</div><ol class="em-ol">${list.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  return `<div class="row between" style="align-items:flex-start"><div><span class="em-cat-tag" style="--c:${c.color}">${c.name}</span><h2 style="margin:6px 0 0">${esc(g.title)}</h2></div>
+      <button class="btn ${g.private ? '' : 'danger'} sm" onclick="openEmergency({main:'${k}'},{reason:'Started manually',mode:'${g.patient.length ? 'patient' : 'bystander'}'})">Start this guide</button></div>
+    <div class="em-cols">${g.patient.length ? col("If it's happening to you", g.patient, c.color) : ''}${col("If you're helping", g.bystander, 'var(--line)')}</div>
+    <div class="label" style="margin-top:14px">Who takes over</div>
+    <div class="em-chain">${['Patient', 'Nearest crewmate'].concat(g.escalate).map((w, i, a) => `<span class="tag">${esc(w)}</span>${i < a.length - 1 ? '<span class="faint">→</span>' : ''}`).join('')}</div>
+    ${g.refs.length ? `<div class="src">${refLinks(g.refs)}</div>` : ''}`;
+}
 const EM_PRIORITY = ['unresponsive', 'trouble_breathing', 'chest_pain', 'stroke_signs', 'seizure', 'fainting', 'low_spo2', 'radiation_event', 'low_glucose', 'confusion',
   'very_high_bp', 'low_bp', 'abnormal_hr', 'abnormal_breathing', 'severe_headache', 'sudden_vision_loss', 'high_fever', 'hypothermia', 'high_glucose', 'mental_health'];
 
@@ -1806,7 +1863,7 @@ function resolveEmergency(outcome) {
 function renderHeaderEmergency() {
   const n = $('navEmergency'); if (!n) return;
   const on = !!state.emergency && !EM[state.emergency.main].private;
-  n.textContent = on ? '🚨 Emergency · ACTIVE' : '🚨 Emergency';
+  n.textContent = on ? 'Emergency · ACTIVE' : 'Emergency';
   n.classList.toggle('alarm', on); n.style.borderColor = on ? 'var(--urgent)' : 'transparent';
 }
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -1819,9 +1876,9 @@ function renderEmergency() {
   if (E) {
     const g = EM[E.main], c = crewById(E.crew), priv = !!g.private;
     const steps = E.mode === 'patient' ? g.patient : g.bystander;
-    html += `${E.alarm ? `<div class="banner card alarm" style="border-color:var(--urgent);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:20px">🚨 Check on ${esc(c.name)} now</b><button class="btn" onclick="emSilence()">I'm with them</button></div>` : ''}
+    html += `${E.alarm ? `<div class="banner card alarm" style="border-color:var(--urgent);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:20px">Check on ${esc(c.name)} now</b><button class="btn" onclick="emSilence()">I'm with them</button></div>` : ''}
     <div class="card" style="border-color:${priv ? 'var(--accent2)' : 'var(--urgent)'};background:${priv ? 'rgba(163,113,247,.08)' : 'rgba(248,81,73,.08)'}">
-      <div class="row between"><div class="row"><span style="font-size:34px">${g.icon}</span><div><div class="label" style="color:${priv ? '#d2b8ff' : '#ff9c95'}">${priv ? 'Private support' : 'Active emergency'} · ${esc(c.name)}</div><h2 style="margin:2px 0 0">${esc(g.title)}</h2></div></div>
+      <div class="row between"><div class="row"><div><span class="em-cat-tag" style="--c:${priv ? '#a371f7' : emCat(E.main).color}">${emCat(E.main).name}</span><div class="label" style="margin-top:6px;color:${priv ? '#d2b8ff' : '#ff9c95'}">${priv ? 'Private support' : 'Active emergency'} · ${esc(c.name)}</div><h2 style="margin:2px 0 0">${esc(g.title)}</h2></div></div>
         <div style="text-align:right"><div class="mono" style="font-size:28px" id="emElapsed">${mmss(Date.now() - E.start)}</div><div class="hint">since ${fmtDT(E.start)}</div></div></div>
       ${E.reason ? `<p class="small" style="margin:10px 0 0">${esc(E.reason)}</p>` : ''}
       ${E.others.length ? `<p class="hint" style="margin:6px 0 0">Also flagged: ${E.others.map(o => esc(EM[o].title)).join(', ')}</p>` : ''}
@@ -1838,7 +1895,7 @@ function renderEmergency() {
       <div class="card">
         <h3>Who takes over</h3>
         <div class="row" style="margin:8px 0 12px">${['Patient', 'Nearest crewmate'].concat(g.escalate).map((w, i, a) => `<span class="tag">${esc(w)}</span>${i < a.length - 1 ? '<span class="faint">→</span>' : ''}`).join('')}</div>
-        <div class="why-box small">📡 ${esc(comms)}</div>
+        <div class="why-box small"><b>Comms:</b> ${esc(comms)}</div>
         <div class="row" style="margin-top:12px">
           ${priv ? '' : '<button class="btn danger" onclick="emAlertCrew()">Alert crew</button>'}
           <button class="btn ghost" onclick="openReport()">Send report to flight surgeon</button>
@@ -1857,7 +1914,8 @@ function renderEmergency() {
   } else {
     html += `<h2>Emergency</h2>
     <p class="sub">No active emergency. A critical reading or urgent symptom opens this page automatically. Someone collapsed or something's wrong? Start a guide below.</p>
-    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${EM_PRIORITY.map(k => `<button class="card" style="text-align:left;cursor:pointer;border-color:${EM[k].private ? 'var(--accent2)' : 'rgba(248,81,73,.45)'}" onclick="openEmergency({main:'${k}'},{reason:'Started manually',mode:'bystander'})"><div style="font-size:24px">${EM[k].icon}</div><b>${esc(EM[k].title)}</b></button>`).join('')}</div>`;
+    <div class="em-cats">${EM_CATS.map(c => `<div class="card em-cat" style="--c:${c.color}"><div class="row between"><h3>${c.name}</h3><span class="hint">${c.keys.length} guide${c.keys.length > 1 ? 's' : ''}</span></div><div class="hint">${c.note}</div>
+      ${c.keys.map(k => { const g = EM[k]; return `<button class="em-start" onclick="openEmergency({main:'${k}'},{reason:'Started manually',mode:'${g.patient.length ? 'patient' : 'bystander'}'})"><b>${esc(g.title)}</b><span>First: ${esc((g.patient[0] || g.bystander[0]))}</span></button>`; }).join('')}</div>`).join('')}</div>`;
   }
   html += `<h3 style="margin:26px 0 8px">How Lifeline decides it's an emergency</h3>
     <div class="card"><table class="lt"><tr><th>Reading</th><th>Critical if</th><th>Re-measure timer</th></tr>
@@ -1873,10 +1931,8 @@ function renderEmergency() {
       <tr><td><b>Urgent symptoms</b></td><td>Chest pain, trouble breathing, fainting, stroke signs, seizure, sudden confusion, sudden severe headache, self-harm thoughts</td><td><b>None: act now</b></td></tr></table>
       <p class="hint">Every number is double-checked for typos first. If the timer runs out without a re-measurement, the crew is alerted and this page opens in bystander mode. Sources: ${refLinks(['aha', 'yale', 'ada', 'rad'])}</p></div>
     <h3 style="margin:26px 0 8px">All emergency guides</h3>
-    ${EM_PRIORITY.map(k => { const g = EM[k]; return `<details class="card" style="margin-bottom:8px"><summary style="cursor:pointer"><b>${g.icon} ${esc(g.title)}</b></summary>
-      <div class="cols-even" style="margin-top:10px">${g.patient.length ? `<div><div class="label">If it's happening to you</div><ol class="steps">${g.patient.map(s => `<li><div>${esc(s)}</div></li>`).join('')}</ol></div>` : ''}
-      <div><div class="label">If you're helping</div><ol class="steps">${g.bystander.map(s => `<li><div>${esc(s)}</div></li>`).join('')}</ol></div></div>
-      <div class="hint">Takes over: ${g.escalate.map(esc).join(' → ')}</div>${g.refs.length ? `<div class="src">${refLinks(g.refs)}</div>` : ''}</details>`; }).join('')}
+    <div class="explorer" id="emGuides"><div class="ex-list">${EM_CATS.map(c => `<div class="em-list-head" style="--c:${c.color}">${c.name}</div>` + c.keys.map(k => `<button type="button" class="ex-tile em-gtile${k === emGuideSel ? ' sel' : ''}" style="--c:${c.color}" data-key="${k}" onclick="emSelectGuide('${k}')"><b>${esc(EM[k].title)}</b><span class="meta">${EM[k].patient.length ? 'Self + helper steps' : 'Helper steps'} · ${EM[k].bystander.length + EM[k].patient.length} steps</span></button>`).join('')).join('')}</div>
+      <div class="card ex-detail" id="emGuideDetail">${emGuideDetailHTML(emGuideSel)}</div></div>
     <p class="hint">First-aid steps are standard civilian first aid adapted for a spacecraft cabin. Microgravity technique (e.g. CPR while restrained) follows crew training, and a flight surgeon should review these before real use.</p>`;
   const inc = state.incidents || [];
   if (inc.length) html += `<h3 style="margin:26px 0 8px">Incident log</h3><div class="card"><table class="lt"><tr><th>Started</th><th>Crew</th><th>Emergency</th><th>Outcome</th><th>Duration</th></tr>
@@ -2012,50 +2068,50 @@ function renderRoutine() {
 /* ---------- Learn: content + deep links ---------- */
 const CONDITIONS = {
   recovery: { name: "Sleep loss, stress & poor recovery", e: "😴", hz: ["I", "D", "R"], keys: ["sleep", "mood", "hr"],
-    what: "Different factors, including light/dark cycles not matching the typical 24-hour day, noise, heavy workload, and isolation, will disrupt sleep. When bad sleep and stress builds up, the body recovers less.",
-    signs: "A resting heart rate higher than your baseline, shorter sleep, worse mood, unusual fatigue, trouble concentrating.",
-    check: "Daily sleep log (or wearable), resting heart rate when you wake up, mood rating, cognitive test, private psychological conference with the ground.",
-    act: "Keep a consistent sleep window, dim lights and screens before sleep, use eye masks and earplugs, and consider reviewing your workload with the commander. Talk to the crew medical officer or psychologist if it continues.",
+    what: "Light/dark cycles that don't match a 24-hour day (orbit = about 16 sunrises a day), noise, heavy workload and isolation all disrupt sleep. Over days, poor sleep and stress build up and the body recovers less.",
+    signs: "Resting heart rate drifting above your baseline, shorter sleep, lower mood ratings, unusual fatigue, trouble concentrating, especially several of these together.",
+    check: "Daily sleep log or wearable, resting heart rate on waking, mood rating, cognitive test battery, private psychological conference with the ground.",
+    act: "Keep a consistent sleep window, dim lights and screens before sleep, use eye mask and earplugs, review workload with the commander, talk to the crew medical officer or psychologist if it continues.",
     limits: "Combined changes suggest poor recovery but can't say why. Illness, overtraining and schedule changes look similar.", refs: ["hazards", "risks"] },
   co2: { name: "Cabin CO₂ exposure", e: "🫁", hz: ["E"], keys: ["spo2"],
-    what: "Poor air mixing or a problem with the scrubber will lead to CO₂ build up, since astronauts are in a closed cabin. The symptoms associated with CO₂ are reported at lower levels of CO₂ exposure than people on Earth.",
-    signs: "Headache, fatigue or poor sleep, congestion, trouble concentrating, especially when it occurs in several crew members at once. NASA connects headaches to around 2.8-4.5 mmHg; each 1 mmHg rise roughly doubles the odds of a reported headache.",
+    what: "In a closed cabin, exhaled CO₂ must be scrubbed by life-support hardware. Poor air mixing or a scrubber problem lets it build up, and astronauts report symptoms at lower levels than people do on Earth.",
+    signs: "Headache, fatigue, poor sleep, congestion, trouble concentrating, especially several crew at once. NASA links headaches to roughly 2.8–4.5 mmHg, and each 1 mmHg rise roughly doubles the odds of a reported headache.",
     check: "Cabin CO₂ sensors (compare with a portable sensor), the crew-wide symptom grid on Crew & Habitat, SpO₂ to rule out an oxygen problem.",
-    act: "Check the sensor, check life-support status with mission control, improve local airflow at work and sleep stations, and continue to log your symptoms. NASA's standard limits the 1-hour average to 3 mmHg; keeping the 7-day average under 2.5 mmHg keeps headache risk below 1%.",
+    act: "Verify the sensor, check life-support status with mission control, improve local airflow at work and sleep stations, keep logging symptoms. NASA's standard limits the 1-hour average to 3 mmHg; keeping the 7-day average under 2.5 mmHg keeps headache risk below 1%.",
     limits: "Headaches in space also come from the headward fluid shift, dehydration and poor sleep, which overlap with CO₂ symptoms.", refs: ["co2", "co2law"] },
   ortho: { name: "Orthostatic intolerance (after gravity change)", e: "🧍", hz: ["G"], keys: ["sys", "hr"],
-    what: "In microgravity, blood volume drops and blood-pressure reflexes adapt. When you return to a place with gravity (e.g. Moon, Mars, or Earth), blood pools in the legs when you stand.",
-    signs: "Dizziness or light-headedness upon standing, blood pressure lower than your baseline, heart rate above it, nausea, and even fainting in severe cases.",
-    check: "Stand test: blood pressure and heart rate lying down, then standing after 1 and 3 minutes.",
+    what: "In microgravity, blood volume drops and blood-pressure reflexes adapt. When gravity returns (Moon, Mars or Earth), blood pools in the legs on standing.",
+    signs: "Dizziness or light-headedness on standing, blood pressure below your baseline, heart rate above it, nausea, fainting in severe cases.",
+    check: "Stand test: blood pressure and heart rate lying down, then standing at 1 and 3 minutes.",
     act: "Stand up slowly, sit or lie down at the first sign, follow the flight surgeon's fluid and salt plan, wear compression garments if prescribed, avoid EVA and driving until cleared.",
     limits: "Common in the first days after landing and usually improves. Persistent symptoms need evaluation for other causes.", refs: ["risks", "hazards"] },
   radiation: { name: "Space radiation & solar particle events", e: "☢️", hz: ["R"], keys: ["dose"],
-    what: "A steady background dose of radiation will come from galactic cosmic rays. Solar particle events, sudden bursts from the Sun, could raise dose rates by a lot for hours or even days.",
-    signs: "Make sure to check your dosimeter, a warning sign is if lots of the crew suddenly record a jump in dose rate. ",
+    what: "Galactic cosmic rays give a steady background dose. Solar particle events are sudden bursts from the Sun that can raise dose rates many times over for hours to days.",
+    signs: "No symptoms at typical doses. The warning sign is your dosimeter: a sudden crew-wide jump in dose rate.",
     check: "Personal dosimeter (daily dose and running total, like NASA's Crew Active Dosimeters) and habitat area monitors.",
     act: "During an event, go to the storm shelter or most-shielded area and postpone EVAs. NASA limits exposure to 250 mSv per event and 600 mSv over a whole career.",
-    limits: "Dose levels aren’t the same as harm: long-term cancer and other risks are statistical and can't be seen day to day.", refs: ["rad", "csarad"] },
+    limits: "Dose isn't the same as harm: long-term cancer and other risks are statistical and can't be seen day to day.", refs: ["rad", "csarad"] },
   sans: { name: "Spaceflight-Associated Neuro-ocular Syndrome (SANS)", e: "👁️", hz: ["G", "E"], keys: [],
-    what: "Changes at the back of the eye can develop during long missions, including optic-disc swelling, flattening of the eyeball, folds in the retina, and folds in the choroid. Some believe it's due to fluid shifting towards the head. ",
-    signs: "Blurred or changed vision (especially for near vision), sometimes comes with headaches. However, some astronauts have findings with no symptoms at all.",
+    what: "On long missions, changes can develop at the back of the eye: optic-disc swelling, flattening of the eyeball and folds in the retina or choroid. The headward fluid shift is thought to play a role.",
+    signs: "Blurred or changed vision (especially near vision), sometimes with headaches. Some astronauts have findings with no symptoms at all.",
     check: "On the ISS: visual acuity, Amsler grid, ophthalmoscopy, tonometry, fundus photography, orbital ultrasound and optical coherence tomography (OCT).",
     act: "Record visual acuity, do an Amsler check, request an OCT/ultrasound session per the ocular protocol, send results to the ground eye specialist.",
-    limits: "Symptoms alone can't confirm or rule out SANS, and a normal Amsler grid doesn't rule it out. Must determine through imaging.", refs: ["sans", "sansmon"] },
+    limits: "Symptoms alone can't confirm or rule out SANS, and a normal Amsler grid doesn't rule it out. Imaging is needed.", refs: ["sans", "sansmon"] },
   bone: { name: "Bone & muscle loss", e: "🦴", hz: ["G"], keys: ["ex"],
-    what: "Bones (especially in hips and spine) can lose about 1 to 1.5% of their density each month, since they don’t bear weight. Also, muscles may shrink.",
-    signs: "Hard to determine in flight, and the negative effects usually happen once you return. However, exercising can help ensure bodies stay healthy and minimize those negative effects when you return.",
+    what: "Without weight-bearing, bones such as the hips and spine can lose about 1–1.5% of their density per month and muscles shrink.",
+    signs: "Usually silent in flight. The risk shows later as weaker bones and muscles, so the useful in-flight indicator is whether the exercise prescription is met.",
     check: "Exercise log (resistance on ARED, treadmill, cycle), muscle ultrasound, bone scans before and after flight.",
     act: "Meet your prescribed resistance and aerobic exercise. If you're in pain, don't train through it: ask the crew medical officer for a modified program.",
-    limits: "Exercise minutes are only a proxy, they show effort, not actual bone density.", refs: ["risks"] },
+    limits: "Exercise minutes are a proxy: they show effort, not actual bone density.", refs: ["risks"] },
   immune: { name: "Immune changes & infection", e: "🦠", hz: ["R", "E", "I"], keys: ["temp"],
-    what: "Immune defences can be weakened due to stress, radiation, and the closed environment, which could let dormant viruses reactivate. In a small cabin, an infection can reach the whole crew.",
+    what: "Stress, radiation and the closed environment can weaken immune defences and let dormant viruses reactivate. In a small cabin, an infection can reach the whole crew.",
     signs: "Fever, unusual fatigue, cough, several crew unwell at once.",
     check: "Temperature at rest, symptom log, saliva or blood samples per protocol.",
     act: "Re-measure at rest, limit close contact and shared equipment, report to the flight surgeon if it persists.",
     limits: "Temperature also rises after exercise, so always measure at rest.", refs: ["risks"] },
   nutrition: { name: "Nutrition & blood sugar", e: "🍽️", hz: ["E", "D"], keys: ["glu"],
-    what: "Motion sickness can reduce appetite, astronauts often eat less than planned, and sensitivity to insulin might change in flight. ",
-    signs: "Low glucose symptoms (shaky, sweaty, confused) or high glucose symptoms, weight loss, nausea.",
+    what: "Astronauts often eat less than planned, space motion sickness can cut appetite, and insulin sensitivity can change in flight.",
+    signs: "Low glucose (shaky, sweaty, confused) or high glucose; weight loss; nausea.",
     check: "Fingerstick glucometer (always note fasting vs. after a meal), body-mass measurement, food intake log.",
     act: "If low, take fast carbohydrates and re-test in 15 minutes. Follow your nutrition plan and report unplanned weight loss.",
     limits: "One glucose reading without meal timing is hard to interpret.", refs: ["risks"] }
@@ -2071,13 +2127,13 @@ const METHOD = [
   { id: "m-points", t: "Participation points", d: "Points reward taking part (logging, check-ins, following up on findings), never good numbers. Reporting a symptom earns the same as a symptom-free day, so nobody is tempted to hide problems or train through injury." }
 ];
 const METHOD_BY_ID = Object.fromEntries(METHOD.map(m => [m.id, m]));
-const FINDING_LEARN = { recovery: 'recovery', env: 'co2', spe: 'radiation', career: 'radiation', sans: 'sans', ortho: 'ortho', ex: 'bone', infect: 'immune', red: 'm-explain', gaps: 'm-missing', other: 'm-ref' };
+const FINDING_LEARN = { recovery: 'recovery', env: 'co2', spe: 'radiation', career: 'radiation', sans: 'sans', ortho: 'ortho', ex: 'bone', infect: 'immune' };
 const REGION_COND = { brain: ['recovery'], eyes: ['sans'], heart: ['ortho'], lungs: ['co2'], gut: ['nutrition'], msk: ['bone'], immune: ['immune', 'radiation'] };
 const lid = k => k === 'dia' ? 'sys' : k === 'vis' ? 'vision' : k;
 const learnTitle = id => id === 'vision' ? 'Vision check' : CONDITIONS[id] ? CONDITIONS[id].name : METHOD_BY_ID[id] ? METHOD_BY_ID[id].t : IND[id] ? (id === 'sys' ? 'Blood pressure' : IND[id].name) : id.startsWith('hz-') ? (HAZARDS.find(h => 'hz-' + h.k === id) || {}).n : id;
-const learnLink = (id, text, cls = 'term') => `<a class="learn-link ${cls}" href="#learn-${id}" title="Open “${esc(learnTitle(id) || '')}” in Learn & Method">${text}</a>`;
-const info = id => `<a class="learn-link info" href="#learn-${id}" title="Learn: ${esc(learnTitle(id) || '')}" aria-label="Learn more: ${esc(learnTitle(id) || '')}">i</a>`;
-const learnBtn = id => learnLink(id, '📖 Learn: ' + esc(learnTitle(id)), 'learn-btn');
+const learnLink = (id, text, cls = 'term') => id.startsWith('m-') ? text : `<a class="learn-link ${cls}" href="#learn-${id}" title="Open “${esc(learnTitle(id) || '')}” in Learn">${text}</a>`;
+const info = id => id.startsWith('m-') ? '' : `<a class="learn-link info" href="#learn-${id}" title="Learn: ${esc(learnTitle(id) || '')}" aria-label="Learn more: ${esc(learnTitle(id) || '')}">i</a>`;
+const learnBtn = id => id.startsWith('m-') ? '' : learnLink(id, '📖 Learn: ' + esc(learnTitle(id)), 'learn-btn');
 const EV_LEARN = { 'Resting HR': 'hr', 'Sleep': 'sleep', 'Mood': 'mood', 'Cabin CO₂': 'co2', '7-day CO₂ average': 'co2', 'Crew with headaches': 'co2', 'Systolic BP': 'sys', 'Your dose today': 'dose',
   'Habitat area monitor': 'radiation', 'Event limit': 'radiation', 'Career total': 'radiation', 'Career dose now': 'radiation', 'Projected': 'radiation', 'Temperature': 'temp', 'Exercise': 'ex', 'Average': 'ex',
   'Blurred vision': 'vision', 'Headaches': 'sans', 'Dizziness': 'ortho', 'Days since landing': 'hz-G', 'Mission day': 'sans' };
@@ -2105,70 +2161,122 @@ const VISION_LEARN = {
   limits: "This self-check is a screening aid only. A normal result does not rule out SANS, and only in-flight imaging (OCT, fundoscopy, orbital ultrasound) can confirm it. The on-screen grid isn't calibrated: a real check uses the printed or device grid in the medical kit.",
   refs: ["sans", "sansmon"]
 };
+/* =====================================================================
+   LEARN & METHOD: browsable layouts (lists + detail panels, hazard row, method flow)
+   ===================================================================== */
+const CRIT_TEXT = { hr: 'Below 40 or above 130 bpm', sys: 'Above 180/120, or systolic below 80', spo2: 'Below 92%', resp: 'Above 25 or below 8 /min',
+  temp: 'Above 39.4 °C or below 35 °C', glu: 'Below 54 or above 300 mg/dL', dose: 'Above 5× the typical daily dose', vis: 'Score 3 (sudden vision loss)' };
+const scheduleText = k => { const r = INTERVAL[k]; if (!r) return 'Daily'; if (r.gravityOnly) return 'On the Moon or Mars only: daily for 7 days after landing, then weekly'; if (r.every == null) return 'After a gravity change (daily for 4 days), or when symptoms appear'; return r.every === 7 ? 'Weekly' : `Every ${r.every} days`; };
+const learnSel = { cond: 'recovery', meas: 'hr' };
+const MEAS_KEYS = () => Object.keys(IND).filter(k => k !== 'dia' && k !== 'vis').concat(['vision']);
+const measName = k => k === 'vision' ? 'Vision check' : k === 'sys' ? 'Blood pressure' : IND[k].name;
+const plain = h => String(h || '').replace(/<[^>]+>/g, ' ');
+
 function amslerSVG() {
   let g = '';
   for (let i = 0; i <= 20; i++) { const p = 10 + i * 10; g += `<line x1="10" y1="${p}" x2="210" y2="${p}"/><line x1="${p}" y1="10" x2="${p}" y2="210"/>`; }
-  return `<svg viewBox="0 0 220 220" width="200" height="200" role="img" aria-label="Amsler grid: 20 by 20 squares with a center dot" style="background:#f5f7fb;border-radius:8px;flex:none"><g stroke="#1a1f2b" stroke-width="1">${g}</g><circle cx="110" cy="110" r="4" fill="#1a1f2b"/></svg>`;
+  return `<svg viewBox="0 0 220 220" width="180" height="180" role="img" aria-label="Amsler grid: 20 by 20 squares with a center dot" style="background:#f5f7fb;border-radius:8px;flex:none"><g stroke="#1a1f2b" stroke-width="1">${g}</g><circle cx="110" cy="110" r="4" fill="#1a1f2b"/></svg>`;
 }
-function visionCardHTML() {
+const hzTags = list => list.map(k => { const h = HAZARDS.find(x => x.k === k); return learnLink('hz-' + k, `<span class="tag">${h.k} · ${h.n}</span>`, ''); }).join('');
+const condTags = ids => ids.map(id => `<button type="button" class="tag" style="border:0;cursor:pointer" onclick="selectLearn('cond','${id}',true)">${esc(CONDITIONS[id].name)}</button>`).join('');
+
+function condDetailHTML(id) {
+  const c = CONDITIONS[id];
+  const keys = [...new Set(c.keys.map(lid))];
+  return `<div class="row between"><div><div class="label">Condition</div><h2 style="margin:2px 0 0">${c.name}</h2></div><div>${hzTags(c.hz)}</div></div>
+    <div class="fact-grid">
+      <div class="fact"><div class="label">What happens</div><p>${c.what}</p></div>
+      <div class="fact" style="border-color:rgba(227,179,65,.45)"><div class="label" style="color:var(--watch)">Warning signs</div><p>${c.signs}</p></div>
+      <div class="fact"><div class="label">How it's checked in flight</div><p>${c.check}</p></div>
+      <div class="fact" style="border-color:rgba(63,185,80,.45)"><div class="label" style="color:var(--ok)">What to do</div><p>${c.act}</p></div>
+    </div>
+    <div class="limit-box"><b>${learnLink('m-explain', "What it can't tell you")}:</b> ${c.limits}</div>
+    <div class="row" style="margin-top:6px">${keys.length || id === 'sans' ? '<span class="label" style="margin-right:4px">Related readings</span>' : ''}${keys.map(k => `<button type="button" class="tag" style="border:0;cursor:pointer" onclick="selectLearn('meas','${k}',true)">${esc(measName(k))}</button>`).join('')}${id === 'sans' ? `<button type="button" class="tag" style="border:0;cursor:pointer" onclick="selectLearn('meas','vision',true)">Vision check</button>` : ''}</div>
+    <div class="src">${refLinks(c.refs)}</div>`;
+}
+function measDetailHTML(k) {
+  if (k === 'vision') return visionDetailHTML();
+  const i = IND[k];
+  const conds = Object.entries(CONDITIONS).filter(([, c]) => c.keys.includes(k)).map(([id]) => id);
+  return `<div class="row between"><div><div class="label">Measurement · ${esc(scheduleText(k))}</div><h2 style="margin:2px 0 0">${measName(k)} <span class="hint" style="font-size:15px">(${i.unit})</span></h2></div></div>
+    <div class="fact-grid">
+      <div class="fact"><div class="label">How to measure</div><p>${i.how}</p></div>
+      <div class="fact"><div class="label">Why it matters in space</div><p>${i.why}</p></div>
+      <div class="fact" style="border-color:rgba(63,185,80,.45)"><div class="label" style="color:var(--ok)">${learnLink('m-ref', 'Healthy range')}</div><p>${i.bandNote}${k === 'sys' ? ' Diastolic: ' + IND.dia.bandNote : ''}</p></div>
+      <div class="fact" style="border-color:${CRIT_TEXT[k] ? 'rgba(248,81,73,.5)' : 'var(--line)'}"><div class="label" style="color:${CRIT_TEXT[k] ? 'var(--urgent)' : 'var(--muted)'}">Critical</div><p>${CRIT_TEXT[k] ? CRIT_TEXT[k] + ' (see the Emergency tab)' : 'Never critical on its own: flagged as moderate at worst.'}</p></div>
+    </div>
+    ${conds.length ? `<div class="row" style="margin-top:12px"><span class="label" style="margin-right:4px">Related conditions</span>${condTags(conds)}</div>` : ''}
+    <div class="src">${refLinks(i.src)}</div>`;
+}
+function visionDetailHTML() {
   const V = VISION_LEARN;
-  return `<div class="card learn-target" id="learn-vision" data-title="Vision check SANS Amsler acuity eyes blurred" style="grid-column:1/-1">
-    <div class="row between"><h3 style="margin:0">👁️ ${V.name} <span class="hint">(score 0 / 1 / 2)</span></h3>${learnLink('sans', '<span class="tag">Related: SANS</span>', '')}</div>
-    <div class="cols" style="margin-top:10px;gap:20px">
+  return `<div class="row between"><div><div class="label">Measurement · Weekly</div><h2 style="margin:2px 0 0">Vision check <span class="hint" style="font-size:15px">(score 0 / 1 / 2)</span></h2></div><div>${condTags(['sans'])}</div></div>
+    <div class="fact-grid">
+      <div class="fact"><div class="label">What it is</div><p>A quick weekly self-check of each eye: an acuity chart plus an Amsler grid, summed up as a score.</p><div class="label" style="margin-top:10px">How often</div><p>${V.interval}</p></div>
+      <div class="fact"><div class="label">How to measure</div><ol style="margin:4px 0 0;padding-left:18px;font-size:14px">${V.how.map(x => `<li style="margin:3px 0">${x}</li>`).join('')}</ol></div>
+      <div class="fact"><div class="label">Why it matters in space</div><p>${V.why}</p></div>
+      <div class="fact"><div class="label">How spaceflight changes it</div><p>${V.space}</p></div>
+    </div>
+    <div class="cols" style="margin-top:12px;gap:16px">
       <div>
-        <dl class="facts" style="margin-top:0"><dt>What it is</dt><dd>A quick weekly self-check of each eye: an acuity chart plus an Amsler grid, summed up as a score.</dd>
-        <dt>How to measure</dt><dd><ol style="margin:4px 0;padding-left:18px">${V.how.map(x => `<li style="margin:3px 0">${x}</li>`).join('')}</ol></dd>
-        <dt>How often</dt><dd>${V.interval}</dd>
-        <dt>Why it matters in space</dt><dd>${V.why}</dd>
-        <dt>How spaceflight changes it</dt><dd>${V.space}</dd></dl>
-      </div>
-      <div>
-        <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap">${amslerSVG()}<p class="hint" style="margin:0">Practice grid: cover one eye, stare at the dot, and look for lines that are wavy, blurred or missing.</p></div>
-        <div class="label" style="margin-top:14px">What your result means</div>
+        <div class="label">What your result means</div>
         ${V.scale.map(([s, st, t, d]) => `<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span class="mono" style="width:18px;font-weight:700;color:var(--${st})">${s}</span><div><div class="row" style="gap:8px"><b>${t}</b>${pill(st)}</div><div class="small muted">${d}</div></div></div>`).join('')}
       </div>
+      <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap">${amslerSVG()}<p class="hint" style="margin:0">Practice grid: cover one eye, stare at the dot, and look for lines that are wavy, blurred or missing.</p></div>
     </div>
-    <div class="limit-box"><b>${learnLink('m-explain', 'What this can\'t tell you')}:</b> ${V.limits}</div>
-    <div class="src">${refLinks(V.refs)}</div></div>`;
+    <div class="limit-box"><b>${learnLink('m-explain', "What this can't tell you")}:</b> ${V.limits}</div>
+    <div class="src">${refLinks(V.refs)}</div>`;
 }
-
+function selectLearn(group, key, scroll) {
+  learnSel[group] = key;
+  document.querySelectorAll(`#${group}Explorer .ex-tile`).forEach(t => t.classList.toggle('sel', t.dataset.key === key));
+  $(group + 'Detail').innerHTML = group === 'cond' ? condDetailHTML(key) : measDetailHTML(key);
+  if (scroll) { const d = $(group + 'Detail'); const r = d.getBoundingClientRect(); if (r.top < 160 || r.top > innerHeight - 120) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
 function renderLearn() {
-  const hzLink = k => { const h = HAZARDS.find(x => x.k === k); return learnLink('hz-' + k, `<span class="tag">${h.e} ${h.n}</span>`, ''); };
-  const keyLinks = ks => [...new Set(ks.map(lid))].map(k => learnLink(k, `<span class="tag">${k === 'sys' ? 'Blood pressure' : IND[k].short}</span>`, '')).join('');
-  $('conditions').innerHTML = Object.entries(CONDITIONS).map(([id, c]) => `<div class="card learn-target" id="learn-${id}" data-title="${esc(c.name)}">
-    <div class="row" style="gap:8px;flex-wrap:nowrap"><span style="font-size:24px">${c.e}</span><h3 style="margin:0">${c.name}</h3></div>
-    <dl class="facts"><dt>What happens</dt><dd>${c.what}</dd><dt>Warning signs</dt><dd>${c.signs}</dd><dt>How it's checked in flight</dt><dd>${c.check}</dd><dt>What to do</dt><dd>${c.act}</dd><dt>What it can't tell you</dt><dd class="muted">${c.limits}</dd></dl>
-    <div style="margin-top:10px">${c.keys.length ? keyLinks(c.keys) : ''}${id === 'sans' ? learnLink('vision', '<span class="tag">👁️ Vision check</span>', '') : ''}${c.hz.map(hzLink).join('')}</div>
-    <div class="src">${refLinks(c.refs)}</div></div>`).join('');
-  $('howTo').innerHTML = Object.entries(IND).filter(([k]) => k !== 'dia' && k !== 'vis').map(([k, i]) => {
-    const conds = Object.entries(CONDITIONS).filter(([, c]) => c.keys.includes(k)).map(([id]) => learnLink(id, `<span class="tag">${CONDITIONS[id].e} ${CONDITIONS[id].name}</span>`, '')).join('');
-    return `<div class="card learn-target" id="learn-${k}" data-title="${esc(k === 'sys' ? 'Blood pressure' : i.name)}"><h3>${k === 'sys' ? 'Blood pressure' : i.name} <span class="hint">(${i.unit})</span></h3>
-      <dl class="facts"><dt>How to measure</dt><dd>${i.how}</dd><dt>Why it matters in space</dt><dd>${i.why}</dd><dt>${learnLink('m-ref', 'Reference band')}</dt><dd>${i.bandNote}${k === 'sys' ? ' Diastolic: ' + IND.dia.bandNote : ''}</dd></dl>
-      ${conds ? `<div style="margin-top:8px">${conds}</div>` : ''}<div class="src">${refLinks(i.src)}</div></div>`; }).join('');
-  $('howTo').insertAdjacentHTML('beforeend', visionCardHTML());
-  $('hazards').innerHTML = HAZARDS.map(h => `<div class="card learn-target" id="learn-hz-${h.k}" data-title="${esc(h.n)}"><div class="row between"><span style="font-size:28px">${h.e}</span><span class="mono" style="font-size:22px;color:var(--accent)">${h.k}</span></div><h3 style="margin-top:6px">${h.n}</h3><div class="hint">${h.t}</div>
-    <div style="margin-top:8px">${Object.entries(CONDITIONS).filter(([, c]) => c.hz.includes(h.k)).map(([id, c]) => learnLink(id, `<span class="tag">${c.e} ${c.name}</span>`, '')).join('')}</div><div class="src">${refLinks(['hazards'])}</div></div>`).join('');
-  $('method').innerHTML = METHOD.map((m, i) => `<div class="card learn-target" id="learn-${m.id}" data-title="${esc(m.t)}"><div class="row" style="gap:10px"><span class="mono" style="color:var(--accent);font-weight:700">${String(i + 1).padStart(2, '0')}</span><h3 style="margin:0">${m.t}</h3></div><p class="small" style="margin:8px 0 0">${m.d}</p></div>`).join('');
+  // conditions explorer
+  $('condExplorer').innerHTML = `<div class="ex-list">${Object.entries(CONDITIONS).map(([id, c]) =>
+    `<button type="button" class="ex-tile" id="learn-${id}" data-key="${id}" data-search="${esc(plain([c.name, c.what, c.signs, c.check, c.act, c.limits].join(' ')))}" onclick="selectLearn('cond','${id}')"><b>${c.name}</b><span class="meta">${c.hz.map(k => HAZARDS.find(h => h.k === k).n).join(' · ')}</span></button>`).join('')}</div>
+    <div class="card ex-detail learn-target" id="condDetail"></div>`;
+  // measurements explorer
+  $('measExplorer').innerHTML = `<div class="ex-list">${MEAS_KEYS().map(k => {
+      const txt = k === 'vision' ? [VISION_LEARN.why, VISION_LEARN.space, VISION_LEARN.how.join(' '), 'Amsler SANS acuity'].join(' ') : [IND[k].name, IND[k].how, IND[k].why, IND[k].bandNote].join(' ');
+      return `<button type="button" class="ex-tile" id="learn-${k}" data-key="${k}" data-search="${esc(plain(measName(k) + ' ' + txt))}" onclick="selectLearn('meas','${k}')"><b>${measName(k)}</b><span class="meta">${k === 'vision' ? 'score 0–3' : esc(IND[k].unit)} · ${esc(scheduleText(k).split(':')[0])}${CRIT_TEXT[k] ? ' · <span style="color:#ff9c95">can be critical</span>' : ''}</span></button>`; }).join('')}</div>
+    <div class="card ex-detail learn-target" id="measDetail"></div>`;
+  selectLearn('cond', learnSel.cond); selectLearn('meas', learnSel.meas);
+  // hazards: one row, full text visible
+  $('hazards').innerHTML = HAZARDS.map(h => `<div class="card learn-target" id="learn-hz-${h.k}"><div class="letter">${h.k}</div><h3 style="margin:8px 0 6px">${h.n}</h3><p class="small muted" style="margin:0">${h.t}</p>
+    <div style="margin-top:10px">${condTags(Object.entries(CONDITIONS).filter(([, c]) => c.hz.includes(h.k)).map(([id]) => id))}</div></div>`).join('');
   $('sourceList').innerHTML = Object.values(REFS).map(r => `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t}</a></li>`).join('') +
     '<li class="muted">Typical daily doses: ISS ≈ 0.8 mSv/day (≈300 mSv/yr); lunar surface ≈ 1.4 mSv/day (Chang\'e-4 LND); Mars transit ≈ 1.8 and Mars surface ≈ 0.64 mSv/day (MSL RAD). Rounded, for illustration.</li>' +
     '<li class="muted">Vital-sign reference ranges are general adult values used as placeholders. A real deployment would use crew-specific, flight-surgeon-approved limits.</li>';
   const grp = (label, items) => `<div class="idx-group"><span class="label">${label}</span>${items.map(([id, t]) => `<a href="#learn-${id}">${t}</a>`).join('')}</div>`;
   $('learnIndex').innerHTML = '<div class="label" style="margin-bottom:6px">Jump to</div>' +
-    grp('Conditions', Object.entries(CONDITIONS).map(([id, c]) => [id, c.e + ' ' + c.name.replace(/ \(.*\)/, '')])) +
-    grp('Measurements', Object.keys(IND).filter(k => k !== 'dia' && k !== 'vis').map(k => [k, k === 'sys' ? 'Blood pressure' : IND[k].short]).concat([['vision', '👁️ Vision check']])) +
+    grp('Conditions', Object.entries(CONDITIONS).map(([id, c]) => [id, c.name.replace(/ \(.*\)/, '')])) +
+    grp('Measurements', MEAS_KEYS().map(k => [k, k === 'sys' ? 'Blood pressure' : k === 'vision' ? 'Vision check' : IND[k].short])) +
     grp('Hazards', HAZARDS.map(h => ['hz-' + h.k, h.k + ' · ' + h.n])) +
-    grp('Method', METHOD.map(m => [m.id, m.t])) +
     grp('More', [['sources', 'Sources']]);
 }
 function filterLearn(q) {
   q = q.trim().toLowerCase(); let shown = 0;
-  document.querySelectorAll('#view-learn .learn-target').forEach(el => { const ok = !q || el.textContent.toLowerCase().includes(q); el.style.display = ok ? '' : 'none'; if (ok) shown++; });
+  ['cond', 'meas'].forEach(g => {
+    let first = null;
+    document.querySelectorAll(`#${g}Explorer .ex-tile`).forEach(t => { const ok = !q || t.dataset.search.toLowerCase().includes(q); t.style.display = ok ? '' : 'none'; if (ok) { shown++; first = first || t.dataset.key; } });
+    const selTile = document.querySelector(`#${g}Explorer .ex-tile[data-key="${learnSel[g]}"]`);
+    if (first && selTile && selTile.style.display === 'none') selectLearn(g, first);
+    $(g + 'Explorer').style.display = first ? '' : 'none';
+  });
+  document.querySelectorAll('#hazards .card, #learn-sources').forEach(el => { const ok = !q || el.textContent.toLowerCase().includes(q); el.style.display = ok ? '' : 'none'; if (ok) shown++; });
   $('learnNoMatch').style.display = shown ? 'none' : '';
 }
 function focusLearn(id) {
-  const el = document.getElementById(id);
-  if (!el) { window.scrollTo(0, 0); return; }
+  const key = id.replace(/^learn-/, '');
   if ($('learnSearch').value) { $('learnSearch').value = ''; filterLearn(''); }
+  let el = document.getElementById(id);
+  if (CONDITIONS[key]) { selectLearn('cond', key); el = $('condDetail'); }
+  else if (key === 'vision' || (IND[key] && key !== 'dia' && key !== 'vis')) { selectLearn('meas', key); el = $('measDetail'); }
+  if (id === 'learn-sources' && el) el.open = true;
+  if (!el) { window.scrollTo(0, 0); return; }
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl');
   clearTimeout(focusLearn.h); focusLearn.h = setTimeout(() => el.classList.remove('hl'), 3300);
@@ -2178,7 +2286,7 @@ function focusLearn(id) {
 function openReport() {
   const c = crewById(state.active), a = A = assess(state.active), env = ENVS[state.env], h = habLatest();
   const L = [];
-  L.push('Lifeline · CREW HEALTH REPORT (synthetic demo)', `Crew: ${c.name}, ${c.role}`, `Mission day ${MISSION_DAY_TODAY} · ${env.name} · generated ${fmtDT(Date.now())}`, `Overall: ${STATUS[a.level].label.toUpperCase()}`, '');
+  L.push('LIFELINE · CREW HEALTH REPORT (synthetic demo)', `Crew: ${c.name}, ${c.role}`, `Mission day ${MISSION_DAY_TODAY} · ${env.name} · generated ${fmtDT(Date.now())}`, `Overall: ${STATUS[a.level].label.toUpperCase()}`, '');
   L.push('FINDINGS'); if (!a.findings.length) L.push('  none');
   a.findings.forEach(f => { L.push(`  [${STATUS[f.level].label}] ${f.title}`, `      ${f.summary}`); });
   L.push('', 'LATEST READINGS (value · baseline · status)');
@@ -2255,11 +2363,10 @@ $('timerSubmit').onclick = submitRemeasure;
 $('timerHelp').onclick = () => { const t = stopTimer(); if (t) openEmergency(t.trig, { reason: 'Asked for help during the re-measure timer', crew: t.crew }); };
 $('timerOk').onclick = () => toast("Good. Please re-measure to stop the timer: \"I'm OK\" alone doesn't cancel it.");
 $('timerFields').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitRemeasure(); } });
-$('apiSave').onclick = async () => { apiUrl = $('apiUrl').value.trim(); try { localStorage.setItem('Lifeline-api', apiUrl); } catch (e) {} setApiState(apiUrl ? 'set' : 'off'); if (apiUrl) await testApi(); else $('apiStatus').textContent = 'Using built-in rules.'; };
-$('apiOff').onclick = () => { apiUrl = ''; try { localStorage.removeItem('Lifeline-api'); } catch (e) {} setApiState('off'); $('apiStatus').textContent = 'Using built-in rules only.'; };
+$('apiSave').onclick = async () => { apiUrl = $('apiUrl').value.trim(); try { localStorage.setItem('astrovitals-api', apiUrl); } catch (e) {} setApiState(apiUrl ? 'set' : 'off'); if (apiUrl) await testApi(); else $('apiStatus').textContent = 'Using built-in rules.'; };
+$('apiOff').onclick = () => { apiUrl = ''; try { localStorage.removeItem('astrovitals-api'); } catch (e) {} setApiState('off'); $('apiStatus').textContent = 'Using built-in rules only.'; };
 setApiState(apiUrl ? 'set' : 'off');
 $('resetBtn').onclick = () => { state = generate(state.scenario); save(); renderAll(); toast('Demo data reset'); };
 </script>
 </body>
 </html>
-
