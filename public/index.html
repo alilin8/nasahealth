@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 26'><path d='M6 20L18 13L30 6' stroke='%2358a6ff' stroke-width='1.6' stroke-linecap='round'/><path d='M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z' fill='%2358a6ff'/></svg>">
 <title>Lifeline — Astronaut Health Decision Support</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    THEME
@@ -303,14 +303,122 @@ dl.facts dd{margin:2px 0 0}
 .ll-chip.on{background:rgba(88,166,255,.14);border-color:var(--accent);color:var(--text)}
 .ll-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px}
 @media (max-width:900px){.ll-head{grid-template-columns:1fr 1fr}.ll-grid{grid-template-columns:1fr}}
+
+/* =========================================================
+   ELEVATED THEME (cool palette, glass panels, more air)
+   ========================================================= */
+:root{
+  --bg:#050913; --panel:rgba(13,21,40,.66); --panel2:rgba(24,36,64,.5); --panel3:rgba(34,50,86,.6); --line:rgba(130,170,240,.13);
+  --text:#e9effc; --muted:#90a1c6; --faint:#5c6b8e; --accent:#7cc4ff; --accent2:#a395ff;
+  --r:18px; --glow:0 0 0 1px rgba(124,196,255,.05),0 20px 50px -24px rgba(0,0,0,.7);
+}
+html{background-color:#050913;background-image:radial-gradient(1200px 700px at 12% -10%,rgba(56,96,180,.22),transparent 60%),radial-gradient(900px 600px at 100% 110%,rgba(110,80,200,.16),transparent 60%);background-attachment:fixed;min-height:100%}
+body{background:transparent;background-image:none;font-size:15.5px;line-height:1.55;letter-spacing:.005em}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+::selection{background:rgba(124,196,255,.3)}
+h2{font-size:30px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+h3{font-size:17px;font-weight:600;letter-spacing:-.005em}
+h3.sec{margin:46px 0 8px;font-size:22px;letter-spacing:-.01em}
+.sub{font-size:15.5px;margin:0 0 26px;max-width:760px}
+.label{font-size:11.5px;letter-spacing:.12em;color:#8394bb}
+.hint{color:#8193b8}
+
+header{background:rgba(5,9,19,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(130,170,240,.1)}
+.topbar{padding:16px 36px}
+.brand{font-size:22px;letter-spacing:-.01em}
+nav{padding:0 30px 12px;gap:6px}
+nav a{padding:8px 16px;font-size:15px;transition:color .2s,background .2s,border-color .2s}
+nav a.active{background:rgba(124,196,255,.1);border-color:rgba(124,196,255,.28);color:#fff;box-shadow:0 0 18px -6px rgba(124,196,255,.5)}
+.demo-strip{background:linear-gradient(90deg,rgba(163,149,255,.1),rgba(124,196,255,.07));padding:9px 36px;border-bottom:1px solid rgba(130,170,240,.08)}
+main{max-width:1260px;padding:44px 36px 70px}
+footer{position:relative}
+
+.card,.hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--glow);
+  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
+.card.inset{background:var(--panel2);box-shadow:none;backdrop-filter:none}
+.card h3{margin-bottom:10px}
+.hero{padding:26px 30px;gap:26px;margin-bottom:26px}
+.ring{width:86px;height:86px;font-size:34px;box-shadow:0 0 40px -6px currentColor}
+.hero h3{font-size:24px}
+.grid{gap:20px}
+.cols,.cols-even{gap:22px}
+.cols-3{gap:20px}
+.big{font-size:36px;letter-spacing:-.02em}
+.vital{transition:transform .2s,border-color .2s,box-shadow .2s}
+.vital:hover{transform:translateY(-3px);border-color:rgba(124,196,255,.35);box-shadow:0 24px 50px -24px rgba(60,120,220,.45)}
+.pill{background:rgba(255,255,255,.05);padding:4px 11px 4px 5px}
+.chip{background:rgba(255,255,255,.04)}
+select,input,textarea{background:rgba(12,20,38,.7);border-color:rgba(130,170,240,.18);border-radius:10px;padding:8px 12px}
+select option{background:#0c1426;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(124,196,255,.7)}
+.btn{border-radius:12px;transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:not(.ghost):not(.danger){background:linear-gradient(135deg,#86ccff,#6aa8ff);color:#06101f;box-shadow:0 8px 24px -10px rgba(124,196,255,.8)}
+.ex-tile{background:rgba(13,21,40,.55);border-radius:12px;padding:11px 14px}
+.ex-tile.sel{background:rgba(124,196,255,.1)}
+.fact{background:rgba(255,255,255,.025);border-radius:12px;padding:14px 16px}
+.explorer{gap:20px}
+.ridge{gap:16px}
+.ll-stat{background:rgba(255,255,255,.03);border-radius:12px}
+.ll-grid{gap:20px}
+.em-cats{gap:18px}
+.em-start{background:rgba(255,255,255,.03)}
+.em-col{background:rgba(255,255,255,.025)}
+table.lt td,table.lt th{padding:10px 12px}
+details.card summary{outline:none}
+.card.edge-ok{border-left:3px solid var(--ok)}.card.edge-watch{border-left:3px solid var(--watch)}.card.edge-review{border-left:3px solid var(--review)}.card.edge-urgent{border-left:3px solid var(--urgent)}.card.edge-none{border-left:3px solid var(--none)}
+.finding{padding:24px;margin-bottom:20px;box-shadow:var(--glow);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
+.card.em-cat{border-top:3px solid var(--c)}
+.card.ll-hero{border-color:rgba(124,196,255,.3);background:linear-gradient(180deg,rgba(124,196,255,.06),transparent 40%),var(--panel)}
+@media (max-width:760px){main{padding:26px 16px 50px}.topbar{padding:12px 16px}nav{padding:0 10px 10px}.demo-strip{padding:8px 16px}h2{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* fonts + stronger elegance */
+body{font-family:'Manrope',system-ui,sans-serif;font-weight:450}
+h2,h3.sec,.brand,.cel-title,.ex-detail h2,.hero h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em}
+h2{font-size:42px;line-height:1.05;margin-bottom:10px}
+h3.sec{font-size:30px}
+.brand{font-size:29px;letter-spacing:.01em}
+.brand small{font-family:'Manrope',sans-serif;letter-spacing:.04em}
+.ex-detail h2{font-size:36px}
+.hero h3{font-size:30px}
+.big,.ll-big,.ll-stat b{font-weight:300;letter-spacing:-.025em}
+.ll-big{font-size:66px}
+.label{font-weight:600}
+.hero h3 .pill{font-family:'Manrope',sans-serif}
+/* celebration */
+#celebrate{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,rgba(12,24,52,.86),rgba(3,6,14,.95));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .5s;cursor:pointer}
+#celebrate.in{opacity:1}
+#celebrate.out{opacity:0}
+#celebrate canvas{position:absolute;inset:0;width:100%;height:100%}
+.cel-text{position:absolute;left:0;right:0;top:calc(40% + 120px);text-align:center;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+#celebrate.show .cel-text{opacity:1;transform:none}
+.cel-kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9fb4dc}
+.cel-title{font-size:64px;line-height:1.05;margin:8px 0 10px;background:linear-gradient(90deg,#cfe7ff,#ffffff 45%,#c9bfff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(124,196,255,.25)}
+.cel-sub{color:#b9c7e6;font-size:16px}
+
+/* status planets */
+.planet{overflow:visible;flex:none;display:block}
+.pl-atmo{animation:atmo 4.5s ease-in-out infinite}
+.pl-urgent .pl-atmo{animation-duration:1.5s}
+@keyframes atmo{50%{opacity:.45}}
+.hero-planet{display:block;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--pg,#7cc4ff) 35%,transparent))}
+.pl-caption{margin:2px 0 10px;font-size:14px}
+.pl-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:600;color:#f3f6ff;letter-spacing:.01em}
+.pl-line{color:var(--muted)}
+.hdr-planet{gap:6px;padding:2px 12px 2px 3px;text-decoration:none;color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600}
+.hdr-planet .planet{margin:-4px 0}
+.planet-legend{gap:14px}
+.planet-legend span{display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
+<canvas id="starfield" aria-hidden="true"></canvas>
 
 <header>
   <div class="topbar">
     <div class="brand"><svg class="logo" viewBox="0 0 36 26" width="34" height="25" aria-hidden="true"><path d="M6 20L18 13L30 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".75"/><path d="M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z" fill="currentColor"/></svg>Lifeline <small>health decision support</small></div>
     <div class="controls">
+      <a class="chip hdr-planet" id="hdrPlanet" href="#assessment"></a>
       <span class="chip mono" id="missionChip">MISSION DAY —</span>
       <span class="chip" id="delayChip">Comms delay —</span>
       <button class="chip" id="apiChip" onclick="openApiModal()" title="Connect the AI backend">AI: built-in rules</button>
@@ -321,7 +429,6 @@ dl.facts dd{margin:2px 0 0}
   <nav id="nav">
     <a href="#dashboard">Dashboard</a>
     <a href="#assessment" id="navAssess">Health Assessment</a>
-    <a href="#crew" id="navCrew">Crew &amp; Habitat</a>
     <a href="#log">Log Vitals</a>
     <a href="#body">Body Map</a>
     <a href="#trends">Lifeline</a>
@@ -363,29 +470,6 @@ dl.facts dd{margin:2px 0 0}
   <div id="assessOut"></div>
 </section>
 
-<!-- =================== CREW & HABITAT =================== -->
-<section class="view" id="view-crew">
-  <h2>Crew &amp; Habitat</h2>
-  <p class="sub">The spacecraft is part of every astronaut's health. Lifeline checks whether crew symptoms line up with cabin conditions.</p>
-  <div id="envFinding"></div>
-  <div class="grid" id="crewCards" style="margin-bottom:16px"></div>
-  <div class="cols">
-    <div class="card">
-      <div class="row between"><h3>Cabin CO₂ (daily average) <a class="learn-link info" href="#learn-co2" aria-label="Learn about cabin CO2">i</a></h3><span class="hint">NASA limit: 1-hour average ≤ 3 mmHg</span></div>
-      <div class="chart" id="co2Chart"></div>
-      <div class="legend"><span><i style="border-color:var(--accent)"></i>CO₂ mmHg</span><span><i style="border-color:var(--urgent);border-top-style:dashed"></i>3 mmHg standard</span><span><i class="band"></i>&lt; 2.5 mmHg (headache risk &lt; 1%)</span></div>
-    </div>
-    <div class="card">
-      <h3>Habitat sensors (latest)</h3>
-      <div class="grid" id="habStats" style="grid-template-columns:repeat(2,1fr);margin-top:10px"></div>
-    </div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="row between"><h3>Shared symptoms: last 48 hours</h3><span class="hint">A symptom reported by several crew at once can point to the cabin, not the person.</span></div>
-    <div style="overflow-x:auto;margin-top:10px" id="symMatrix"></div>
-  </div>
-</section>
-
 <!-- =================== LOG =================== -->
 <section class="view" id="view-log">
   <h2>Log vitals &amp; symptoms</h2>
@@ -412,8 +496,8 @@ dl.facts dd{margin:2px 0 0}
   <p class="sub">Click a body system to see what it does, which spaceflight hazards affect it, your current readings, and the exams available in flight.</p>
   <div class="cols-even">
     <div class="card" style="display:flex;flex-direction:column;align-items:center">
-      <svg id="bodySvg" viewBox="0 0 240 470" width="270" role="img" aria-label="Clickable human body map"></svg>
-      <div class="legend" style="justify-content:center"><span><span class="dotc" style="background:var(--ok)"></span> Nominal</span><span><span class="dotc" style="background:var(--watch)"></span> Monitor</span><span><span class="dotc" style="background:var(--review)"></span> Needs review</span><span><span class="dotc" style="background:var(--urgent)"></span> Urgent</span><span><span class="dotc" style="background:var(--none)"></span> No data</span></div>
+      <svg id="bodySvg" viewBox="0 0 240 470" width="300" role="img" aria-label="Clickable human body map"></svg>
+      <div class="legend planet-legend" style="justify-content:center" data-pl-legend="No data"></div>
       <div class="region-list" id="regionList"></div>
     </div>
     <div class="card" id="regionInfo"></div>
@@ -431,11 +515,11 @@ dl.facts dd{margin:2px 0 0}
     <div class="chart" id="llChart"></div>
     <div class="row between" style="margin:14px 0 6px;align-items:flex-end">
       <div><div class="label">What's behind the score</div><div class="hint">Each row is one indicator, each column one day. Click a row name to add its line below.</div></div>
-      <div class="legend" style="margin:0"><span><span class="dotc" style="background:var(--ok)"></span> Nominal</span><span><span class="dotc" style="background:var(--watch)"></span> Monitor</span><span><span class="dotc" style="background:var(--review)"></span> Needs review</span><span><span class="dotc" style="background:var(--urgent)"></span> Urgent</span><span><span class="dotc" style="background:#1a2235;border:1px solid var(--line)"></span> Not measured</span></div>
+      <div class="legend planet-legend" style="margin:0" data-pl-legend="Not measured"></div>
     </div>
     <div id="llHeat" style="overflow-x:auto"></div>
     <details style="margin-top:12px"><summary class="small" style="cursor:pointer;color:var(--accent)">How the score works</summary>
-      <p class="small muted" style="margin:8px 0 0">Every indicator measured that day gets points from its status: Nominal 100, Monitor 70, Needs review 40, Urgent 10. Nominal readings that drift from <i>your</i> usual lose up to 15 points, and one far from your usual counts as Monitor. Interval checks (glucose, vision, grip, etc.) keep counting until the next one is due. The score is the average, minus 4 per reported symptom (up to 15), and it can never sit above the zone of your worst indicator: one Monitor reading keeps the day at 84 or below, Needs review at 64, Urgent at 39 (and each extra flag at that level takes 3 more). Any urgent symptom such as chest pain or fainting caps the day at 25. Missing readings are left out, never counted as healthy, so check how many indicators were counted. The score summarizes; it never replaces the individual flags or the Emergency rules.</p></details>
+      <p class="small muted" style="margin:8px 0 0">Every indicator measured that day gets points from its status: Nominal 100, Monitor 70, Needs review 40, Urgent 10. Nominal readings that drift from <i>your</i> usual lose up to 15 points, and one far from your usual counts as Monitor. Interval checks (glucose, vision, grip, etc.) keep counting until the next one is due. The score is the average, minus 4 per reported symptom (up to 15), and it can never sit above the zone of your worst indicator: one Monitor reading keeps the day at 84 or below, Needs review at 64, Urgent at 39 (and each extra flag at that level takes 3 more). Any urgent symptom such as chest pain or fainting caps the day at 25. Missing readings are left out, never counted as healthy, so check how many indicators were counted. A day with fewer than 4 daily readings gets no score at all. The score summarizes; it never replaces the individual flags or the Emergency rules.</p></details>
   </div>
   <h3 class="sec">Stat lines</h3>
   <div class="ll-chips" id="trendChips"></div>
@@ -778,7 +862,7 @@ const SCENARIOS = {
               mod(e, k, c) { if (c === 'c1' && k <= 4) { const p = (5 - k) / 5; e.hr += 16 * p; e.sleep -= 2.1 * p; e.mood -= 2.0 * p; e.ex *= 1 - 0.3 * p; e.rt += 70 * p; if (k <= 1) e.symptoms.push('fatigue'); } } },
   co2:      { name: 'Cabin CO₂ + crew headaches', env: 'transit',
               story: '3 of 4 crew report headaches while cabin CO₂ climbs to 3.4 mmHg.',
-              look: 'Crew & Habitat links the shared symptom to the cabin environment, citing NASA\'s 3 mmHg standard, while noting other possible causes.',
+              look: 'The Health Assessment links the shared symptom to the cabin environment, citing NASA\'s 3 mmHg standard, while noting other possible causes.',
               hab(h, k) { if (k === 2) h.co2 = 2.9; if (k === 1) h.co2 = 3.3; if (k === 0) h.co2 = 3.4; },
               mod(e, k, c) { if (k <= 1) { if (c === 'c1') e.symptoms.push('headache'); if (c === 'c2') e.symptoms.push('headache', 'fatigue'); if (c === 'c4') { e.symptoms.push('headache'); if (k === 0) e.symptoms.push('congestion'); } if (c !== 'c3') e.sleep -= 0.6; } } },
   spe:      { name: 'Solar particle event', env: 'transit',
@@ -1157,6 +1241,7 @@ let lastAssessAt = 0;
 
 function renderHeader() {
   const env = ENVS[state.env];
+  $('hdrPlanet').innerHTML = `${planetSVG(A.level, 30)}<span>${PLANETS[A.level].name}</span>`; $('hdrPlanet').title = 'Current status: ' + STATUS[A.level].label + '. ' + PLANETS[A.level].line;
   $('missionChip').textContent = `MISSION DAY ${MISSION_DAY_TODAY} · ${env.gravity}`;
   $('delayChip').innerHTML = `📡 Earth delay: <b>${env.delay}</b>`;
   $('crewSelect').innerHTML = CREW.map(c => `<option value="${c.id}" ${c.id === state.active ? 'selected' : ''}>${c.name} · ${c.role}</option>`).join('');
@@ -1165,7 +1250,7 @@ function renderHeader() {
   $('scenarioStory').textContent = SCENARIOS[state.scenario].story;
   $('navAssess').classList.toggle('flag', RANK[A.level] >= RANK.review);
   const crewFlag = CREW.some(c => assess(c.id).findings.some(f => f.crewLevel && RANK[f.level] >= RANK.review));
-  $('navCrew').classList.toggle('flag', crewFlag);
+  if ($('navCrew')) $('navCrew').classList.toggle('flag', crewFlag);
 }
 
 function heroHTML(a, compact) {
@@ -1175,7 +1260,7 @@ function heroHTML(a, compact) {
                   : '<b>No combined patterns or environmental concerns detected.</b><div class="muted small">All indicators are within reference ranges and your personal baseline.</div>';
   return `<div class="hero lv-${a.level}">
     <div class="ring" style="background:${ringBg}">${STATUS[a.level].icon}</div>
-    <div><div class="label">Lifeline assessment · ${c.name}${info('m-explain')}</div><h3 style="margin:4px 0 6px">${pill(a.level)} &nbsp;${a.level === 'ok' ? 'All clear' : STATUS[a.level].label}</h3>${msg}</div>
+    <div><div class="label">Lifeline assessment · ${c.name}${info('m-explain')}</div><h3 style="margin:4px 0 2px">${pill(a.level)} &nbsp;${a.level === 'ok' ? 'All clear' : STATUS[a.level].label}</h3><div class="pl-caption row" style="gap:8px;flex-wrap:nowrap">${planetSVG(a.level, 40)}<span>${planetLine(a.level)}</span></div>${msg}</div>
     <div class="row" style="flex-direction:column;align-items:stretch">
       ${compact ? '<a class="btn" href="#assessment" onclick="runAssessment(true)">Assess my health →</a>' : ''}
       <button class="btn ${a.level === 'urgent' ? 'danger' : 'ghost'}" onclick="openReport()">Flight surgeon report</button>
@@ -1191,10 +1276,10 @@ function renderDashboard() {
   const co2st = h.co2 > 3 ? 'review' : h.co2 > 2.5 ? 'watch' : 'ok';
   const career = careerDose(cid);
   $('dashStrip').innerHTML = `
-    <div class="card" onclick="location.hash='crew'" style="cursor:pointer"><div class="label">Crew status${info('m-environment')}</div>
+    <div class="card"><div class="label">Crew status${info('m-environment')}</div>
       <div class="row" style="margin-top:8px">${crewA.map(x => `<span title="${x.m.name}: ${STATUS[x.a.level].label}" class="row" style="gap:6px"><span class="avatar" style="width:30px;height:30px;font-size:12px;box-shadow:0 0 0 2px var(--${x.a.level})">${x.m.ini}</span></span>`).join('')}</div>
       <div class="hint" style="margin-top:8px">${crewA.filter(x => x.a.level !== 'ok').length} of ${CREW.length} crew have findings</div></div>
-    <div class="card" onclick="location.hash='crew'" style="cursor:pointer"><div class="label">Cabin environment${info('co2')}</div>
+    <div class="card"><div class="label">Cabin environment${info('co2')}</div>
       <div class="row between" style="margin-top:6px"><div class="big">${h.co2.toFixed(1)}<small>mmHg CO₂</small></div>${pill(co2st)}</div>
       <div class="hint">NASA limit 3 mmHg · ${h.temp} °C · ${h.rh}% RH</div></div>
     <div class="card" onclick="location.hash='body'" style="cursor:pointer"><div class="label">Radiation · career dose${info('radiation')}</div>
@@ -1300,6 +1385,7 @@ function co2ChartInto(el, days, height) {
     statusFn: p => p.v > 3 ? 'review' : p.v > 2.5 ? 'watch' : 'ok' });
 }
 function renderCrew() {
+  if (!$('crewCards')) return;   // Crew & Habitat tab removed
   const all = CREW.map(m => ({ m, a: assess(m.id) }));
   const envF = all[0].a.findings.filter(f => f.crewLevel);
   $('envFinding').innerHTML = envF.length ? envF.map(f => `<div class="finding edge-${f.level}">
@@ -1914,7 +2000,7 @@ function renderEmergency() {
     const steps = E.mode === 'patient' ? g.patient : g.bystander;
     html += `${E.alarm ? `<div class="banner card alarm" style="border-color:var(--urgent);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:20px">Check on ${esc(c.name)} now</b><button class="btn" onclick="emSilence()">I'm with them</button></div>` : ''}
     <div class="card" style="border-color:${priv ? 'var(--accent2)' : 'var(--urgent)'};background:${priv ? 'rgba(163,113,247,.08)' : 'rgba(248,81,73,.08)'}">
-      <div class="row between"><div class="row"><div><span class="em-cat-tag" style="--c:${priv ? '#a371f7' : emCat(E.main).color}">${emCat(E.main).name}</span><div class="label" style="margin-top:6px;color:${priv ? '#d2b8ff' : '#ff9c95'}">${priv ? 'Private support' : 'Active emergency'} · ${esc(c.name)}</div><h2 style="margin:2px 0 0">${esc(g.title)}</h2></div></div>
+      <div class="row between"><div class="row" style="gap:18px;flex-wrap:nowrap">${priv ? '' : planetSVG('urgent', 92)}<div><span class="em-cat-tag" style="--c:${priv ? '#a371f7' : emCat(E.main).color}">${emCat(E.main).name}</span><div class="label" style="margin-top:6px;color:${priv ? '#d2b8ff' : '#ff9c95'}">${priv ? 'Private support' : 'Active emergency'} · ${esc(c.name)}</div><h2 style="margin:2px 0 0">${esc(g.title)}</h2></div></div>
         <div style="text-align:right"><div class="mono" style="font-size:28px" id="emElapsed">${mmss(Date.now() - E.start)}</div><div class="hint">since ${fmtDT(E.start)}</div></div></div>
       ${E.reason ? `<p class="small" style="margin:10px 0 0">${esc(E.reason)}</p>` : ''}
       ${E.others.length ? `<p class="hint" style="margin:6px 0 0">Also flagged: ${E.others.map(o => esc(EM[o].title)).join(', ')}</p>` : ''}
@@ -1993,28 +2079,105 @@ function regionStatus(rid) {
   A.findings.forEach(f => { if ((rid === 'eyes' && f.id === 'sans') || (rid === 'lungs' && f.id === 'env') || (rid === 'brain' && f.id === 'recovery') || (rid === 'heart' && f.id === 'ortho') || (rid === 'immune' && (f.id === 'spe' || f.id === 'infect')) || (rid === 'msk' && f.id === 'ex')) st.push(f.level); });
   return st.length ? worst(st) : (rid === 'eyes' ? 'ok' : 'none');
 }
+/* ---------- Status planets: Earth = nominal, Jupiter = monitor / needs review, Mars = urgent, Moon = no data ---------- */
+const PLANETS = {
+  ok:     { name: 'Earth',   line: 'Home base. Everything is within range.', glow: '#5fb4ff' },
+  watch:  { name: 'Jupiter', line: 'A storm is brewing. Keep an eye on it.', glow: '#e9b872' },
+  review: { name: 'Jupiter', line: 'The storm is growing. Take a closer look.', glow: '#e9b872' },
+  urgent: { name: 'Mars',    line: 'Red alert. Act now.', glow: '#ff5a3c' },
+  none:   { name: 'Moon',    line: 'Quiet and grey: not enough readings yet.', glow: '#b8c2d6' }
+};
+let planetSeq = 0;
+function planetSVG(level, size = 96, opts = {}) {
+  const P = PLANETS[level] || PLANETS.none, id = 'pl' + (++planetSeq), spin = opts.static ? '' : 'on';
+  const rot = (dur, w = 100) => spin ? `<animateTransform attributeName="transform" type="translate" from="0 0" to="${-w} 0" dur="${dur}s" repeatCount="indefinite"/>` : '';
+  const twice = inner => `<g>${inner}</g><g transform="translate(100 0)">${inner}</g>`;
+  let base = '', surf = '', extra = '', top = '';
+  if (level === 'ok') {
+    base = `<radialGradient id="${id}b" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3d8ff0"/><stop offset="1" stop-color="#0c3a86"/></radialGradient>`;
+    surf = `<g>${twice(`<path fill="#3f9a5a" d="M8 30c6-6 16-4 20 2s-2 12 2 18-4 12-10 10-6-10-12-12-6-12 0-18z"/><path fill="#4aa866" d="M44 20c8-2 14 4 12 10s-10 4-12 10 2 10-4 10-6-6-4-12 0-16 8-18z"/><path fill="#c2a46a" opacity=".7" d="M60 52c6-2 12 2 12 8s-6 10-10 8-6-14-2-16z"/><path fill="#3f9a5a" d="M70 30c6 0 14 4 14 10s-6 6-8 12-8 4-8-2 -4-20 2-20z"/><path fill="#4aa866" d="M30 64c6 0 10 4 8 10s-8 8-12 4 -2-14 4-14z"/>`)}${rot(26)}</g>
+      <g opacity=".75">${twice(`<path fill="#fff" opacity=".55" d="M2 24c10-3 22 1 30-2s16 0 20 2-14 4-26 4-26 0-24-4z"/><path fill="#fff" opacity=".45" d="M40 58c10-2 20 2 30 0s14 2 12 4-18 3-28 2-16-4-14-6z"/><path fill="#fff" opacity=".5" d="M64 38c8-1 14 1 20 0s8 2 4 3-16 2-24-3z"/>`)}${rot(18)}</g>`;
+    extra = spin ? `<g class="pl-moon"><circle r="4.2" fill="#d8dde8"/><circle r="4.2" fill="url(#${id}sh)"/><animateMotion dur="9s" repeatCount="indefinite" path="M 50 50 m -66 0 a 66 20 0 1 0 132 0 a 66 20 0 1 0 -132 0"/></g>` : '';
+  } else if (level === 'watch' || level === 'review') {
+    base = `<linearGradient id="${id}b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8cfa6"/><stop offset="1" stop-color="#b98a5a"/></linearGradient>`;
+    const band = (y, h, c, o = 1) => `<path fill="${c}" opacity="${o}" d="M0 ${y}q12.5 -2 25 0t25 0t25 0t25 0v${h}q-12.5 2 -25 0t-25 0t-25 0t-25 0z"/>`;
+    surf = `<g>${twice(band(14, 6, '#f3e2c4') + band(24, 8, '#c58d5c') + band(36, 5, '#f0dcc0') + band(44, 9, '#a96f45') + band(57, 6, '#e9cfa8') + band(66, 8, '#b98256') + band(78, 6, '#d9b58b') + `<ellipse cx="62" cy="58" rx="9" ry="5" fill="#c0573a"/><ellipse cx="62" cy="58" rx="5.5" ry="2.6" fill="#d9744f"/>`)}${rot(22)}</g>`;
+  } else if (level === 'urgent') {
+    base = `<radialGradient id="${id}b" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e2683a"/><stop offset="1" stop-color="#8a2a0e"/></radialGradient>`;
+    surf = `<g>${twice(`<path fill="#7a2a12" opacity=".55" d="M6 44c8-6 20-2 24 4s-6 10-14 10-16-8-10-14z"/><path fill="#6e2410" opacity=".5" d="M50 30c10-2 20 4 18 10s-14 4-20 2-6-10 2-12z"/><path fill="#7a2a12" opacity=".45" d="M58 62c8 0 16 4 14 8s-12 6-16 2 -4-10 2-10z"/><circle cx="34" cy="70" r="4" fill="none" stroke="#5e1c0a" stroke-width="1.5" opacity=".6"/><circle cx="82" cy="46" r="3" fill="none" stroke="#5e1c0a" stroke-width="1.3" opacity=".6"/><circle cx="20" cy="28" r="2.5" fill="none" stroke="#5e1c0a" stroke-width="1.2" opacity=".6"/><path fill="none" stroke="#5e1c0a" stroke-width="1.6" opacity=".5" d="M30 52q15 3 30 -1"/>`)}${rot(30)}</g>`;
+    top = `<ellipse cx="50" cy="8" rx="16" ry="5" fill="#f4ece6" opacity=".9"/>`;
+  } else {
+    base = `<radialGradient id="${id}b" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#cfd5e0"/><stop offset="1" stop-color="#6c7486"/></radialGradient>`;
+    surf = `<g>${twice(`<circle cx="22" cy="30" r="7" fill="#8f97a8" opacity=".55"/><circle cx="60" cy="50" r="10" fill="#8f97a8" opacity=".45"/><circle cx="40" cy="72" r="5" fill="#8f97a8" opacity=".5"/><circle cx="80" cy="24" r="4" fill="#8f97a8" opacity=".5"/>`)}${rot(60)}</g>`;
+  }
+  return `<svg class="planet pl-${level}" width="${size}" height="${size}" viewBox="-20 -20 140 140" role="img" aria-label="${P.name}: ${STATUS[level] ? STATUS[level].label : ''}" style="--pg:${P.glow}">
+    <defs>${base}
+      <radialGradient id="${id}sh" cx=".3" cy=".28" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
+      <radialGradient id="${id}at" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="${P.glow}" stop-opacity="0"/><stop offset=".86" stop-color="${P.glow}" stop-opacity=".45"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient>
+      <clipPath id="${id}c"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+    <circle cx="50" cy="50" r="62" fill="url(#${id}at)" class="pl-atmo"/>
+    <g clip-path="url(#${id}c)"><circle cx="50" cy="50" r="46" fill="url(#${id}b)"/>${surf}${top}</g>
+    <circle cx="50" cy="50" r="46" fill="url(#${id}sh)"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="${P.glow}" stroke-opacity=".35" stroke-width=".8"/>
+    ${extra}</svg>`;
+}
+const planetLine = level => { const P = PLANETS[level] || PLANETS.none; return `<span class="pl-name">${P.name}</span> <span class="pl-line">${P.line}</span>`; };
+
+/* body map geometry: smooth anatomical silhouette built from one half and mirrored */
+const smoothPath = (pts, closed) => {
+  const P = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
+  let d = `M${P[1][0]} ${P[1][1]}`;
+  for (let i = 1; i < P.length - 2; i++) {
+    const [x0, y0] = P[i - 1], [x1, y1] = P[i], [x2, y2] = P[i + 1], [x3, y3] = P[i + 2];
+    d += ` C${(x1 + (x2 - x0) / 6).toFixed(1)} ${(y1 + (y2 - y0) / 6).toFixed(1)} ${(x2 - (x3 - x1) / 6).toFixed(1)} ${(y2 - (y3 - y1) / 6).toFixed(1)} ${x2} ${y2}`;
+  }
+  return d + (closed ? 'Z' : '');
+};
+const mirror = pts => pts.slice().reverse().map(([x, y]) => [240 - x, y]);
+const BODY = (() => {
+  const neck = [[131, 72], [133, 88]];
+  const shoulder = [[150, 95], [170, 101], [183, 112], [189, 132]];
+  const armOut = [[191, 168], [193, 204], [198, 244], [203, 280], [210, 298], [211, 316], [204, 326], [196, 316]];
+  const armIn = [[191, 286], [183, 248], [177, 208], [173, 172], [169, 144]];
+  const side = [[165, 176], [158, 222], [166, 264], [169, 300]];
+  const legOut = [[167, 350], [159, 392], [161, 420], [153, 447], [164, 461], [140, 465]];
+  const legIn = [[136, 447], [132, 410], [130, 388], [128, 332], [120, 314]];
+  const right = [...neck, ...shoulder, ...armOut, ...armIn, ...side, ...legOut, ...legIn];
+  const half = right.slice(0, -1);
+  const full = [...half, [120, 314], ...mirror(half)];
+  const arm = [[176, 106], [189, 132], ...armOut, ...armIn, [168, 122]];
+  const leg = [[168, 294], ...legOut, ...legIn.slice(0, -1), [124, 312], [146, 304]];
+  const torso = [[133, 88], [150, 95], [168, 102], [169, 144], [165, 176], [158, 222], [166, 264], [167, 298], [120, 312]];
+  const torsoFull = [...torso.slice(0, -1), [120, 314], ...mirror(torso.slice(0, -1))];
+  return { full: smoothPath(full, true), armR: smoothPath(arm, true), armL: smoothPath(mirror(arm), true), legR: smoothPath(leg, true), legL: smoothPath(mirror(leg), true), torso: smoothPath(torsoFull, true) };
+})();
+
 function renderBody() {
   const col = rid => `var(--${regionStatus(rid)})`;
   const R = (rid, inner) => `<g class="region ${selRegion === rid ? 'sel' : ''}" data-r="${rid}" style="color:${col(rid)}" tabindex="0" role="button" aria-label="${REGIONS[rid].name}">${inner}</g>`;
-  const F = 'fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2"';
+  const F = 'fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.6"', FL = 'fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"';
   $('bodySvg').innerHTML = `
-    <defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2b45"/><stop offset="1" stop-color="#151e33"/></linearGradient></defs>
-    <!-- silhouette base -->
-    <g fill="url(#sk)" stroke="#2c3a5a" stroke-width="1.5">
-      <ellipse cx="120" cy="48" rx="30" ry="36"/>
-      <path d="M108 80 L132 80 L134 100 L106 100 Z"/>
+    <defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".16"/><stop offset="1" stop-color="#7cc4ff" stop-opacity=".04"/></linearGradient>
+      <linearGradient id="scanG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity="0"/><stop offset=".5" stop-color="#9fd4ff" stop-opacity=".28"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></linearGradient>
+      <clipPath id="bodyClip"><path d="${BODY.full}"/><ellipse cx="120" cy="44" rx="25" ry="31"/></clipPath></defs>
+    <g fill="url(#sk)" stroke="rgba(124,196,255,.5)" stroke-width="1.2"><ellipse cx="120" cy="44" rx="25" ry="31"/><path d="${BODY.full}"/></g>
+    <g clip-path="url(#bodyClip)" fill="none" stroke="rgba(170,210,255,.16)" stroke-width="1">
+      <path d="M120 96 C132 96 150 98 168 106 M120 96 C108 96 90 98 72 106"/>
+      <path d="M120 100 V300" stroke-dasharray="3 3"/><path d="M120 118 C110 116 96 119 88 128"/><path d="M120 118 C130 116 144 119 152 128"/><path d="M120 131 C110 129 96 132 89 141"/><path d="M120 131 C130 129 144 132 151 141"/><path d="M120 144 C110 142 96 145 90 154"/><path d="M120 144 C130 142 144 145 150 154"/><path d="M120 157 C110 155 96 158 91 167"/><path d="M120 157 C130 155 144 158 149 167"/><path d="M120 170 C110 168 96 171 92 180"/><path d="M120 170 C130 168 144 171 148 180"/><path d="M120 183 C110 181 96 184 93 193"/><path d="M120 183 C130 181 144 184 147 193"/>
+      <path d="M90 272 C96 292 112 298 120 294 C128 298 144 292 150 272"/>
     </g>
-    ${R('msk', `<path ${F} d="M62 112 C48 118 42 134 40 160 L32 238 C30 254 44 258 47 244 L58 176 L66 140 Z"/>
-                <path ${F} d="M178 112 C192 118 198 134 200 160 L208 238 C210 254 196 258 193 244 L182 176 L174 140 Z"/>
-                <path ${F} d="M80 296 L118 296 L114 446 C113 460 90 460 90 446 L80 330 Z"/>
-                <path ${F} d="M122 296 L160 296 L160 330 L150 446 C150 460 127 460 126 446 Z"/>`)}
-    ${R('immune', `<path ${F} d="M120 98 C150 98 172 102 182 114 L176 196 C170 228 166 252 164 298 L76 298 C74 252 70 228 64 196 L58 114 C68 102 90 98 120 98 Z"/>`)}
-    ${R('lungs', `<path ${F} d="M86 122 C76 132 72 160 74 190 C78 200 96 200 106 192 L110 132 C106 120 94 116 86 122 Z"/>
-                  <path ${F} d="M154 122 C164 132 168 160 166 190 C162 200 144 200 134 192 L130 132 C134 120 146 116 154 122 Z"/>`)}
-    ${R('heart', `<path fill="currentColor" fill-opacity=".85" stroke="currentColor" stroke-width="1.5" d="M128 152 c4-10 20-8 20 3 c0 11-20 24-20 24 s-20-13-20-24 c0-11 16-13 20-3z"/>`)}
-    ${R('gut', `<ellipse ${F} cx="120" cy="238" rx="36" ry="30"/>`)}
-    ${R('brain', `<path ${F} d="M92 44 C90 22 104 12 120 12 C136 12 150 22 148 44 C140 38 100 38 92 44 Z"/>`)}
-    ${R('eyes', `<ellipse ${F} cx="108" cy="54" rx="7" ry="4.5"/><ellipse ${F} cx="132" cy="54" rx="7" ry="4.5"/>`)}`;
+    ${R('msk', `<path ${FL} d="${BODY.armR}"/><path ${FL} d="${BODY.armL}"/><path ${FL} d="${BODY.legR}"/><path ${FL} d="${BODY.legL}"/>`)}
+    ${R('immune', `<path fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="4 3" d="${BODY.torso}"/>`)}
+    ${R('lungs', `<path ${F} d="M110 118 C100 110 88 120 84 140 C80 160 80 182 84 194 C92 201 104 199 112 192 C114 170 114 140 110 118Z"/>
+                  <path ${F} d="M130 118 C140 110 152 120 156 140 C160 160 160 182 156 194 C148 201 138 199 132 195 C134 184 140 177 136 168 C132 160 130 140 130 118Z"/>
+                  <path fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1" d="M120 104 V124 M120 124 L112 132 M120 124 L128 132"/>`)}
+    ${R('heart', `<path fill="currentColor" fill-opacity=".85" stroke="currentColor" stroke-width="1.2" d="M116 150 c6-6 19-6 25 2 c6 9 2 22 -8 30 c-4 3 -8 6 -11 10 c-4-8 -12-15 -14-25 c-2-9 2-15 8-17z M124 148 v-8 M131 149 l3-7"/>`)}
+    ${R('gut', `<path ${F} d="M128 206 c14-5 27 3 25 15 c-2 10 -14 14 -24 10 c-6-3 -5-9 -9-13 c-2-6 2-10 8-12z"/>
+                <path ${F} d="M90 238 C90 226 100 224 108 228 L134 232 C146 232 152 240 152 252 C152 272 140 282 120 282 C100 282 88 272 88 254 Z"/>
+                <path fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2" d="M100 244 q10 -6 20 0 t20 0 M98 256 q11 6 22 0 t22 0 M102 268 q9 -5 18 0 t18 0"/>`)}
+    ${R('brain', `<path ${F} d="M97 36 C94 20 106 14 120 14 C134 14 146 20 143 36 C135 31 105 31 97 36Z"/><path fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" d="M120 15 V32 M106 22 q5 4 0 8 M132 22 q-5 4 0 8 M112 18 q-3 4 1 7 M128 18 q3 4 -1 7"/>`)}
+    ${R('eyes', `<ellipse ${F} cx="110" cy="48" rx="5.5" ry="3.2"/><ellipse ${F} cx="130" cy="48" rx="5.5" ry="3.2"/>`)}
+    <rect x="20" y="-40" width="200" height="46" fill="url(#scanG)" clip-path="url(#bodyClip)" pointer-events="none"><animate attributeName="y" values="-40;470" dur="6s" repeatCount="indefinite"/></rect>`;
   document.querySelectorAll('#bodySvg .region').forEach(g => { const go = () => { selRegion = g.dataset.r; renderBody(); }; g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   $('regionList').innerHTML = Object.entries(REGIONS).map(([rid, r]) => `<button class="${selRegion === rid ? 'sel' : ''}" onclick="selRegion='${rid}';renderBody()"><span>${r.name}</span>${pill(regionStatus(rid))}</button>`).join('');
   const r = REGIONS[selRegion], cid = state.active;
@@ -2066,7 +2229,7 @@ function lifelineDays(cid, days) {
     const cells = {}; rows.forEach(k => { cells[k] = dayStatus(cid, k, d, L); });
     const got = rows.filter(k => cells[k]);
     const syms = [...new Set(L.filter(l => kOf(l.t) === d).flatMap(l => l.symptoms || []))].filter(s => s !== 'self_harm_thoughts');
-    if (!got.length) { out.push({ d, t: startOfDay(Date.now()) - d * DAY + DAY / 2, score: null, cells, got, syms }); continue; }
+    if (got.filter(k => !INTERVAL[k]).length < 4) { out.push({ d, t: startOfDay(Date.now()) - d * DAY + DAY / 2, score: null, cells, got, syms }); continue; }
     let score = mean(got.map(k => LL_SCORE[cells[k].st] - (cells[k].st === 'ok' ? Math.min(15, 10 * Math.max(0, cells[k].z - 0.4)) : 0)));
     const red = syms.filter(s => RED_FLAGS.includes(s)), other = syms.filter(s => !RED_FLAGS.includes(s));
     score -= Math.min(15, other.length * 4);
@@ -2087,7 +2250,7 @@ function mountLifeline(el, D, days) {
   const pts0 = D.filter(p => p.score != null), lo = pts0.length ? Math.min(40, Math.floor((Math.min(...pts0.map(p => p.score)) - 10) / 10) * 10) : 0;
   const x = t => P.l + (t - t0) / (t1 - t0) * (W - P.l - P.r), y = v => P.t + (1 - (Math.max(v, lo) - lo) / (100 - lo)) * (H - P.t - P.b);
   const zones = [[85, 100, 'ok'], [65, 85, 'watch'], [40, 65, 'review'], [0, 40, 'urgent']];
-  let g = zones.filter(([a, b]) => b > lo).map(([a0, b, st]) => { const a = Math.max(a0, lo); return  `<rect x="${P.l}" width="${W - P.l - P.r}" y="${y(b)}" height="${y(a) - y(b)}" fill="var(--${st})" fill-opacity=".055"/><text x="${P.l + 8}" y="${y(b) + 13}" fill="var(--${st})" fill-opacity=".75" font-size="10.5" text-anchor="start" letter-spacing=".06em">${STATUS[st].label.toUpperCase()}</text>`; }).join('');
+  let g = zones.filter(([a, b]) => b > lo).map(([a0, b, st]) => { const a = Math.max(a0, lo); return  `<rect x="${P.l}" width="${W - P.l - P.r}" y="${y(b)}" height="${y(a) - y(b)}" fill="var(--${st})" fill-opacity=".055"/><text x="${P.l + 8}" y="${y(b) + 16}" fill="var(--${st})" fill-opacity=".75" font-size="10.5" text-anchor="start" letter-spacing=".06em">${(PLANETS[st].name + ' · ' + STATUS[st].label).toUpperCase()}</text>`; }).join('');
   [lo, 40, 65, 85, 100].filter((v, i, a) => v >= lo && a.indexOf(v) === i).forEach(v => { g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1e2a42"/><text x="${P.l - 7}" y="${y(v) + 4}" fill="#6d7894" font-size="11" text-anchor="end">${v}</text>`; });
   const step = days > 14 ? 5 : 2; for (let d = 0; d < days; d += step) { const t = startOfDay(Date.now()) - d * DAY + DAY / 2; g += `<text x="${x(t)}" y="${H - 9}" fill="#6d7894" font-size="11" text-anchor="middle">${d === 0 ? 'Today' : fmtDate(t)}</text>`; }
   const pts = D.filter(p => p.score != null);
@@ -2142,11 +2305,11 @@ function renderTrends() {
   const dWk = wk.length && prev.length ? Math.round(mean(wk) - mean(prev)) : null;
   const lst = scoreLevel(now ? now.score : null);
   $('llHead').innerHTML = `
-    <div class="ll-score"><div class="label">Lifeline score · ${esc(c.name)}</div>
-      <div class="ll-big" style="color:var(--${lst === 'none' ? 'muted' : lst})">${now ? now.score : '—'}<span>/100</span></div>${pill(lst)}</div>
+    <div class="ll-score"><div class="label">Lifeline score · ${esc(c.name)}${now && now.d > 0 ? ' · as of ' + fmtDate(now.t) : ''}</div>
+      <div class="row" style="gap:16px;flex-wrap:nowrap;margin-top:4px">${planetSVG(lst, 104)}<div><div class="ll-big" style="color:var(--${lst === 'none' ? 'muted' : lst})">${now ? now.score : '—'}<span>/100</span></div>${pill(lst)}</div></div><div class="pl-caption" style="margin-top:6px">${planetLine(lst)}</div></div>
     <div class="ll-stat"><div class="label">7-day average</div><b>${wk.length ? Math.round(mean(wk)) : '—'}</b><span class="hint">${dWk == null ? '' : (dWk > 0 ? '▲ +' : dWk < 0 ? '▼ ' : '• ') + dWk + ' vs the week before'}</span></div>
     <div class="ll-stat"><div class="label">Lowest day</div><b>${pts.length ? Math.min(...pts.map(p => p.score)) : '—'}</b><span class="hint">${pts.length ? fmtDate(pts.reduce((a, b) => b.score < a.score ? b : a).t) : ''}</span></div>
-    <div class="ll-stat"><div class="label">Indicators counted today</div><b>${now ? now.got.length : 0}<span class="hint" style="font-size:14px"> / ${LL_ROWS().length}</span></b><span class="hint">fewer = less certain</span></div>`;
+    <div class="ll-stat"><div class="label">Indicators counted${now && now.d > 0 ? '' : ' today'}</div><b>${now ? now.got.length : 0}<span class="hint" style="font-size:14px"> / ${LL_ROWS().length}</span></b><span class="hint">fewer = less certain</span></div>`;
   mountLifeline($('llChart'), D, days);
   $('llHeat').innerHTML = heatmapHTML(D);
   // stat line chips + charts
@@ -2181,11 +2344,14 @@ function planTasks() {
   return base.concat(sug);
 }
 const tkey = () => startOfDay(Date.now()) + ':' + state.active;
+const allTasksDone = () => { const d = state.tasks[tkey()] || []; return planTasks().every(t => d.includes(t.id)); };
 function completeTask(id, force) {
+  const wasDone = allTasksDone();
   const d = tkey(), list = state.tasks[d] = state.tasks[d] || [];
   const t = planTasks().find(x => x.id === id) || { pts: 15 };
   if (list.includes(id) && !force) { list.splice(list.indexOf(id), 1); state.xp = Math.max(0, state.xp - t.pts); }
   else if (!list.includes(id)) { list.push(id); state.xp += t.pts; }
+  if (!wasDone && allTasksDone()) setTimeout(celebrateMission, 350);
 }
 function streak() {
   const days = new Set(logsFor(state.active).map(l => startOfDay(l.t)));
@@ -2221,7 +2387,7 @@ const CONDITIONS = {
   co2: { name: "Cabin CO₂ exposure", e: "🫁", hz: ["E"], keys: ["spo2"],
     what: "Poor air mixing or a problem with the scrubber will lead to a CO₂ build up in the cabin. Astronauts report symptoms at lower levels of CO₂ than people on Earth.",
     signs: "Headache, fatigue or poor sleep, congestion, trouble concentrating, especially when it occurs in several crew members at once. NASA connects headaches to around 2.8-4.5 mmHg; each 1 mmHg rise roughly doubles the odds of a reported headache.",
-    check: "Cabin CO₂ sensors (compare with a portable sensor), the crew-wide symptom grid on Crew & Habitat, SpO₂ to rule out an oxygen problem.",
+    check: "Cabin CO₂ sensors (compare with a portable sensor), the crew-wide symptom check, SpO₂ to rule out an oxygen problem.",
     act: "Check the sensor, check life-support status with mission control, improve local airflow at work and sleep stations, and continue to log your symptoms. NASA's standard limits the 1-hour average to 3 mmHg; keeping the 7-day average under 2.5 mmHg keeps headache risk below 1%.",
     limits: "Headaches in space also come from the headward fluid shift, dehydration and poor sleep, which overlap with CO₂ symptoms.", refs: ["co2", "co2law"] },
   ortho: { name: "Orthostatic intolerance (after gravity change)", e: "🧍", hz: ["G"], keys: ["sys", "hr"],
@@ -2453,7 +2619,7 @@ function openReport() {
 /* =====================================================================
    7. ROUTER, EVENTS, INIT
    ===================================================================== */
-const VIEWS = ['dashboard', 'assessment', 'crew', 'log', 'body', 'trends', 'routine', 'learn', 'emergency'];
+const VIEWS = ['dashboard', 'assessment', 'log', 'body', 'trends', 'routine', 'learn', 'emergency'];
 const VIEW_NAMES = { dashboard: 'Dashboard', assessment: 'Health Assessment', crew: 'Crew & Habitat', log: 'Log Vitals', body: 'Body Map', trends: 'Lifeline', routine: 'Routine', learn: 'Learn', emergency: 'Emergency' };
 let curView = null, backHash = null, backScroll = 0, restoreScroll = null;
 function route() {
@@ -2482,7 +2648,7 @@ function renderAll(form = true) {
   renderBody(); renderTrends(); renderRoutine(); renderLearn(); renderAiPanel(); renderEmergency();
 }
 function setActive(id) { state.active = id; save(); renderAll(); toast('Viewing ' + crewById(id).name); }
-function setScenario(k) { const keep = state.logs.filter(l => l.src === 'user'); state = generate(k); state.logs.push(...keep); state.logs.sort((a, b) => a.t - b.t); save(); renderAll(); toast('Scenario: ' + SCENARIOS[k].name); location.hash = k === 'co2' || k === 'spe' ? 'crew' : 'assessment'; }
+function setScenario(k) { const keep = state.logs.filter(l => l.src === 'user'); state = generate(k); state.logs.push(...keep); state.logs.sort((a, b) => a.t - b.t); save(); renderAll(); toast('Scenario: ' + SCENARIOS[k].name); location.hash = 'assessment'; }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2300); }
 
 state = load();
@@ -2510,6 +2676,145 @@ $('apiSave').onclick = async () => { apiUrl = $('apiUrl').value.trim(); try { lo
 $('apiOff').onclick = () => { apiUrl = ''; try { localStorage.removeItem('astrovitals-api'); } catch (e) {} setApiState('off'); $('apiStatus').textContent = 'Using built-in rules only.'; };
 setApiState(apiUrl ? 'set' : 'off');
 $('resetBtn').onclick = () => { state = generate(state.scenario); save(); renderAll(); toast('Demo data reset'); };
+
+function planetLegend(noneLabel) { return ['ok', 'watch', 'review', 'urgent', 'none'].map(l => `<span>${planetSVG(l, 22, { static: true })}<span class="dotc" style="background:var(--${l === 'none' ? 'none' : l})"></span>${l === 'none' ? noneLabel : PLANETS[l].name + ' · ' + STATUS[l].label}</span>`).join(''); }
+document.querySelectorAll('[data-pl-legend]').forEach(el => { el.innerHTML = planetLegend(el.dataset.plLegend); });
+/* ---------- Starfield: drifting stars that link into constellations, plus meteors and comets ---------- */
+(function starfield() {
+  const cv = document.getElementById('starfield'); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, stars = [], streaks = [], nextStreak = performance.now() + 2500, raf = 0;
+  const LINK = 155;
+  function resize() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(210, W * H / 7800));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .14, vy: (Math.random() - .5) * .14,
+      r: Math.random() < .12 ? 1.7 + Math.random() * 1.1 : .6 + Math.random(), ph: Math.random() * 6.28, sp: .4 + Math.random() * 1.2,
+      hue: Math.random() < .22 ? 255 : Math.random() < .1 ? 40 : 205 }));
+    if (reduce) draw(0);
+  }
+  function spawnStreak(t) {
+    const comet = Math.random() < .3, fromLeft = Math.random() < .5;
+    const ang = (fromLeft ? 1 : -1) * (.25 + Math.random() * .35), speed = comet ? 220 + Math.random() * 120 : 650 + Math.random() * 350;
+    streaks.push({ comet, t0: t, dur: comet ? 3600 : 1100, x: fromLeft ? -60 + Math.random() * W * .5 : W * .5 + Math.random() * W * .5 + 60, y: Math.random() * H * .45,
+      vx: (fromLeft ? 1 : -1) * speed * Math.cos(Math.abs(ang)), vy: speed * Math.sin(Math.abs(ang)), dust: [] });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = .7;
+    for (let i = 0; i < stars.length; i++) {
+      const a = stars[i];
+      for (let j = i + 1; j < stars.length; j++) {
+        const b = stars[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 > LINK * LINK) continue;
+        ctx.strokeStyle = `rgba(150,200,255,${(1 - Math.sqrt(d2) / LINK) * .34})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    for (const s of stars) {
+      const tw = .55 + .45 * Math.sin(s.ph + t * .001 * s.sp);
+      if (s.r > 1.6) { const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 6); g.addColorStop(0, `hsla(${s.hue},90%,85%,${.28 * tw})`); g.addColorStop(1, 'hsla(0,0%,100%,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 6, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = `hsla(${s.hue},90%,88%,${.5 + .5 * tw})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    streaks = streaks.filter(k => t - k.t0 < k.dur);
+    for (const k of streaks) {
+      const p = (t - k.t0) / k.dur, sec = (t - k.t0) / 1000, x = k.x + k.vx * sec, y = k.y + k.vy * sec;
+      const fade = p < .15 ? p / .15 : p > .75 ? (1 - p) / .25 : 1;
+      const tl = k.comet ? .9 : .2, tx = x - k.vx * tl, ty = y - k.vy * tl;
+      const g = ctx.createLinearGradient(x, y, tx, ty);
+      g.addColorStop(0, `rgba(215,235,255,${(k.comet ? .75 : .9) * fade})`); g.addColorStop(1, 'rgba(160,200,255,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = k.comet ? 3 : 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.lineCap = 'butt';
+      if (k.comet) {
+        if (Math.random() < .6) k.dust.push({ x, y, vx: (Math.random() - .5) * 12 - k.vx * .04, vy: (Math.random() - .5) * 12 - k.vy * .04, t: t });
+        k.dust = k.dust.filter(d => t - d.t < 1400);
+        for (const d of k.dust) { const age = (t - d.t) / 1400, dx = d.x + d.vx * age * 1.4, dy = d.y + d.vy * age * 1.4; ctx.fillStyle = `rgba(190,170,255,${.5 * (1 - age) * fade})`; ctx.beginPath(); ctx.arc(dx, dy, 1.1, 0, 6.283); ctx.fill(); }
+        const hg = ctx.createRadialGradient(x, y, 0, x, y, 16); hg.addColorStop(0, `rgba(235,245,255,${.95 * fade})`); hg.addColorStop(.25, `rgba(150,205,255,${.45 * fade})`); hg.addColorStop(1, 'rgba(150,205,255,0)');
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, 16, 0, 6.283); ctx.fill();
+      } else { ctx.fillStyle = `rgba(240,248,255,${fade})`; ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 6.283); ctx.fill(); }
+    }
+  }
+  function step(t) {
+    for (const s of stars) {
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < -20) s.x = W + 20; else if (s.x > W + 20) s.x = -20;
+      if (s.y < -20) s.y = H + 20; else if (s.y > H + 20) s.y = -20;
+    }
+    if (t > nextStreak) { spawnStreak(t); nextStreak = t + 4000 + Math.random() * 3000; }
+    draw(t); raf = requestAnimationFrame(step);
+  }
+  addEventListener('resize', () => { clearTimeout(resize.h); resize.h = setTimeout(resize, 150); });
+  document.addEventListener('visibilitychange', () => { if (reduce) return; cancelAnimationFrame(raf); if (!document.hidden) { nextStreak = performance.now() + 2000; streaks = []; raf = requestAnimationFrame(step); } });
+  resize(); if (!reduce) raf = requestAnimationFrame(step);
+})();
+
+/* ---------- Routine complete: rocket launch -> starburst -> check-mark constellation ---------- */
+function celebrateMission() {
+  if (document.getElementById('celebrate')) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ov = document.createElement('div'); ov.id = 'celebrate';
+  ov.innerHTML = `<canvas></canvas><div class="cel-text"><div class="cel-kicker">Mission day ${MISSION_DAY_TODAY} · all tasks complete</div><div class="cel-title">Mission complete</div><div class="cel-sub">Every task in today's routine is done. See you tomorrow, ${esc(crewById(state.active).name.split(' ').pop())}.</div></div>`;
+  document.body.appendChild(ov);
+  const cv = ov.querySelector('canvas'), ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cx = W / 2, cy = H * .4, T_BURST = reduce ? 0 : 1500, T_END = reduce ? 3200 : 6200;
+  const CHECK = [[-95, -10], [-62, 22], [-30, 55], [12, 8], [52, -38], [95, -86]].map(([x, y]) => [cx + x * .9, cy + y * .9]);
+  let parts = [], burst = [], t0 = performance.now(), raf, done = false;
+  const close = () => { if (done) return; done = true; ov.classList.add('out'); setTimeout(() => { cancelAnimationFrame(raf); ov.remove(); }, 600); };
+  ov.addEventListener('click', close);
+  function rocket(x, y, wob) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(wob);
+    const fl = 18 + Math.random() * 14, g = ctx.createLinearGradient(0, 22, 0, 22 + fl);
+    g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(.4, 'rgba(255,170,90,.8)'); g.addColorStop(1, 'rgba(124,196,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-7, 22); ctx.quadraticCurveTo(0, 22 + fl * 1.3, 7, 22); ctx.fill();
+    ctx.fillStyle = '#a395ff'; ctx.beginPath(); ctx.moveTo(-9, 8); ctx.lineTo(-18, 26); ctx.lineTo(-8, 22); ctx.fill(); ctx.beginPath(); ctx.moveTo(9, 8); ctx.lineTo(18, 26); ctx.lineTo(8, 22); ctx.fill();
+    ctx.fillStyle = '#e9effc'; ctx.beginPath(); ctx.moveTo(0, -34); ctx.bezierCurveTo(14, -18, 11, 12, 9, 22); ctx.lineTo(-9, 22); ctx.bezierCurveTo(-11, 12, -14, -18, 0, -34); ctx.fill();
+    ctx.fillStyle = '#7cc4ff'; ctx.beginPath(); ctx.arc(0, -8, 4.5, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = '#0b1530'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.restore();
+  }
+  function frame(now) {
+    const t = now - t0; ctx.clearRect(0, 0, W, H);
+    if (t < T_BURST) {
+      const p = t / T_BURST, e = p * p * (3 - 2 * p), x = cx + Math.sin(p * 9) * 6 * (1 - p), y = H + 60 - (H + 60 - cy) * e;
+      for (let i = 0; i < 4; i++) parts.push({ x: x + (Math.random() - .5) * 8, y: y + 30, vx: (Math.random() - .5) * 1.6, vy: 1.5 + Math.random() * 2.5, life: 1 });
+      rocket(x, y, Math.cos(p * 9) * .06 * (1 - p));
+    } else if (!burst.length) {
+      for (let i = 0; i < 110; i++) { const a = Math.random() * 6.283, s = 2 + Math.random() * 7; burst.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, hue: [205, 255, 45][i % 3], r: .8 + Math.random() * 1.8 }); }
+    }
+    parts.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy *= .98; q.life -= .022; });
+    parts = parts.filter(q => q.life > 0);
+    for (const q of parts) { ctx.fillStyle = `hsla(${30 + (1 - q.life) * 180},90%,${70 + q.life * 15}%,${q.life * .8})`; ctx.beginPath(); ctx.arc(q.x, q.y, 1 + q.life * 2.2, 0, 6.283); ctx.fill(); }
+    if (t >= T_BURST) {
+      const bt = (t - T_BURST) / 1000;
+      if (bt < 1.2) { ctx.strokeStyle = `rgba(160,210,255,${.6 * (1 - bt / 1.2)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 20 + bt * 260, 0, 6.283); ctx.stroke(); }
+      burst.forEach(q => { q.x += q.vx; q.y += q.vy; q.vx *= .955; q.vy *= .955; q.vy += .015; q.life -= .006; });
+      for (const q of burst) { if (q.life <= 0) continue; const tw = .6 + .4 * Math.sin(now * .01 + q.r * 9); ctx.fillStyle = `hsla(${q.hue},90%,85%,${q.life * tw})`; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill(); }
+      // orbit ring + planet
+      const oa = Math.min(1, bt / .8);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.26);
+      ctx.strokeStyle = `rgba(163,149,255,${.35 * oa})`; ctx.setLineDash([3, 6]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(0, 0, 175, 52, 0, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      const pa = bt * 1.6; ctx.fillStyle = `rgba(124,196,255,${oa})`; ctx.beginPath(); ctx.arc(Math.cos(pa) * 175, Math.sin(pa) * 52, 5, 0, 6.283); ctx.fill();
+      ctx.restore();
+      // check-mark constellation
+      const lp = Math.max(0, Math.min(1, (bt - .25) / 1.1)) * (CHECK.length - 1);
+      ctx.strokeStyle = 'rgba(190,225,255,.9)'; ctx.lineWidth = 1.6; ctx.shadowColor = '#7cc4ff'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(...CHECK[0]);
+      for (let i = 1; i <= Math.floor(lp); i++) ctx.lineTo(...CHECK[i]);
+      const fi = Math.floor(lp), fr = lp - fi; if (fi < CHECK.length - 1 && fr > 0) ctx.lineTo(CHECK[fi][0] + (CHECK[fi + 1][0] - CHECK[fi][0]) * fr, CHECK[fi][1] + (CHECK[fi + 1][1] - CHECK[fi][1]) * fr);
+      if (bt > .25) ctx.stroke();
+      CHECK.forEach(([x, y], i) => { if (i > lp + .01 || bt < .25) return; const pulse = 3.2 + Math.sin(now * .006 + i) * .8; ctx.fillStyle = '#f2f7ff'; ctx.beginPath(); ctx.arc(x, y, pulse, 0, 6.283); ctx.fill(); });
+      ctx.shadowBlur = 0;
+      if (bt > .9) ov.classList.add('show');
+    }
+    if (t > T_END) close();
+    if (!done || ov.isConnected) raf = requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(() => ov.classList.add('in'));
+  raf = requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
