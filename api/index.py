@@ -15,7 +15,10 @@ app = FastAPI(title="NASA Space Mission Health Software")
 client = genai.Client()
 
 
-# daily core: quick (~3-4 min total), expected every day.
+# ---------------------------------------------------------------------------
+# MEASUREMENT SCHEDULE: which metrics are daily vs. on an interval
+# ---------------------------------------------------------------------------
+# Daily core: quick (~3-4 min total), expected every day.
 DAILY_METRICS = [
     "heart_rate", "systolic_bp", "diastolic_bp", "spo2", "resp_rate",
     "temp", "sleep", "mentalhealthormood", "hydration", "radiation", "exercise",
@@ -96,7 +99,9 @@ RED_FLAG_SYMPTOMS = {
     "seizure", "confusion", "severe_headache", "self_harm_thoughts",
 }
 
-#what is measured today
+# ---------------------------------------------------------------------------
+# What should be measured today?
+# ---------------------------------------------------------------------------
 def measurementPlan(metrics: dict, today: Optional[date] = None):
     today = today or date.today()
     env = ENVIRONMENTS[metrics["environment"]]
@@ -105,12 +110,12 @@ def measurementPlan(metrics: dict, today: Optional[date] = None):
 
     plan = {"daily_missing": [], "due_today": [], "not_applicable": [], "next_due": {}}
 
-    # daily, anything not sent today is missing
+    # daily: anything not sent today is missing
     plan["daily_missing"] = [m for m in DAILY_METRICS if metrics.get(m) is None]
 
     for name, rule in INTERVAL_METRICS.items():
         if rule["gravity_only"] and not env["gravity"]:
-            plan["not_applicable"].append(name)       # like balance on the ISS
+            plan["not_applicable"].append(name)       # e.g. balance on the ISS
             continue
 
         measured_today = metrics.get(name) is not None
@@ -119,11 +124,11 @@ def measurementPlan(metrics: dict, today: Optional[date] = None):
         if recent_change:
             due = today                                # daily right after launch/landing
         elif rule["every_days"] is None:
-            due = None                                 # symptom driven only
+            due = None                                 # symptom-driven only
         elif name in last:
             due = last[name] + timedelta(days=rule["every_days"])
         else:
-            due = today                                # never measured sodue now
+            due = today                                # never measured -> due now
 
         if measured_today:
             # next due date counts from today
@@ -154,7 +159,8 @@ def measurementPlan(metrics: dict, today: Optional[date] = None):
 
 #rule based ("hardcoded") part (is each crucial metric within healthy thresholds?)
 #returns a list of dicts, each dict is an individual violation/alert
-
+#NOTE: only checks metrics that were actually measured (None = skipped, never assumed normal)
+#Thresholds are general adult placeholder ranges; confirm with sources before the pitch.
 def checkHealthStats(metrics: dict):
     alerts = []
     get = metrics.get
@@ -165,11 +171,11 @@ def checkHealthStats(metrics: dict):
     def mod(metric, msg):
         alerts.append({"level": "MODERATE", "metric": metric, "msg": msg})
 
-    # red-flag symptoms (no timer!!!)
+    # ---------- red-flag symptoms (no timer) ----------
     for s in sorted(RED_FLAG_SYMPTOMS & set(get("symptoms") or [])):
         crit("symptoms", "symptoms", f"Red-flag symptom reported: {s.replace('_', ' ')}.")
 
-    #heart rate (bpm)
+    # ---------- heart rate (bpm) ----------
     hr = get("heart_rate")
     if hr is not None:
         if hr < 40 or hr > 130:
@@ -177,7 +183,7 @@ def checkHealthStats(metrics: dict):
         elif hr < 50 or hr > 100:
             mod("heart_rate", "Resting heart rate outside the normal range.")
 
-    # blood pressure (mmHg)
+    # ---------- blood pressure (mmHg) ----------
     sys, dia = get("systolic_bp"), get("diastolic_bp")
     if (sys is not None and sys > 180) or (dia is not None and dia > 120):
         crit("blood_pressure", "bp_high", "Blood pressure above the 180/120 crisis level.")
@@ -188,7 +194,7 @@ def checkHealthStats(metrics: dict):
     elif (sys is not None and sys < 90) or (dia is not None and dia < 60):
         mod("blood_pressure", "Blood pressure on the low side.")
 
-    # SpO2 (%)
+    # ---------- SpO2 (%) ----------
     spo2 = get("spo2")
     if spo2 is not None:
         if spo2 < 92:
@@ -196,7 +202,7 @@ def checkHealthStats(metrics: dict):
         elif spo2 < 95:
             mod("spo2", "Blood oxygen slightly below the normal 95-100% range.")
 
-    # respiratory rate (breaths/min)
+    # ---------- respiratory rate (breaths/min) ----------
     rr = get("resp_rate")
     if rr is not None:
         if rr < 8 or rr > 25:
@@ -204,7 +210,7 @@ def checkHealthStats(metrics: dict):
         elif rr < 12 or rr > 20:
             mod("resp_rate", "Breathing rate outside the normal 12-20 range.")
 
-    # body temp (C) 
+    # ---------- body temperature (C) ----------
     temp = get("temp")
     if temp is not None:
         if temp > 39.4 or temp < 35.0:
@@ -212,7 +218,7 @@ def checkHealthStats(metrics: dict):
         elif temp > 37.5 or temp < 36.0:
             mod("temp", "Body temperature outside the normal range.")
 
-    #  blood glucose (mg/dL
+    # ---------- blood glucose (mg/dL) ----------
     bs = get("blood_sugar")
     if bs is not None:
         if bs < 54:
@@ -222,7 +228,7 @@ def checkHealthStats(metrics: dict):
         elif bs < 70 or bs > 180:
             mod("blood_sugar", "Blood sugar outside the normal range.")
 
-    #  radiation (mSv/day rel to env)
+    # ---------- radiation (mSv/day, vs. this environment) ----------
     rad = get("radiation")
     if rad is not None:
         typical = TYPICAL_RAD.get(get("environment", "iss"), 0.8)
@@ -231,7 +237,7 @@ def checkHealthStats(metrics: dict):
         elif rad > typical * 1.5:
             mod("radiation", "Radiation dose higher than usual for this environment.")
 
-    #  vision (0 none, 1 mild, 2 clear change, 3 sudden loss)
+    # ---------- vision (0 none, 1 mild, 2 clear change, 3 sudden loss) ----------
     v = get("vision")
     if v is not None:
         if v >= 3:
@@ -239,7 +245,7 @@ def checkHealthStats(metrics: dict):
         elif v >= 1:
             mod("vision", "Vision change reported: possible SANS, schedule eye imaging.")
 
-    #  never critical: moderate only
+    # ---------- never critical: moderate only ----------
     if get("sleep") is not None and get("sleep") < 7:
         mod("sleep", "Less than the recommended 7 hours of sleep.")
     if get("mentalhealthormood") is not None and get("mentalhealthormood") <= 3:
@@ -281,9 +287,9 @@ def evalHealth(metrics: healthmetrics):
                "recommendations" : ["See emergency tab immediately."], "alerts": critalerts,
                "measurement_plan": plan}
 
-    #none of the critical metrics are exceeding or under the threshold, then we somewhat safe (no immediate danger)
+    #none of the critical metrics are exceeding or under the threshold, then we're somewhat safe (no immediate danger)
     #utilize ai and prompt it to give an overview by combining params and overall trend analysis
-    #only send what was act measured AND say what wasn't
+    #only send what was actually measured, and say what wasn't
     context_keys = {"environment", "days_since_gravity_change", "last_measured", "symptoms"}
     measured = {k: v for k, v in metricsdict.items() if v is not None and k not in context_keys}
     context = {"environment": metricsdict["environment"], "days_since_gravity_change": metricsdict["days_since_gravity_change"], "symptoms": metricsdict["symptoms"]}
@@ -306,7 +312,7 @@ def evalHealth(metrics: healthmetrics):
         ai_result = json.loads(raw_text.strip())
 
         status = ai_result.get("status")
-        #safety guard: the AI can't call it "Healthy" if the rules found mid flags
+        #safety guard: the AI can't call it "Healthy" if the rules found moderate flags
         if critalerts and status == "Healthy":
             status = "Moderate"
 
@@ -324,7 +330,7 @@ def evalHealth(metrics: healthmetrics):
         print(f"llm error: {e}")
         return {
             "status": "MODERATE" if critalerts else "Healthy",
-            "summary": "Thresholds (hardcoded) confirm that metrics are within safe boundaries, no serious problems. AI trend analysis and overview is temporarily unavailable.",
+            "summary": "Thresholds (hardcoded) confirm that metrics are within safe boundaries. AI trend analysis and overview is temporarily unavailable.",
             "recommendations": ["Maintain regular hydration, activity, and rest."],
             "alerts": critalerts,
             "measurement_plan": plan
