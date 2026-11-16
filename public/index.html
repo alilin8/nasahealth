@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 26'><path d='M6 20L18 13L30 6' stroke='%2358a6ff' stroke-width='1.6' stroke-linecap='round'/><path d='M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z' fill='%2358a6ff'/></svg>">
-<title>Lifeline</title>
+<title>Lifeline — Astronaut Health Decision Support</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -409,6 +409,42 @@ h3.sec{font-size:30px}
 .hdr-planet .planet{margin:-4px 0}
 .planet-legend{gap:14px}
 .planet-legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* crew orbit */
+.orbit-wrap{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px;align-items:start}
+.orbit-card{padding:14px 10px 18px;overflow:hidden}
+.orbit-svg{width:100%;height:auto;display:block}
+.orb-crew{cursor:pointer;outline:none}
+.orb-crew .orb-ring{fill:none;stroke:transparent;stroke-width:1.5;transition:stroke .2s}
+.orb-crew:hover .orb-ring,.orb-crew:focus-visible .orb-ring{stroke:rgba(160,205,255,.45)}
+.orb-crew.sel .orb-ring{stroke:#cfe6ff;stroke-dasharray:3 4;animation:spinring 12s linear infinite}
+@keyframes spinring{to{stroke-dashoffset:-140}}
+.orb-name{fill:#eef3ff;font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:600}
+.orb-role{fill:#8fa1c6;font-size:13px;letter-spacing:.04em}
+.orb-hab text{fill:#8fa1c6;font-size:12px;letter-spacing:.16em;font-weight:600}.orb-hab .orb-hab-v{fill:#c8d4ee;font-size:14px;letter-spacing:.02em;font-weight:500}
+.orbit-svg.crowded .orb-role{display:none}.orbit-svg.packed .orb-name{font-size:18px}
+.orb-link{stroke:var(--watch);stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:4 5}
+.st-halo{animation:atmo 4s ease-in-out infinite}
+.orbit-panel{position:sticky;top:180px;animation:fade .25s}
+.orb-score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.orb-big{font-size:44px;font-weight:300;line-height:1}
+.orb-spark{width:130px;height:44px;flex:none}
+.orb-vitals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.orb-vital{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}
+.orb-vital b{margin-left:auto;font-weight:500}
+@media (max-width:1000px){.orbit-wrap{grid-template-columns:1fr}.orbit-panel{position:static}}
+/* what if */
+.wi-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.wi-row{display:block;margin-bottom:16px}
+.wi-lab{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.wi-lab b{color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(124,196,255,.5),rgba(163,149,255,.35));padding:0;border:0;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#eaf4ff;box-shadow:0 0 0 4px rgba(124,196,255,.25),0 0 14px rgba(124,196,255,.6);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#eaf4ff;border:0;box-shadow:0 0 0 4px rgba(124,196,255,.25)}
+.wi-out{display:flex;align-items:center;gap:22px}
+.wi-big{font-size:64px;font-weight:300;line-height:1;transition:color .3s}
+.wi-delta{font-size:14px;color:var(--muted)}.wi-delta.up{color:var(--ok)}.wi-delta.down{color:#ff9c95}
+@media (max-width:900px){.wi-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -416,7 +452,7 @@ h3.sec{font-size:30px}
 
 <header>
   <div class="topbar">
-    <div class="brand"><svg class="logo" viewBox="0 0 36 26" width="34" height="25" aria-hidden="true"><path d="M6 20L18 13L30 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".75"/><path d="M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z" fill="currentColor"/></svg>Lifeline <small>✧</small></div>
+    <div class="brand"><svg class="logo" viewBox="0 0 36 26" width="34" height="25" aria-hidden="true"><path d="M6 20L18 13L30 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".75"/><path d="M6 15.5Q6 20 10.5 20Q6 20 6 24.5Q6 20 1.5 20Q6 20 6 15.5ZM18 7.5Q18 13 23.5 13Q18 13 18 18.5Q18 13 12.5 13Q18 13 18 7.5ZM30 -0.5Q30 6 36.5 6Q30 6 30 12.5Q30 6 23.5 6Q30 6 30 -0.5Z" fill="currentColor"/></svg>Lifeline <small>health decision support</small></div>
     <div class="controls">
       <a class="chip hdr-planet" id="hdrPlanet" href="#assessment"></a>
       <span class="chip mono" id="missionChip">MISSION DAY —</span>
@@ -428,6 +464,7 @@ h3.sec{font-size:30px}
   </div>
   <nav id="nav">
     <a href="#dashboard">Dashboard</a>
+    <a href="#crew">Crew Orbit</a>
     <a href="#assessment" id="navAssess">Health Assessment</a>
     <a href="#log">Log Vitals</a>
     <a href="#body">Body Map</a>
@@ -504,6 +541,18 @@ h3.sec{font-size:30px}
   </div>
 </section>
 
+<!-- =================== CREW ORBIT =================== -->
+<section class="view" id="view-crew">
+  <div class="row between" style="align-items:flex-end">
+    <div><h2>Crew Orbit</h2><p class="sub" style="margin:0" id="orbitTitle"></p></div>
+    <p class="hint" style="margin:0">Each astronaut orbits the habitat as their status planet. Click one.</p>
+  </div>
+  <div class="orbit-wrap">
+    <div class="card orbit-card"><div id="orbitScene"></div><div class="legend planet-legend" style="justify-content:center;margin-top:4px" data-pl-legend="No data"></div></div>
+    <div class="card orbit-panel" id="orbitPanel"></div>
+  </div>
+</section>
+
 <!-- =================== LIFELINE (trends) =================== -->
 <section class="view" id="view-trends">
   <div class="row between">
@@ -521,6 +570,9 @@ h3.sec{font-size:30px}
     <details style="margin-top:12px"><summary class="small" style="cursor:pointer;color:var(--accent)">How the score works</summary>
       <p class="small muted" style="margin:8px 0 0">Every indicator measured that day gets points from its status: Nominal 100, Monitor 70, Needs review 40, Urgent 10. Nominal readings that drift from <i>your</i> usual lose up to 15 points, and one far from your usual counts as Monitor. Interval checks (glucose, vision, grip, etc.) keep counting until the next one is due. The score is the average, minus 4 per reported symptom (up to 15), and it can never sit above the zone of your worst indicator: one Monitor reading keeps the day at 84 or below, Needs review at 64, Urgent at 39 (and each extra flag at that level takes 3 more). Any urgent symptom such as chest pain or fainting caps the day at 25. Missing readings are left out, never counted as healthy, so check how many indicators were counted. A day with fewer than 4 daily readings gets no score at all. The score summarizes; it never replaces the individual flags or the Emergency rules.</p></details>
   </div>
+  <h3 class="sec">What if…</h3>
+  <p class="hint" style="margin:0 0 12px">Drag today's readings and watch the score and planet react. Just a simulation: nothing is saved or logged.</p>
+  <div class="card" id="whatIf"></div>
   <h3 class="sec">Stat lines</h3>
   <div class="ll-chips" id="trendChips"></div>
   <div class="ll-grid" id="trendCharts"></div>
@@ -1276,7 +1328,7 @@ function renderDashboard() {
   const co2st = h.co2 > 3 ? 'review' : h.co2 > 2.5 ? 'watch' : 'ok';
   const career = careerDose(cid);
   $('dashStrip').innerHTML = `
-    <div class="card"><div class="label">Crew status${info('m-environment')}</div>
+    <div class="card" onclick="location.hash='crew'" style="cursor:pointer" title="Open Crew Orbit"><div class="label">Crew status${info('m-environment')}</div>
       <div class="row" style="margin-top:8px">${crewA.map(x => `<span title="${x.m.name}: ${STATUS[x.a.level].label}" class="row" style="gap:6px"><span class="avatar" style="width:30px;height:30px;font-size:12px;box-shadow:0 0 0 2px var(--${x.a.level})">${x.m.ini}</span></span>`).join('')}</div>
       <div class="hint" style="margin-top:8px">${crewA.filter(x => x.a.level !== 'ok').length} of ${CREW.length} crew have findings</div></div>
     <div class="card"><div class="label">Cabin environment${info('co2')}</div>
@@ -2152,6 +2204,162 @@ const BODY = (() => {
   return { full: smoothPath(full, true), armR: smoothPath(arm, true), armL: smoothPath(mirror(arm), true), legR: smoothPath(leg, true), legL: smoothPath(mirror(leg), true), torso: smoothPath(torsoFull, true) };
 })();
 
+/* ---------- Crew Orbit: every crew member circles the habitat as their status planet ---------- */
+let orbitSel = null, orbitRaf = 0, orbitT0 = 0;
+// orbits are worked out from the crew size: up to 6 crew get a ring each; bigger crews share rings, spaced evenly around them
+function buildOrbits(n) {
+  const per = n <= 6 ? 1 : Math.ceil(n / 6), rings = Math.ceil(n / per), R0 = 165, R1 = 390;
+  const ringR = i => rings === 1 ? 260 : R0 + (R1 - R0) * i / (rings - 1);
+  return Array.from({ length: n }, (_, i) => {
+    const ring = i % rings, slot = Math.floor(i / rings), onRing = Math.ceil((n - ring) / rings), rx = ringR(ring);
+    return { rx, sp: .11 * Math.pow(R0 / rx, 1.5), a0: ring * 2.4 + .4 + slot * 6.283 / onRing };
+  });
+}
+const OC = { x: 500, y: 300, tilt: .36 };
+function sharedSymptomLink() {
+  const recent = id => new Set(state.logs.filter(l => l.crew === id && kOf(l.t) <= 1).flatMap(l => l.symptoms || []).filter(s => s !== 'self_harm_thoughts'));
+  const sets = CREW.map(m => ({ id: m.id, s: recent(m.id) }));
+  let best = null;
+  Object.keys(SYMPTOMS).forEach(sym => { const who = sets.filter(x => x.s.has(sym)).map(x => x.id); if (who.length >= 2 && (!best || who.length > best.who.length)) best = { sym, who }; });
+  return best;
+}
+function stationSVG(st) {
+  const c = `var(--${st === 'none' ? 'accent' : st})`;
+  const panel = x => `<g transform="translate(${x} -9)"><rect width="46" height="18" rx="2" fill="#16305c" stroke="#5e8fd6" stroke-width=".8"/>${[1, 2, 3, 4].map(i => `<line x1="${i * 9.2}" x2="${i * 9.2}" y1="0" y2="18" stroke="#5e8fd6" stroke-width=".5" opacity=".7"/>`).join('')}<line x1="0" x2="46" y1="9" y2="9" stroke="#5e8fd6" stroke-width=".5" opacity=".7"/></g>`;
+  return `<g class="station">
+    <circle r="62" fill="${c}" opacity=".08" class="st-halo"/><circle r="38" fill="${c}" opacity=".1"/>
+    <line x1="-78" x2="78" y1="0" y2="0" stroke="#8fb4e8" stroke-width="2"/>
+    ${panel(-104)}${panel(58)}
+    <rect x="-20" y="-10" width="40" height="20" rx="10" fill="#dfe8f8"/><rect x="-6" y="-22" width="12" height="44" rx="6" fill="#c9d6ee"/>
+    <circle r="7" fill="${c}"/><circle r="7" fill="none" stroke="#fff" stroke-opacity=".6"/></g>`;
+}
+function renderOrbit() {
+  const host = $('orbitScene'); if (!host) return;
+  if (!orbitSel || !CREW.find(m => m.id === orbitSel)) orbitSel = state.active;
+  const all = CREW.map(m => ({ m, a: assess(m.id) })), h = habLatest(), env = ENVS[state.env];
+  const habSt = h.dose > env.rad * 5 ? 'urgent' : (h.co2 > 3 || h.dose > env.rad * 1.5) ? 'watch' : 'ok';
+  const link = sharedSymptomLink();
+  const worst = all.reduce((w, x) => RANK[x.a.level] > RANK[w] ? x.a.level : w, 'ok');
+  $('orbitTitle').innerHTML = `${all.filter(x => x.a.level === 'ok').length} of ${CREW.length} crew at Earth status${link ? ` · <span style="color:var(--watch)">${link.who.length} crew share “${esc(SYMPTOMS[link.sym])}”</span>` : ''}`;
+  const ORBS = buildOrbits(CREW.length), rxs = [...new Set(ORBS.map(o => o.rx))];
+  const orbitsSvg = rxs.map(rx => ({ rx })).map(o => `<ellipse cx="${OC.x}" cy="${OC.y}" rx="${o.rx}" ry="${o.rx * OC.tilt}" fill="none" stroke="rgba(150,195,255,.16)" stroke-dasharray="2 6"/>`).join('');
+  host.innerHTML = `<svg viewBox="0 85 1000 455" class="orbit-svg ${CREW.length > 6 ? 'crowded' : ''} ${CREW.length > 9 ? 'packed' : ''}" role="img" aria-label="Crew orbit: each crew member is shown as a planet colored by health status">
+    <defs><radialGradient id="obGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".14"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${OC.x}" cy="${OC.y}" rx="430" ry="190" fill="url(#obGlow)"/>${orbitsSvg}
+    <g id="orbBack"></g><g id="orbLinks"></g>
+    <g transform="translate(${OC.x} ${OC.y})" class="orb-station" tabindex="0"><title>Habitat: CO₂ ${h.co2.toFixed(1)} mmHg, radiation ${h.dose.toFixed(2)} mSv/day</title>${stationSVG(habSt)}</g>
+    <g class="orb-hab"><text x="28" y="122">HABITAT</text><text x="28" y="142" class="orb-hab-v">CO₂ ${h.co2.toFixed(1)} mmHg · ${h.dose.toFixed(2)} mSv/day</text></g>
+    <g id="orbFront"></g></svg>`;
+  const back = $('orbBack'), front = $('orbFront');
+  const nodes = all.map(({ m, a }, i) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const sz = CREW.length <= 6 ? 84 : CREW.length <= 9 ? 70 : 58;
+    g.setAttribute('class', 'orb-crew' + (m.id === orbitSel ? ' sel' : '')); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', `${m.name}, ${STATUS[a.level].label}`);
+    g.innerHTML = `<g class="orb-body"><circle r="${sz / 2 + 12}" class="orb-ring"/><g transform="translate(${-sz / 2} ${-sz / 2})">${planetSVG(a.level, sz)}</g>
+      <text y="${sz / 2 + 20}" text-anchor="middle" class="orb-name">${esc(m.name)}</text><text y="79" text-anchor="middle" class="orb-role">${esc(m.role)} · ${STATUS[a.level].label}</text></g>`;
+    g.onclick = () => { orbitSel = m.id; renderOrbitPanel(); document.querySelectorAll('.orb-crew').forEach(n => n.classList.toggle('sel', n === g)); };
+    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.onclick(); } };
+    front.appendChild(g); return { g, o: ORBS[i], id: m.id, front: true };
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cancelAnimationFrame(orbitRaf); orbitT0 = orbitT0 || performance.now();
+  const place = now => {
+    const t = (now - orbitT0) / 1000, pos = {};
+    nodes.forEach(n => {
+      const ang = n.o.a0 + (reduce ? 0 : t * n.o.sp), x = OC.x + Math.cos(ang) * n.o.rx, y = OC.y + Math.sin(ang) * n.o.rx * OC.tilt;
+      const depth = Math.sin(ang), sc = .82 + .2 * (depth + 1) / 2;
+      n.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})`);
+      n.g.style.opacity = (.7 + .3 * (depth + 1) / 2).toFixed(2);
+      const wantFront = depth > 0; if (wantFront !== n.front) { (wantFront ? front : back).appendChild(n.g); n.front = wantFront; }
+      pos[n.id] = [x, y];
+    });
+    $('orbLinks').innerHTML = link ? link.who.map((id, i) => i ? `<line x1="${pos[link.who[i - 1]][0]}" y1="${pos[link.who[i - 1]][1]}" x2="${pos[id][0]}" y2="${pos[id][1]}" class="orb-link"/>` : '').join('') : '';
+  };
+  const loop = now => { if (location.hash.replace('#', '') !== 'crew') return; place(now); orbitRaf = requestAnimationFrame(loop); };
+  place(performance.now()); if (!reduce) orbitRaf = requestAnimationFrame(loop);
+  renderOrbitPanel();
+}
+function sparkScore(cid) {
+  const D = lifelineDays(cid, 14).filter(p => p.score != null); if (D.length < 2) return '';
+  const W = 260, H = 54, x = i => 4 + i / (D.length - 1) * (W - 8), y = v => 4 + (1 - (v - 20) / 80) * (H - 8);
+  const d = D.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(Math.max(20, p.score)).toFixed(1)).join(' '), last = D[D.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" class="orb-spark" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(D.length - 1)}" cy="${y(Math.max(20, last.score))}" r="3.5" fill="var(--${scoreLevel(last.score)})"/></svg>`;
+}
+function renderOrbitPanel() {
+  const m = crewById(orbitSel), a = assess(m.id), last = logsFor(m.id).slice(-1)[0];
+  const D = lifelineDays(m.id, 14).filter(p => p.score != null), sc = D.length ? D[D.length - 1].score : null;
+  const vit = ['hr', 'sys', 'spo2', 'sleep'].map(k => { const s = cardStatus(m.id, k); const v = !s.e ? '—' : k === 'sys' ? fmt('sys', s.e.sys) + '/' + fmt('dia', s.e.dia) : fmt(k, s.e[k]);
+    return `<div class="orb-vital"><span class="dotc" style="background:var(--${s.st})"></span><span class="hint">${k === 'sys' ? 'BP' : IND[k].short}</span><b>${v}</b></div>`; }).join('');
+  $('orbitPanel').innerHTML = `
+    <div class="row" style="gap:14px;flex-wrap:nowrap">${planetSVG(a.level, 74)}<div><div class="label">${esc(m.role)}</div><h2 style="font-size:34px;margin:0">${esc(m.name)}</h2>${pill(a.level)}</div></div>
+    <p class="pl-caption" style="margin:12px 0 4px">${planetLine(a.level)}</p>
+    <div class="orb-score"><div><div class="label">Lifeline score</div><div class="orb-big" style="color:var(--${scoreLevel(sc) === 'none' ? 'muted' : scoreLevel(sc)})">${sc ?? '—'}</div></div>${sparkScore(m.id)}</div>
+    <div class="label" style="margin-top:14px">${a.findings.length ? 'Top finding' : 'Findings'}</div>
+    <div style="margin:4px 0 12px">${a.findings.length ? `<b>${esc(a.findings[0].title)}</b>${a.findings.length > 1 ? `<span class="hint"> + ${a.findings.length - 1} more</span>` : ''}` : '<span class="muted">Nothing flagged</span>'}</div>
+    <div class="orb-vitals">${vit}</div>
+    <div class="hint" style="margin-top:10px">Last log ${last ? ago(last.t) : '—'}</div>
+    <div class="row" style="margin-top:16px"><button class="btn" onclick="setActive('${m.id}');location.hash='dashboard'">Open ${esc(m.name.split(' ').pop())}'s dashboard</button><button class="btn ghost" onclick="setActive('${m.id}');location.hash='trends'">Lifeline</button></div>`;
+}
+
+/* ---------- What if: drag today's readings and watch the Lifeline score + planet respond ---------- */
+function scoreCells(cells, syms) {
+  const got = Object.keys(cells).filter(k => cells[k]);
+  if (!got.length) return null;
+  let score = mean(got.map(k => LL_SCORE[cells[k].st] - (cells[k].st === 'ok' ? Math.min(15, 10 * Math.max(0, (cells[k].z || 0) - 0.4)) : 0)));
+  const red = syms.filter(s => RED_FLAGS.includes(s)), other = syms.filter(s => !RED_FLAGS.includes(s));
+  score -= Math.min(15, other.length * 4);
+  const worstSt = got.reduce((w, k) => RANK[cells[k].st] > RANK[w] ? cells[k].st : w, 'ok');
+  const nWorst = got.filter(k => cells[k].st === worstSt).length;
+  if (worstSt !== 'ok') score = Math.min(score, { watch: 84, review: 64, urgent: 39 }[worstSt] - 3 * (nWorst - 1));
+  score = Math.max(score, { ok: 0, watch: 65, review: 40, urgent: 0 }[worstSt]);
+  if (red.length) score = Math.min(score, 25);
+  return Math.max(0, Math.round(score));
+}
+const WHATIF = [
+  { k: 'sleep', label: 'Sleep', min: 3, max: 10, step: .25 },
+  { k: 'hr', label: 'Resting heart rate', min: 40, max: 120, step: 1 },
+  { k: 'ex', label: 'Exercise', min: 0, max: 240, step: 5 },
+  { k: 'mood', label: 'Mood', min: 1, max: 5, step: 1 },
+  { k: 'hyd', label: 'Fluids', min: 0.5, max: 4, step: .1 }
+];
+let whatIfVals = null, whatIfFor = null;
+function renderWhatIf() {
+  const host = $('whatIf'); if (!host) return;
+  const cid = state.active, c = crewById(cid), D = lifelineDays(cid, 14).filter(p => p.score != null), base = D[D.length - 1];
+  if (!base) { host.innerHTML = '<p class="hint">Not enough readings to simulate yet.</p>'; return; }
+  if (whatIfFor !== cid + ':' + base.t) { whatIfFor = cid + ':' + base.t; whatIfVals = {}; WHATIF.forEach(w => { const e = latestComparable(cid, w.k); whatIfVals[w.k] = e ? +e[w.k] : null; }); }
+  host.innerHTML = `<div class="wi-grid"><div class="wi-sliders">${WHATIF.filter(w => whatIfVals[w.k] != null).map(w => `
+      <label class="wi-row"><span class="wi-lab">${w.label}<b id="wiv-${w.k}"></b></span>
+      <input type="range" min="${w.min}" max="${w.max}" step="${w.step}" value="${whatIfVals[w.k]}" data-k="${w.k}" aria-label="${w.label}"></label>`).join('')}
+      <button class="btn ghost sm" id="wiReset" type="button">Back to today's real values</button></div>
+    <div class="wi-out" id="wiOut"></div></div>`;
+  const upd = () => {
+    const cells = { ...base.cells };
+    WHATIF.forEach(w => {
+      const v = whatIfVals[w.k]; if (v == null) return;
+      const e = { ...(latestComparable(cid, w.k) || {}), [w.k]: v };
+      let st = IND[w.k].ref(v, e, c); if (st === 'none') return;
+      const b = baseline(cid, w.k), z = b ? Math.abs((v - b.med) / b.sd) : 0;
+      if (b && st === 'ok' && z >= 3) st = 'watch';
+      cells[w.k] = { st, v, z };
+      const lab = $('wiv-' + w.k); if (lab) lab.innerHTML = `${fmt(w.k, v)} ${IND[w.k].unit} <span class="dotc" style="background:var(--${st})"></span>`;
+    });
+    const s = scoreCells(cells, base.syms), lv = scoreLevel(s), d = s - base.score, bl = scoreLevel(base.score);
+    const moved = lv !== bl ? `That would move ${esc(c.name.split(' ').pop())} from <b>${PLANETS[bl].name}</b> to <b>${PLANETS[lv].name}</b>.` : `Still at <b>${PLANETS[lv].name}</b>.`;
+    const blocker = Object.keys(cells).filter(k => cells[k] && !WHATIF.some(w => w.k === k) && RANK[cells[k].st] > RANK.ok);
+    $('wiOut').innerHTML = `<div class="wi-planet">${planetSVG(lv, 120)}</div>
+      <div><div class="label">Simulated score</div><div class="wi-big" style="color:var(--${lv})">${s}</div>
+      <div class="wi-delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' + d : d < 0 ? d : '±0'} vs real (${base.score})</div>
+      <p class="small" style="margin:10px 0 0">${moved}</p>
+      ${blocker.length ? `<p class="hint" style="margin:6px 0 0">Not adjustable here: ${blocker.map(k => LL_NAME(k)).join(', ')} still ${blocker.length > 1 ? 'hold' : 'holds'} the score down.</p>` : ''}
+      ${base.red && base.red.length ? '<p class="hint" style="margin:6px 0 0">An urgent symptom caps the day at 25 no matter what.</p>' : ''}</div>`;
+  };
+  host.querySelectorAll('input[type=range]').forEach(r => r.oninput = () => { whatIfVals[r.dataset.k] = +r.value; upd(); });
+  $('wiReset').onclick = () => { whatIfFor = null; renderWhatIf(); };
+  upd();
+}
+
 function renderBody() {
   const col = rid => `var(--${regionStatus(rid)})`;
   const R = (rid, inner) => `<g class="region ${selRegion === rid ? 'sel' : ''}" data-r="${rid}" style="color:${col(rid)}" tabindex="0" role="button" aria-label="${REGIONS[rid].name}">${inner}</g>`;
@@ -2311,6 +2519,7 @@ function renderTrends() {
     <div class="ll-stat"><div class="label">Lowest day</div><b>${pts.length ? Math.min(...pts.map(p => p.score)) : '—'}</b><span class="hint">${pts.length ? fmtDate(pts.reduce((a, b) => b.score < a.score ? b : a).t) : ''}</span></div>
     <div class="ll-stat"><div class="label">Indicators counted${now && now.d > 0 ? '' : ' today'}</div><b>${now ? now.got.length : 0}<span class="hint" style="font-size:14px"> / ${LL_ROWS().length}</span></b><span class="hint">fewer = less certain</span></div>`;
   mountLifeline($('llChart'), D, days);
+  renderWhatIf();
   $('llHeat').innerHTML = heatmapHTML(D);
   // stat line chips + charts
   $('trendChips').innerHTML = LL_ROWS().map(k => `<button type="button" class="ll-chip${trendSel.includes(k) ? ' on' : ''}" onclick="toggleTrend('${k}')">${esc(k === 'sys' ? 'Blood pressure' : IND[k].short)}</button>`).join('');
@@ -2619,8 +2828,8 @@ function openReport() {
 /* =====================================================================
    7. ROUTER, EVENTS, INIT
    ===================================================================== */
-const VIEWS = ['dashboard', 'assessment', 'log', 'body', 'trends', 'routine', 'learn', 'emergency'];
-const VIEW_NAMES = { dashboard: 'Dashboard', assessment: 'Health Assessment', crew: 'Crew & Habitat', log: 'Log Vitals', body: 'Body Map', trends: 'Lifeline', routine: 'Routine', learn: 'Learn', emergency: 'Emergency' };
+const VIEWS = ['dashboard', 'crew', 'assessment', 'log', 'body', 'trends', 'routine', 'learn', 'emergency'];
+const VIEW_NAMES = { dashboard: 'Dashboard', assessment: 'Health Assessment', crew: 'Crew & Habitat', log: 'Log Vitals', body: 'Body Map', trends: 'Lifeline', crew: 'Crew Orbit', routine: 'Routine', learn: 'Learn', emergency: 'Emergency' };
 let curView = null, backHash = null, backScroll = 0, restoreScroll = null;
 function route() {
   const h = location.hash.slice(1);
@@ -2630,7 +2839,7 @@ function route() {
   VIEWS.forEach(n => $('view-' + n).classList.toggle('active', n === v));
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + v));
   if (v === 'trends') renderTrends();
-  if (v === 'crew') renderCrew();
+  if (v === 'crew') renderOrbit();
   if (v === 'assessment' && !animating) { renderAssessment(); renderAiPanel(); }
   if (v === 'emergency') renderEmergency();
   if (v === 'body') renderBody();
@@ -2644,7 +2853,7 @@ function route() {
 }
 function renderAll(form = true) {
   A = assess(state.active);
-  renderHeader(); renderDashboard(); renderAssessment(); renderCrew(); if (form) renderForm(); else $('logWho').textContent = crewById(state.active).name;
+  renderHeader(); renderDashboard(); renderAssessment(); renderCrew(); if (location.hash === '#crew') renderOrbit(); if (form) renderForm(); else $('logWho').textContent = crewById(state.active).name;
   renderBody(); renderTrends(); renderRoutine(); renderLearn(); renderAiPanel(); renderEmergency();
 }
 function setActive(id) { state.active = id; save(); renderAll(); toast('Viewing ' + crewById(id).name); }
@@ -2677,7 +2886,7 @@ $('apiOff').onclick = () => { apiUrl = ''; try { localStorage.removeItem('astrov
 setApiState(apiUrl ? 'set' : 'off');
 $('resetBtn').onclick = () => { state = generate(state.scenario); save(); renderAll(); toast('Demo data reset'); };
 
-function planetLegend(noneLabel) { return ['ok', 'watch', 'review', 'urgent', 'none'].map(l => `<span>${planetSVG(l, 22, { static: true })}<span class="dotc" style="background:var(--${l === 'none' ? 'none' : l})"></span>${l === 'none' ? noneLabel : PLANETS[l].name + ' · ' + STATUS[l].label}</span>`).join(''); }
+function planetLegend(noneLabel) { return [['ok', 'Earth · Nominal'], ['watch', 'Jupiter · Monitor or needs review'], ['urgent', 'Mars · Urgent'], ['none', 'Moon · ' + noneLabel]].map(([l, t]) => `<span>${planetSVG(l, 22, { static: true })}${t}</span>`).join(''); }
 document.querySelectorAll('[data-pl-legend]').forEach(el => { el.innerHTML = planetLegend(el.dataset.plLegend); });
 /* ---------- Starfield: drifting stars that link into constellations, plus meteors and comets ---------- */
 (function starfield() {
